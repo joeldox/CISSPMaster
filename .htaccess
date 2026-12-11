@@ -4,4 +4,6 @@ DirectoryIndex index.html index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^$ index.html [L]
+# Build sources and repo files are not part of the public site
+RewriteRule ^(src/|README\.md$|\.git) - [R=404,L]
 </IfModule>

@@ -1,0 +1,9 @@
+# CISSP Master
+
+> A free, independent CISSP master class. Plain language lessons, practice questions and cheat sheets for all eight domains of the ISC2 CISSP exam outline effective April 15, 2024. Not affiliated with ISC2.
+
+## Course
+- [Domain 1: Security and Risk Management](https://cisspmaster.com/domain-1-security-and-risk-management/): 16% of the CISSP exam
+
+## Other
+- [Compare CISSP training options](https://cisspmaster.com/request-training/)

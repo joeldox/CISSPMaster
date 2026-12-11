@@ -30,17 +30,19 @@ export function layout({ title, description, path, body, schema = [], sidebar = 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ld}
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="/">CISSP<span>Master</span></a>
+    <a class="logo" href="/"><i class="logo-mark" aria-hidden="true"></i><b>CISSP<span>MASTER</span></b></a>
     <nav class="top-nav" aria-label="Main">
       <a href="/#domains">Course</a>
       <a href="/#exam">The exam</a>
       <a href="/#faq">FAQ</a>
+      <a class="btn" href="/request-training/">Live training</a>
     </nav>
   </div>
 </header>

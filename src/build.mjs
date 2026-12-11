@@ -63,7 +63,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   const body = `
 <article class="lesson">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">CISSP Master Class</a> / Domain ${d.n}</nav>
-  <p class="eyebrow">Domain ${d.n} · ${d.weight}% of the exam</p>
+  <span class="pill">Domain ${d.n} · ${d.weight}% of the exam</span>
   <h1>${esc(c.h1)}</h1>
   ${c.intro}
   <div class="tabs">

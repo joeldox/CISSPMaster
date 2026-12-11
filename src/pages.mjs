@@ -13,27 +13,35 @@ export const homeFaq = [
 
 export function homeBody() {
   const cards = DOMAINS.map((d) => {
-    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam</span>${d.ready ? '<span class="card-go">Start lesson</span>' : '<span class="card-soon">Coming soon</span>'}`;
+    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam</span>${d.ready ? '<span class="card-go"><span>Start lesson →</span></span>' : '<span class="card-soon">Coming soon</span>'}`;
     return d.ready ? `<a class="card" href="/${d.slug}/">${inner}</a>` : `<div class="card is-soon">${inner}</div>`;
   }).join('');
 
   return `
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Free CISSP Master Class</p>
-    <h1>A free CISSP master class you can read, not watch</h1>
+    <span class="pill">Free CISSP Master Class</span>
+    <h1>A free CISSP master class <span class="grad-text">you can read, not watch</span></h1>
     <p class="lead">CISSP Master is a free online CISSP course built around all eight domains of the ISC2 exam. Each domain has plain language lessons, practice questions with explanations and a one page cheat sheet. No videos to sit through and no account to create.</p>
     <div class="hero-actions">
       <a class="btn" href="/${DOMAINS[0].slug}/">Start with Domain 1</a>
       <a class="btn btn-ghost" href="/request-training/">Prefer a live class?</a>
+    </div>
+    <div class="stats" role="list">
+      <div role="listitem"><strong>8</strong><span>Exam domains</span></div>
+      <div role="listitem"><strong>100%</strong><span>Free to read</span></div>
+      <div role="listitem"><strong>0</strong><span>Signups needed</span></div>
     </div>
   </div>
 </section>
 
 <div class="wrap content">
 <section id="domains">
+  <div class="section-head">
+  <p class="eyebrow">The course</p>
   <h2>What does the CISSP master class cover?</h2>
   <p>The course follows the eight domains in the ISC2 CISSP exam outline effective April 15, 2024. The percentage on each card is that domain’s share of the exam, so you can see where the points are.</p>
+  </div>
   <div class="cards">${cards}</div>
 </section>
 

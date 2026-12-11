@@ -72,7 +72,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   </div>
   <section class="cta-band small">
     <h2>Want an instructor for Domain ${d.n}?</h2>
-    <p>Compare three CISSP training options matched to how and when you want to learn.</p>
+    <p>Tell us how and when you want to learn and choose which CISSP training providers can reach out.</p>
     <a class="btn" href="/request-training/">Compare training options</a>
   </section>
   <section class="faq">
@@ -115,7 +115,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
 pages.push('/request-training/');
 out('request-training/index.html', layout({
   title: 'Compare CISSP Training Options | CISSP Master',
-  description: 'Tell us how and when you want to study and get three CISSP training options to compare, from live online classes to in person bootcamps.',
+  description: 'Tell us how and when you want to study for the CISSP and choose which training providers, from live online classes to bootcamps, can contact you.',
   path: '/request-training/',
   sidebar: false,
   body: requestBody(),

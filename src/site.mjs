@@ -20,3 +20,11 @@ export const DOMAINS = [
   { n: 7, weight: 13, slug: 'domain-7-security-operations', name: 'Security Operations', short: 'Security Operations', ready: false },
   { n: 8, weight: 10, slug: 'domain-8-software-development-security', name: 'Software Development Security', short: 'Software Dev Security', ready: false },
 ];
+
+// Training providers a visitor can choose to share their details with on the request form.
+export const VENDORS = [
+  { id: 'training-camp', name: 'Training Camp', url: 'https://trainingcamp.com/' },
+  { id: 'career-camps', name: 'Career Camps', url: 'https://careercamps.com/' },
+  { id: 'examnav', name: 'ExamNav', url: 'https://examnav.com/' },
+  { id: 'intrinsec', name: 'Intrinsec Security', url: 'https://intrinsecsecurity.com/' },
+];

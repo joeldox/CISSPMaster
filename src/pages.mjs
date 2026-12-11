@@ -1,5 +1,5 @@
 // Home page and the request-training page.
-import { SITE, DOMAINS } from './site.mjs';
+import { SITE, DOMAINS, VENDORS } from './site.mjs';
 import { esc } from './layout.mjs';
 
 export const homeFaq = [
@@ -79,7 +79,7 @@ export function homeBody() {
 
 <section class="cta-band">
   <h2>Would you rather learn CISSP with an instructor?</h2>
-  <p>Self study works for a lot of people. If you’d rather have a live class or bootcamp, tell us what you need and we’ll match you with three training options to compare.</p>
+  <p>Self study works for a lot of people. If you’d rather have a live class or bootcamp, tell us what you need and pick which CISSP training providers you’d like to hear from.</p>
   <a class="btn" href="/request-training/">Compare CISSP training options</a>
 </section>
 
@@ -107,7 +107,7 @@ export function requestBody() {
   return `
 <div class="wrap content narrow">
 <h1>Compare CISSP training options</h1>
-<p class="lead">Tell us how you want to learn and we’ll send you three CISSP training options that fit. It’s free and there’s no obligation.</p>
+<p class="lead">Tell us how you want to learn, then choose which CISSP training providers can contact you. You can pick one or all of them. It’s free and there’s no obligation.</p>
 
 <form class="request-form" method="post" action="/request.php">
   <div class="row">
@@ -123,9 +123,23 @@ export function requestBody() {
   <label>Who is paying?<select name="payer"><option value="">Choose one</option>${opts(['Me', 'My employer', 'Government or military benefit', 'Not sure'])}</select></label>
   <label>Anything else we should know? (optional)<textarea name="notes" rows="3"></textarea></label>
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="consent"><input type="checkbox" name="consent" required> I agree that CISSP Master can share my details with up to three CISSP training providers so they can contact me about training.</label>
-  <button class="btn" type="submit">Get my 3 options</button>
-  <p class="fine">We only share your details with the providers we match you with. CISSP Master may receive a referral fee from training providers. This never changes what our free course says.</p>
+  <fieldset class="vendors">
+    <legend>Which training providers can contact you?</legend>
+    <p class="fine">Check each provider you want CISSP Master to send your details to. We only send them to the ones you check.</p>
+    ${VENDORS.map((v) => `<label class="vendor"><input type="checkbox" name="vendors[]" value="${v.id}"><span><strong>${esc(v.name)}</strong><a href="${v.url}" target="_blank" rel="noopener">${esc(v.url.replace(/^https:\/\/|\/$/g, ''))}</a></span></label>`).join('\n    ')}
+    <p class="vendor-error" hidden>Choose at least one provider.</p>
+  </fieldset>
+  <label class="consent"><input type="checkbox" name="consent" required> By checking providers above and submitting, I agree that CISSP Master can share my name, email, phone and answers with the providers I checked, and that they may contact me about CISSP training by email or phone.</label>
+  <button class="btn" type="submit">Send my request</button>
+  <p class="fine">CISSP Master may receive a referral fee from these providers. That never changes what the free course says.</p>
 </form>
+<script>
+document.querySelector('.request-form').addEventListener('submit', (e) => {
+  const picked = e.target.querySelectorAll('input[name="vendors[]"]:checked').length;
+  const err = e.target.querySelector('.vendor-error');
+  err.hidden = picked > 0;
+  if (!picked) { e.preventDefault(); err.scrollIntoView({ block: 'center' }); }
+});
+</script>
 </div>`;
 }

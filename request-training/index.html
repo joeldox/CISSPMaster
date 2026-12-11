@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare CISSP Training Options | CISSP Master</title>
-<meta name="description" content="Tell us how and when you want to study and get three CISSP training options to compare, from live online classes to in person bootcamps.">
+<meta name="description" content="Tell us how and when you want to study for the CISSP and choose which training providers, from live online classes to bootcamps, can contact you.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://cisspmaster.com/request-training/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CISSP Master">
 <meta property="og:title" content="Compare CISSP Training Options | CISSP Master">
-<meta property="og:description" content="Tell us how and when you want to study and get three CISSP training options to compare, from live online classes to in person bootcamps.">
+<meta property="og:description" content="Tell us how and when you want to study for the CISSP and choose which training providers, from live online classes to bootcamps, can contact you.">
 <meta property="og:url" content="https://cisspmaster.com/request-training/">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -31,7 +31,7 @@
 <main id="main">
 <div class="wrap content narrow">
 <h1>Compare CISSP training options</h1>
-<p class="lead">Tell us how you want to learn and we’ll send you three CISSP training options that fit. It’s free and there’s no obligation.</p>
+<p class="lead">Tell us how you want to learn, then choose which CISSP training providers can contact you. You can pick one or all of them. It’s free and there’s no obligation.</p>
 
 <form class="request-form" method="post" action="/request.php">
   <div class="row">
@@ -47,10 +47,27 @@
   <label>Who is paying?<select name="payer"><option value="">Choose one</option><option>Me</option><option>My employer</option><option>Government or military benefit</option><option>Not sure</option></select></label>
   <label>Anything else we should know? (optional)<textarea name="notes" rows="3"></textarea></label>
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="consent"><input type="checkbox" name="consent" required> I agree that CISSP Master can share my details with up to three CISSP training providers so they can contact me about training.</label>
-  <button class="btn" type="submit">Get my 3 options</button>
-  <p class="fine">We only share your details with the providers we match you with. CISSP Master may receive a referral fee from training providers. This never changes what our free course says.</p>
+  <fieldset class="vendors">
+    <legend>Which training providers can contact you?</legend>
+    <p class="fine">Check each provider you want CISSP Master to send your details to. We only send them to the ones you check.</p>
+    <label class="vendor"><input type="checkbox" name="vendors[]" value="training-camp"><span><strong>Training Camp</strong><a href="https://trainingcamp.com/" target="_blank" rel="noopener">trainingcamp.com</a></span></label>
+    <label class="vendor"><input type="checkbox" name="vendors[]" value="career-camps"><span><strong>Career Camps</strong><a href="https://careercamps.com/" target="_blank" rel="noopener">careercamps.com</a></span></label>
+    <label class="vendor"><input type="checkbox" name="vendors[]" value="examnav"><span><strong>ExamNav</strong><a href="https://examnav.com/" target="_blank" rel="noopener">examnav.com</a></span></label>
+    <label class="vendor"><input type="checkbox" name="vendors[]" value="intrinsec"><span><strong>Intrinsec Security</strong><a href="https://intrinsecsecurity.com/" target="_blank" rel="noopener">intrinsecsecurity.com</a></span></label>
+    <p class="vendor-error" hidden>Choose at least one provider.</p>
+  </fieldset>
+  <label class="consent"><input type="checkbox" name="consent" required> By checking providers above and submitting, I agree that CISSP Master can share my name, email, phone and answers with the providers I checked, and that they may contact me about CISSP training by email or phone.</label>
+  <button class="btn" type="submit">Send my request</button>
+  <p class="fine">CISSP Master may receive a referral fee from these providers. That never changes what the free course says.</p>
 </form>
+<script>
+document.querySelector('.request-form').addEventListener('submit', (e) => {
+  const picked = e.target.querySelectorAll('input[name="vendors[]"]:checked').length;
+  const err = e.target.querySelector('.vendor-error');
+  err.hidden = picked > 0;
+  if (!picked) { e.preventDefault(); err.scrollIntoView({ block: 'center' }); }
+});
+</script>
 </div></main>
 <footer class="site-footer">
   <div class="wrap">

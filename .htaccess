@@ -1,2 +1,7 @@
-# Serve index.html before any leftover index.php from the Cloudways starter page
+# Serve index.html as the home page, ahead of any leftover index.php
 DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ index.html [L]
+</IfModule>

@@ -1,0 +1,2 @@
+# Serve index.html before any leftover index.php from the Cloudways starter page
+DirectoryIndex index.html index.php

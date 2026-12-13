@@ -184,7 +184,7 @@ export default {
 
 <h2>How does ISC2 frame identity and access questions?</h2>
 <p>Many Domain 5 questions describe a business need and ask which model, protocol or control fits. Look for the clue word. “Labels” or “clearance” means MAC. “Owner decides” means DAC. “Job function” means RBAC. “Time of day, location and device” points to ABAC or risk-based control. “Third-party app needs access to user data” means OAuth. “Enterprise web SSO with XML” means SAML.</p>
-<p>Lifecycle questions lean on management judgment. When a user changes jobs, the best answer removes old access as part of the transfer, not months later. When an employee is fired, access goes away before or at the moment they’re told. When an auditor finds excess access, the best long-term answer is a regular review process owned by managers or data owners, not just deleting the accounts the auditor found. And when a question asks what makes accountability possible, unique user IDs come before logging, because logs are useless if you can’t tie them to a person.</p>
+<p>Lifecycle questions lean on management judgment. When a user changes jobs, the best answer removes old access as part of the transfer, not months later. When an employee is fired, access goes away before or at the moment they’re told. When an auditor finds excess access, the best long-term answer is a regular review process owned by managers or data owners. Deleting the accounts the auditor found only fixes today’s list. And when a question asks what makes accountability possible, unique user IDs come before logging, because logs are useless if you can’t tie them to a person.</p>
 
 <h2>Which Domain 5 facts need exact memorization?</h2>
 <ul>

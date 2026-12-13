@@ -18,6 +18,8 @@ document.querySelectorAll('.tabs').forEach((root) => {
     t.addEventListener('click', () => {
       show(i);
       history.replaceState(null, '', '#' + panels[i].id);
+      // If the reader is already scrolled past the top of the tabs, bring the new panel's start into view.
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
     });
     t.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -27,4 +29,5 @@ document.querySelectorAll('.tabs').forEach((root) => {
 
   const fromHash = panels.findIndex((p) => '#' + p.id === location.hash);
   show(fromHash >= 0 ? fromHash : 0);
+  if (fromHash >= 0) requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
 });

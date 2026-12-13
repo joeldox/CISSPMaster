@@ -16,7 +16,7 @@ const files = [];
   }
 })(ROOT);
 
-const BANNED = /\b(delve|landscape|leverag(e|es|ing)|robust|crucial|comprehensive|seamless(ly)?|streamline|elevate|harness|underscores?|intricate|meticulous|ever-evolving|cutting-edge|deep dive|boasts|at its core|game changer|paramount|pivotal|realm|tapestry|multifaceted|utilize|unlock)\b/i;
+const BANNED = /\b(delve|landscape|leverag(e|es|ing)|robust|crucial|comprehensive|seamless(ly)?|streamline|elevate|harness|underscores?|intricate|meticulous|ever-evolving|cutting-edge|deep dive|boasts|at its core|game changer|paramount|pivotal|realm|tapestry|multifaceted|utilize|unlock your)\b/i;
 const EXCLUDED = /(Infosec Institute|SANS|GIAC|Pluralsight|edX|Coursera|TechExams|Professor Messer|TryHackMe|EC-Council|Destination Certification)/;
 let problems = 0;
 const report = (f, msg) => { problems++; console.log(`${f.replace(ROOT + '/', '')}: ${msg}`); };

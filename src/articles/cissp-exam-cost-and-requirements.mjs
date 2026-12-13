@@ -22,6 +22,7 @@ export default {
 </tbody>
 </table>
 <p>You can keep the study materials line close to zero. This site is a free CISSP masterclass with lessons, practice questions and cheat sheets for each domain, and plenty of good security reading from bodies like NIST costs nothing. Where people overspend is buying several courses at once before they know which one they’ll actually use.</p>
+<p>Before you pay anything yourself, ask your employer. Many organizations have a training or professional development budget that covers certification exams and prep, especially for security roles. Find out whether there are strings attached, such as a requirement to stay for a set period after the company pays. Military and government employees should check with their education or training office too, since some benefit programs cover certification costs.</p>
 
 <h2>What experience do you need for the CISSP?</h2>
 <p>You need at least five years of cumulative paid work experience in two or more of the eight domains in the CISSP exam outline. The domains run from <a href="/domain-1-security-and-risk-management/">Security and Risk Management</a> through Software Development Security, and you can see all eight with their exam weights on the <a href="/#domains">course home page</a>.</p>
@@ -55,6 +56,7 @@ export default {
 <h2>What does it cost to maintain the CISSP?</h2>
 <p>Once certified, you have two ongoing obligations. First, earn 120 continuing professional education (CPE) credits over each three year cycle, with at least 40 credits each year. Second, pay the annual maintenance fee to ISC2. The fee amount is published on isc2.org.</p>
 <p>CPE credits come from activities like training, attending conferences and webinars, writing, teaching and volunteering. Plenty of these are free. If you already work in security and keep learning on the job, hitting 40 a year is usually manageable. The people who struggle are the ones who leave it all to the last few months of the cycle.</p>
+<p>Keep a simple record as you go. Note the date, what you did, how many hours it took and some proof such as a certificate or an agenda. It takes two minutes at the time and saves a lot of digging if ISC2 picks your CPEs for an audit.</p>
 
 <h2>What is the CISSP retake policy?</h2>
 <p>If you don’t pass, you can try again, but ISC2 sets waiting periods between attempts.</p>

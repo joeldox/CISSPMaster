@@ -205,3 +205,18 @@ details p { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; backgroun
 .article .lead { font-size: 1.2rem; }
 .related .cards { margin-top: 16px; }
 .not-found { text-align: center; padding: 120px 28px; }
+
+/* Fixes from visual check */
+.btn { white-space: nowrap; }
+.tabs { scroll-margin-top: 86px; }
+.faq h2, section[id] { scroll-margin-top: 90px; }
+@media (max-width: 960px) {
+  .top-nav .btn { padding: 9px 14px; font-size: 0.72rem; letter-spacing: 0.03em; }
+  .top-nav .btn::after { content: none; }
+  .logo { font-size: 1.05rem; gap: 8px; }
+  .logo-mark { width: 26px; height: 26px; }
+  .logo-mark::after { inset: 7px; border-width: 2px; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  th, td { min-width: 120px; }
+  .tabs.js [role="tablist"] { top: 72px; }
+}

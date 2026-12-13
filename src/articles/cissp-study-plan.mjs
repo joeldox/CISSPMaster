@@ -2,7 +2,7 @@
 export default {
   slug: 'cissp-study-plan',
   metaTitle: 'CISSP Study Plan: 12 Week and 8 Week Schedules (2026)',
-  description: 'A free 12 week CISSP study plan built on the eight exam domains and their weights, plus an 8 week version for experienced pros, practice tips and exam day advice.',
+  description: 'A free 12 week CISSP study plan built on the eight exam domains and their weights, plus an 8 week plan for experienced pros, practice tips and exam day advice.',
   h1: 'CISSP study plan: a 12 week schedule that works',
   pill: 'Study plan',
   lead: `<p class="lead">A realistic CISSP study plan takes about 12 weeks at 10 to 15 hours a week: ten weeks working through the eight domains, one week of mixed review and one final week of light revision before the exam. If you already have broad security experience, you can compress it to 8 weeks. Below are both schedules for the Certified Information Systems Security Professional (CISSP) exam, built around this free CISSP masterclass and the ISC2 domain weights.</p>`,
@@ -74,10 +74,10 @@ export default {
 <li>Keep a running list of terms you keep mixing up and review it for five minutes at the start of the next session.</li>
 <li>Once a week, go back to a domain you finished earlier and do a small set of its questions so it doesn’t fade.</li>
 </ul>
-<p>Write things in your own words. If you can’t explain the difference between due care and due diligence out loud, you don’t know it well enough for the exam yet.</p>
+<p>If you’re using this CISSP masterclass, the Practice Questions tab on each domain page is built for that end of session check. Write things in your own words. If you can’t explain the difference between due care and due diligence out loud, you don’t know it well enough for the exam yet.</p>
 
 <h2>How should you use practice questions?</h2>
-<p>Use them to learn, not just to score yourself. Read the explanation for every question, including the ones you got right, because you may have been right for the wrong reason.</p>
+<p>Use them to learn first and to score yourself second. Read the explanation for every question, including the ones you got right, because you may have been right for the wrong reason.</p>
 <p>Early on, do questions by domain right after studying it. From week 11 on (week 6 in the compressed plan), switch to mixed sets, since the real exam jumps between domains with no warning. Track your weak spots by domain and topic rather than chasing an overall percentage. A single score number hides the fact that you might be strong in Domain 4 and shaky in Domain 1.</p>
 <p>Pay close attention to questions you miss because you picked a technical fix when the answer was a policy, a risk assessment or management approval. That pattern is the manager mindset at work, and fixing it raises scores across every domain.</p>
 

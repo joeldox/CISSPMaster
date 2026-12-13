@@ -138,6 +138,21 @@ out('request-training/index.html', layout({
   body: requestBody(),
 }));
 
+// Link the first plain-text mention of each ready domain in an article body (outside links and headings).
+function linkDomains(html) {
+  const parts = html.split(/(<a\b[\s\S]*?<\/a>|<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>|<[^>]+>)/);
+  const done = new Set(html.match(/href="\/domain-(\d)-/g)?.map((m) => m.match(/\d/)[0]) || []);
+  return parts.map((part, i) => {
+    if (i % 2 === 1) return part; // tags, links, headings
+    return part.replace(/\bDomain ([1-8])\b/g, (m, n) => {
+      const d = DOMAINS[n - 1];
+      if (done.has(n) || !d.ready) return m;
+      done.add(n);
+      return `<a href="/${d.slug}/">${m}</a>`;
+    });
+  }).join('');
+}
+
 // Articles
 const byslug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 for (const a of articles) {
@@ -153,7 +168,7 @@ for (const a of articles) {
   <span class="pill">${esc(a.pill)}</span>
   <h1>${esc(a.h1)}</h1>
   ${a.lead}
-  ${a.body}
+  ${linkDomains(a.body)}
   <section class="cta-band small">
     <h2>Start the free CISSP masterclass</h2>
     <p>Eight domains of written lessons, practice questions with explanations and a cheat sheet for each. No signup.</p>

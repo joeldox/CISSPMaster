@@ -46,15 +46,15 @@ export default {
 <p>Write security requirements down like any functional requirement, for example “every administrative action is logged with user ID and timestamp.” Misuse cases, which describe what an attacker would try, help you find them.</p>
 
 <h2>What are the phases of a secure software development life cycle?</h2>
-<p>The software development life cycle (SDLC) is the structured process an organization follows from idea to retirement. Names vary between models, but a common sequence is:</p>
+<p>The software development life cycle (SDLC) is the process a system follows from idea to retirement. Names vary, but a common sequence is:</p>
 <ol>
-<li>Initiation and requirements, where the business need, data sensitivity and security requirements are defined</li>
-<li>Design, where architecture is set and threat modeling is done (STRIDE is the method most often named)</li>
-<li>Development, where code is written to secure coding standards and reviewed</li>
-<li>Testing, which includes unit, integration, regression, security and user acceptance testing</li>
-<li>Deployment, including certification and accreditation before go-live</li>
-<li>Operation and maintenance, where patches, monitoring and changes happen</li>
-<li>Disposal, where the system is retired and its data is retained, archived or destroyed properly</li>
+<li>Initiation and requirements, including data sensitivity and security requirements</li>
+<li>Design, with threat modeling (STRIDE is the method most often named)</li>
+<li>Development to secure coding standards, with code review</li>
+<li>Testing, including unit, integration, regression, security and acceptance testing</li>
+<li>Deployment, after certification and accreditation</li>
+<li>Operation and maintenance</li>
+<li>Disposal, with proper retention or destruction of data</li>
 </ol>
 <p>Operation and maintenance is the longest phase for most systems, and it’s where security quietly decays as libraries age and configurations drift. Every change here goes through change management, and major changes should trigger recertification.</p>
 <p>The integrated product team (IPT) concept comes from defense acquisition. It’s a cross-functional team of development, security, operations, testing, procurement and business owners that works together for the life of a product, so security is a member from day one rather than a reviewer at the end.</p>
@@ -87,14 +87,14 @@ export default {
 <p>The Software Assurance Maturity Model (SAMM), maintained by OWASP, is aimed squarely at security. It groups practices under five business functions, Governance, Design, Implementation, Verification and Operations, and scores each practice on maturity levels so an organization can measure where it is and plan improvements. If a question asks for a maturity model focused on software security rather than general process quality, SAMM is the answer.</p>
 
 <h2>How do change management and configuration management protect software?</h2>
-<p>Change management makes sure every modification to production software is requested, reviewed for security impact, approved, tested, scheduled, documented and reversible. A change advisory board (CAB) often handles approval. Emergency changes can skip the waiting period, but they still get documented and reviewed afterward. They never skip the process entirely.</p>
-<p>Software configuration management (SCM) tracks versions of code, builds and configuration so you always know exactly what is running and can rebuild it. Version control systems such as Git sit at the center of SCM. </p>
+<p>Change management makes sure every modification to production software is requested, reviewed for security impact, approved, tested, documented and reversible, often through a change advisory board (CAB). Emergency changes can skip the wait, but they’re still documented and reviewed afterward.</p>
+<p>Software configuration management (SCM) tracks versions of code, builds and configuration so you always know exactly what is running and can rebuild it. Version control systems such as Git sit at the center of SCM.</p>
 <p>Objective 8.3 asks for auditing and logging of changes. In practice that means every commit is tied to an identified person, code reviews and approvals are recorded, pipeline runs are logged, and deployments to production can be traced back to an approved change ticket. Separation of duties applies here as well. The developer who writes a change shouldn’t be the only person who approves it and moves it to production.</p>
 
 <h2>How do you secure the software development ecosystem?</h2>
-<p>Objective 8.2 treats the whole tool chain as an attack surface, not just the finished application. The main pieces and their controls:</p>
+<p>Objective 8.2 treats the whole tool chain as an attack surface. The main pieces and their controls:</p>
 <ul>
-<li>Programming languages differ in safety. C and C++ leave memory management to the developer, which is where buffer overflows come from. Memory-safe languages such as Java, C#, Go and Rust remove most of that class of bug. </li>
+<li>Programming languages differ in safety. C and C++ leave memory management to the developer, which is where buffer overflows come from. Memory-safe languages such as Java, C#, Go and Rust remove most of that class of bug.</li>
 <li>Libraries and frameworks should come from trusted sources, be pinned to known versions and be tracked in an inventory so you can patch them.</li>
 <li>The integrated development environment (IDE) and its plugins run with the developer’s privileges. Unvetted extensions can steal source code or credentials. Security linters and SAST plugins in the IDE catch flaws before a commit.</li>
 <li>Runtime environments such as the Java Virtual Machine can sandbox code, but they need patching like any other platform.</li>
@@ -171,25 +171,25 @@ export default {
 <p>In every model, the customer stays accountable for its data. Independent audit reports, such as a SOC 2 Type II report, confirm the provider’s side.</p>
 
 <h2>What database security concepts appear in Domain 8?</h2>
-<p>Databases show up because most applications sit on one. These are the terms to know.</p>
+<p>Most applications sit on a database, so these terms show up here.</p>
 <ul>
 <li>ACID describes reliable transactions. Atomicity means a transaction completes fully or not at all. Consistency means it moves the database from one valid state to another. Isolation means concurrent transactions don’t interfere with each other. Durability means a committed transaction survives a crash.</li>
-<li>Aggregation is combining many pieces of lower-sensitivity data so the collection becomes more sensitive than any single item. A list of every employee’s office location is an example.</li>
-<li>Inference is deducing information you aren’t cleared to see from data you are allowed to see. Seeing a sudden spike in late-night pizza orders at a government building and concluding an operation is underway is the classic example.</li>
+<li>Aggregation is combining lower-sensitivity data so the collection becomes more sensitive than any single item.</li>
+<li>Inference is deducing information you aren’t cleared to see from data you are allowed to see. The classic example is spotting a spike in late-night pizza orders at a government building and concluding an operation is underway.</li>
 <li>Polyinstantiation creates multiple rows with the same primary key at different classification levels. A lower-cleared user sees a cover story instead of an empty slot, which prevents them from inferring that a secret record exists.</li>
-<li>View-based access control limits users to a virtual table showing only the rows and columns they need, without granting access to the underlying tables.</li>
+<li>View-based access control limits users to a virtual table showing only the rows and columns they need.</li>
 <li>Content-dependent access control decides based on the data itself, such as hiding salary fields. Context-dependent access control decides based on circumstances, such as time of day or the sequence of earlier queries.</li>
 </ul>
 <p>Other inference defenses include cell suppression (hiding specific values), partitioning and adding noise or perturbation to statistical results. Locking handles concurrency so two users can’t overwrite each other’s updates.</p>
 
 <h2>How do you secure an API?</h2>
-<p>Treat every application programming interface (API) as a public front door, even if it was built only for your own mobile app, because attackers will find it and call it directly. The basics are:</p>
+<p>Treat every application programming interface (API) as a public front door, even one built only for your own mobile app, because attackers will call it directly. The basics are:</p>
 <ul>
 <li>Authenticate every caller. OAuth 2.0 access tokens are common for delegated access. API keys identify a calling application but are weak on their own because they’re static and often leak.</li>
 <li>Authorize every request at the object level. Checking that a user is logged in isn’t enough. The API must confirm this user may read this specific record, or attackers just change an ID number in the request.</li>
 <li>Validate all input against a defined schema, including type, length and allowed values, and reject unexpected fields.</li>
 <li>Apply rate limiting and throttling per client to slow brute force, credential stuffing, scraping and denial of service.</li>
-<li>Encrypt traffic with TLS, return only the data the client needs, and log requests for monitoring.</li>
+<li>Encrypt traffic with TLS, return only the data the client needs and log requests.</li>
 </ul>
 <p>OWASP publishes a separate API Security Top 10, and an API gateway is a convenient place to enforce authentication, rate limits and logging consistently.</p>
 <p>Software-defined security, also in objective 8.5, means security controls are expressed and enforced in code instead of configured by hand on individual devices. Firewall rules in infrastructure as code templates, policy as code evaluated in the pipeline and software-defined networking rules all count. Security settings then get version control and peer review, but one bad template change spreads everywhere at once, so templates need the same change control as application code.</p>

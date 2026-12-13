@@ -47,7 +47,7 @@ export default {
 <tr><td>12</td><td>Final week</td><td>Cheat sheets, light question sets, rest the day before</td></tr>
 </tbody>
 </table>
-<p>Fall behind by a few days? Don’t restart. Push the remaining weeks back and keep going. Restarting is one of the most common ways people end up studying Domain 1 four times and Domain 8 never.</p>
+<p>If you fall behind by a few days, don’t restart. Push the remaining weeks back and keep going. Restarting is one of the most common ways people end up studying Domain 1 four times and Domain 8 never.</p>
 
 <h2>Can you compress the plan to 8 weeks?</h2>
 <p>Yes, if you have hands on experience across most of the domains and can put in more hours, closer to 15 to 20 a week. The compressed plan pairs the two lighter domains with neighbors and cuts the review week down.</p>
@@ -96,7 +96,7 @@ export default {
 <ul>
 <li>Look for qualifiers like first, best, most and least. They usually decide the answer.</li>
 <li>When two answers both look right, choose the one a security manager would do, which often means assessing risk or following policy before taking a technical action.</li>
-<li>Don’t read anything into how many questions you get. The test can end at 100 questions whether you’re clearly passing or clearly not.</li>
+<li>Don’t read anything into how many questions you get. The test can stop at 100 questions for people who are clearly passing and for people who clearly aren’t.</li>
 <li>Keep an eye on the clock without obsessing. Three hours for up to 150 questions is a little over a minute per question.</li>
 </ul>
 <p>Confirm the current format on the <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">ISC2 CISSP page</a> before you test. For background reading on the risk and incident topics in Domains 1 and 7, the free <a href="https://csrc.nist.gov/projects/risk-management" target="_blank" rel="noopener">NIST Risk Management Framework</a> materials are a good supplement.</p>

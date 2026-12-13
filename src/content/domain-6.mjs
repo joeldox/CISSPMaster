@@ -110,8 +110,8 @@ export default {
 <p>A separate question is what the defenders know. In a blind test the testers have only public information, but the security staff know a test is coming. In a double-blind test the security staff aren’t told either, so the exercise also measures detection and response. In a targeted test both sides know and work together. Black box is the most realistic, but white box finds the most flaws for a limited budget.</p>
 
 <h2>What do red, blue and purple teams do?</h2>
-<p>The red team attacks, the blue team defends and the purple team brings the two together so the defenders learn from each attack in real time. Red team exercises go beyond a normal pen test. They pursue a specific objective, such as reaching a payroll database, over weeks, and they mix technical, physical and social engineering techniques the way a real adversary would. The blue team is usually the security operations center. A purple team isn’t always a separate group. It’s a way of working where attackers share techniques as they use them and defenders tune detections on the spot. Some exercises also use a white team as referee to set rules and judge results.</p>
-<p>Breach and attack simulation (BAS) automates part of this. BAS platforms run safe, scripted versions of known attacker techniques against production controls on a schedule. They’re good at answering “would our tools still catch this technique today?” and poor at the creative chaining a human red team does.</p>
+<p>The red team attacks, the blue team defends and the purple team brings the two together so the defenders learn from each attack in real time. Red team exercises go beyond a normal pen test. They pursue a specific objective, such as reaching a payroll database, over weeks, and they mix technical, physical and social engineering techniques the way a real adversary would. The blue team is usually the security operations center. A purple team is often a way of working, not a separate group, where attackers share techniques as they go and defenders tune detections on the spot. Some exercises also use a white team as referee to set rules and judge results.</p>
+<p>Breach and attack simulation (BAS) automates part of this. BAS platforms run safe, scripted versions of known attacker techniques against production controls on a schedule. They’re good at confirming detections still work and poor at the creative chaining a human red team does.</p>
 
 <h2>What is the difference between static and dynamic testing?</h2>
 <p>Static testing examines code without running it, and dynamic testing examines software while it runs. Static Application Security Testing (SAST) scans source code, bytecode or binaries for flaws like hard-coded passwords or unsafe functions. It works early in development and points to the exact line, but it produces many false positives and can’t see runtime or configuration problems. Dynamic Application Security Testing (DAST) attacks a running application from the outside, the way a black box tester would. It finds problems that only show up at runtime, but it can’t tell you which line of code caused them.</p>
@@ -136,7 +136,7 @@ export default {
 </ul>
 
 <h2>What is the difference between real user monitoring and synthetic transactions?</h2>
-<p>Real user monitoring (RUM) is passive and records what actual users experience, while synthetic transactions are scripted actions that a tool runs on a schedule whether or not anyone is using the system. RUM tells you how the service performed for real people, but it can only report problems after a user has hit them. Synthetic transactions are proactive. A script that logs in, searches and checks out every five minutes will catch a broken checkout at 3 a.m. before customers arrive.</p>
+<p>Real user monitoring (RUM) is passive and records what actual users experience, while synthetic transactions are scripted actions that a tool runs on a schedule whether or not anyone is using the system. RUM only reports problems after a real user has hit them. Synthetic transactions are proactive. A script that logs in, searches and checks out every five minutes will catch a broken checkout at 3 a.m. before customers arrive.</p>
 <p>Benchmarks and compliance checks sit next to this objective. A benchmark is a known secure configuration you measure against, such as the CIS Benchmarks or the U.S. Defense Information Systems Agency’s Security Technical Implementation Guides (STIGs). A compliance check compares systems against a required standard. PCI DSS, for example, requires quarterly external vulnerability scans by an Approved Scanning Vendor (ASV). SCAP-based tools can automate both.</p>
 
 <h2>Why does log review depend on time synchronization?</h2>
@@ -150,7 +150,7 @@ export default {
 </ul>
 
 <h2>What security process data should you collect?</h2>
-<p>Objective 6.3 asks for evidence that security processes keep working over time, not just that controls exist. The outline names six sources.</p>
+<p>Objective 6.3 asks for evidence that security processes keep working over time. A control that only exists on paper doesn’t count. The outline names six sources.</p>
 <table>
 <thead><tr><th>Process</th><th>Example evidence</th></tr></thead>
 <tbody>
@@ -192,7 +192,6 @@ export default {
 <li>Internal auditors, employees who test controls throughout the year.</li>
 <li>External auditors, outside firms that give independent opinions, including SOC reports and certification audits such as ISO/IEC 27001.</li>
 <li>The auditee, the business unit or system owner being audited, who provides evidence and owns the fixes.</li>
-<li>Security staff, who support the audit but shouldn’t audit their own work.</li>
 </ul>
 <p>An audit runs through planning, fieldwork, a draft report reviewed with management, a final report and follow-up. When a question asks who should receive audit findings or who internal audit should answer to, pick the most senior, most independent option.</p>`,
     },

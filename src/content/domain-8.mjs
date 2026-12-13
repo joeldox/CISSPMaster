@@ -42,8 +42,8 @@ export default {
       html: `
 <h2>Why should security be built into requirements and design instead of testing?</h2>
 <p>Because a flaw gets more expensive to fix with every phase it survives. A missing security requirement caught on a whiteboard costs a conversation. The same gap found during testing means rework of design, code and test cases. Found in production, it can mean an emergency patch, downtime, a breach notice and a redesign of components that other systems now depend on.</p>
-<p>Design flaws are also the hardest kind to fix later. A buffer overflow is usually a few lines of code. An application that never planned for authorization between tenants, or that stores secrets in a format nobody can rotate, may need to be rebuilt. That’s why ISC2 answers almost always place security involvement at project initiation and in the requirements phase, with threat modeling during design, and testing as verification of what was planned rather than the first time security looks at the system. The popular phrase for this is “shift left,” meaning move security activity earlier on the project timeline.</p>
-<p>Security requirements should be written down like any functional requirement. Examples are “all session tokens expire after 15 minutes of inactivity” or “every administrative action is logged with user ID and timestamp.” Misuse cases, which describe what an attacker would try, are a good way to find them.</p>
+<p>Design flaws are the hardest to fix later. A buffer overflow is a few lines of code. An application that never planned for authorization between tenants may need rebuilding. That’s why ISC2 answers almost always place security involvement at project initiation and in the requirements phase, with threat modeling during design, and testing as verification of what was planned rather than the first time security looks at the system. The popular phrase for this is “shift left,” meaning move security activity earlier on the project timeline.</p>
+<p>Write security requirements down like any functional requirement, for example “every administrative action is logged with user ID and timestamp.” Misuse cases, which describe what an attacker would try, help you find them.</p>
 
 <h2>What are the phases of a secure software development life cycle?</h2>
 <p>The software development life cycle (SDLC) is the structured process an organization follows from idea to retirement. Names vary between models, but a common sequence is:</p>
@@ -56,11 +56,11 @@ export default {
 <li>Operation and maintenance, where patches, monitoring and changes happen</li>
 <li>Disposal, where the system is retired and its data is retained, archived or destroyed properly</li>
 </ol>
-<p>Operation and maintenance is the longest phase for most systems, and it’s where security quietly decays. New vulnerabilities appear in libraries, configurations drift and quick fixes skip review. Every change in this phase should pass through change management, and major changes should trigger a fresh security review or recertification.</p>
-<p>The integrated product team (IPT) concept comes from defense acquisition. It’s a cross-functional team that brings development, security, operations, testing, procurement and business owners together for the life of a product. The point for the exam is that security is a member of the team from the start, not an outside reviewer who shows up at the end.</p>
+<p>Operation and maintenance is the longest phase for most systems, and it’s where security quietly decays as libraries age and configurations drift. Every change here goes through change management, and major changes should trigger recertification.</p>
+<p>The integrated product team (IPT) concept comes from defense acquisition. It’s a cross-functional team of development, security, operations, testing, procurement and business owners that works together for the life of a product, so security is a member from day one rather than a reviewer at the end.</p>
 
 <h2>How do Waterfall, Agile and DevSecOps compare for security?</h2>
-<p>Each model can produce secure software, but each puts security work in a different place.</p>
+<p>Each model puts security work in a different place.</p>
 <table>
 <thead><tr><th>Model</th><th>How work flows</th><th>Where security fits</th><th>Main security risk</th></tr></thead>
 <tbody>
@@ -88,20 +88,20 @@ export default {
 
 <h2>How do change management and configuration management protect software?</h2>
 <p>Change management makes sure every modification to production software is requested, reviewed for security impact, approved, tested, scheduled, documented and reversible. A change advisory board (CAB) often handles approval. Emergency changes can skip the waiting period, but they still get documented and reviewed afterward. They never skip the process entirely.</p>
-<p>Software configuration management (SCM) tracks versions of code, builds and configuration so you always know exactly what is running and can rebuild it. Version control systems such as Git sit at the center of SCM. Good SCM gives you baselines, a record of who changed what and when, and the ability to roll back.</p>
-<p>Objective 8.3 asks for auditing and logging of changes. In practice that means every commit is tied to an identified person, code reviews and approvals are recorded, pipeline runs are logged, and deployments to production can be traced back to an approved change ticket. Those records are what an auditor uses to prove that the code in production is the code that was reviewed. Separation of duties applies here as well. The developer who writes a change shouldn’t be the only person who approves it and moves it to production.</p>
+<p>Software configuration management (SCM) tracks versions of code, builds and configuration so you always know exactly what is running and can rebuild it. Version control systems such as Git sit at the center of SCM. </p>
+<p>Objective 8.3 asks for auditing and logging of changes. In practice that means every commit is tied to an identified person, code reviews and approvals are recorded, pipeline runs are logged, and deployments to production can be traced back to an approved change ticket. Separation of duties applies here as well. The developer who writes a change shouldn’t be the only person who approves it and moves it to production.</p>
 
 <h2>How do you secure the software development ecosystem?</h2>
 <p>Objective 8.2 treats the whole tool chain as an attack surface, not just the finished application. The main pieces and their controls:</p>
 <ul>
-<li>Programming languages differ in safety. C and C++ leave memory management to the developer, which is where buffer overflows come from. Memory-safe languages such as Java, C#, Go and Rust remove most of that class of bug. Compiled code is turned into machine code before it runs, while interpreted code is executed line by line by an interpreter at runtime.</li>
+<li>Programming languages differ in safety. C and C++ leave memory management to the developer, which is where buffer overflows come from. Memory-safe languages such as Java, C#, Go and Rust remove most of that class of bug. </li>
 <li>Libraries and frameworks should come from trusted sources, be pinned to known versions and be tracked in an inventory so you can patch them.</li>
 <li>The integrated development environment (IDE) and its plugins run with the developer’s privileges. Unvetted extensions can steal source code or credentials. Security linters and SAST plugins in the IDE catch flaws before a commit.</li>
-<li>Runtime environments, such as the Java Virtual Machine or the .NET Common Language Runtime, can sandbox code and enforce memory safety, but they need patching like any other platform.</li>
+<li>Runtime environments such as the Java Virtual Machine can sandbox code, but they need patching like any other platform.</li>
 <li>Continuous integration and continuous delivery (CI/CD) pipelines should run with least-privilege service accounts, keep secrets in a vault rather than in scripts, sign build artifacts and require approval gates before production.</li>
 <li>Code repositories need multifactor authentication, branch protection, required reviews before merge, signed commits where possible and secrets scanning to catch keys pushed by mistake.</li>
 </ul>
-<p>Object-oriented terms still appear in this domain. Encapsulation hides an object’s internal data behind its methods. Inheritance lets a class reuse another class’s properties. Polymorphism lets the same method behave differently depending on the object. For quality and security, you want high cohesion (a module does one focused job) and low coupling (modules depend on each other as little as possible).</p>
+<p>One older design rule still appears. You want high cohesion (a module does one focused job) and low coupling (modules depend on each other as little as possible).</p>
 
 <h2>What is the difference between SAST, DAST, IAST and SCA?</h2>
 <p>All four are application security testing methods, and the exam likes to describe one and ask you to name it.</p>
@@ -114,7 +114,7 @@ export default {
 <tr><td>Software composition analysis (SCA)</td><td>Third-party and open source components the application includes</td><td>No</td><td>Finds known vulnerable versions and license obligations, and can produce an SBOM</td><td>Says nothing about flaws in your own custom code</td></tr>
 </tbody>
 </table>
-<p>Two related terms help with elimination. Fuzzing feeds large volumes of malformed or random input to a program to make it crash, which is good at finding input handling and memory bugs. Runtime application self-protection (RASP) is not testing. It’s a protective agent in production that blocks attacks as they happen. Manual code review by a peer is still the best way to find business logic flaws that no tool understands.</p>
+<p>Fuzzing feeds malformed or random input to a program to make it crash, which is good at finding input handling bugs. Runtime application self-protection (RASP) isn’t testing at all. It’s an agent in production that blocks attacks as they happen. Manual peer review is still the best way to find business logic flaws.</p>
 
 <h2>Which source-code weaknesses show up most on the CISSP?</h2>
 <p>Know what each one is and the single fix ISC2 treats as primary. Firewalls and web application firewalls help, but they’re compensating controls, not the fix.</p>
@@ -131,36 +131,34 @@ export default {
 </tbody>
 </table>
 <p>Cross-site scripting has three types. Stored (persistent) XSS saves the script on the server, for example in a forum post, so it runs for everyone who views the page. Reflected XSS bounces the script off the server in a single response, usually through a crafted link. DOM-based XSS happens entirely in the browser when client-side JavaScript writes untrusted data into the page. The easy way to keep XSS and CSRF apart is trust direction. XSS abuses the user’s trust in a site. CSRF abuses the site’s trust in the user’s browser.</p>
-<p>Also watch for maintenance hooks, sometimes called backdoors or trapdoors. They’re hidden entry points developers leave in for testing. They should be removed before release, and code review is the control that catches them.</p>
-<p>The OWASP Top 10 is the standard reference list of the most critical web application security risks, updated every few years. Recent editions have included categories such as broken access control, injection and security misconfiguration. Don’t memorize a specific year’s ranking for the exam. Know that it exists, that it’s an awareness document rather than a complete standard, and that the OWASP Application Security Verification Standard (ASVS) is the better choice when you need testable requirements.</p>
+<p>Also watch for maintenance hooks, hidden entry points developers leave in for testing. Code review should catch them before release.</p>
+<p>The OWASP Top 10 is the standard reference list of the most critical web application security risks, updated every few years. Recent editions have included categories such as broken access control, injection and security misconfiguration. Don’t memorize a specific year’s ranking. Know that it’s an awareness document, and that the OWASP Application Security Verification Standard (ASVS) is the better choice when you need testable requirements.</p>
 
 <h2>Why are parameterized queries better than filtering input?</h2>
-<p>Because a parameterized query separates code from data, so input can never be read as part of the SQL command no matter what characters it contains. The query structure is sent to the database first with placeholders, and user values are bound afterward as pure data. Filtering tries to remove dangerous characters, and attackers have a long history of finding encodings and edge cases that slip past filters.</p>
+<p>Because a parameterized query separates code from data, so input can never be read as part of the SQL command. The query structure goes to the database with placeholders, and user values are bound afterward as pure data. Filtering tries to remove dangerous characters, and attackers have a long history of finding encodings and edge cases that slip past filters.</p>
 <p>Input validation still matters as a second layer. The rules ISC2 expects you to know:</p>
 <ul>
 <li>Validate on the server. Client-side checks in the browser improve usability but an attacker can bypass them with a proxy in seconds.</li>
 <li>Prefer allow lists (accept only known good values, such as a five-digit ZIP code) over block lists (reject known bad values).</li>
-<li>Check type, length, format and range, and reject rather than try to repair bad input.</li>
-<li>Encode output for the context where it’s used, such as HTML, JavaScript or a URL.</li>
-<li>Fail securely, with generic error messages to users and detailed messages only in protected logs.</li>
+<li>Check type, length, format and range, and reject bad input rather than repair it.</li>
+<li>Fail securely, with generic errors to users and details only in protected logs.</li>
 </ul>
-<p>Stored procedures can help against SQL injection too, but only if they don’t build dynamic SQL from input inside the procedure.</p>
 
 <h2>How do you assess the effectiveness of software security?</h2>
-<p>You measure it against the requirements and risks you defined, using evidence rather than assumptions. Objective 8.3 names two parts. The first is auditing and logging of changes, covered above, which proves who changed what and that the process was followed. Application logs should record authentication events, access to sensitive data, administrative actions and input validation failures, and they should be protected from tampering and kept out of reach of the application’s normal users.</p>
-<p>The second is risk analysis and mitigation. Threat modeling during design identifies risks, and each one gets a response: mitigate with a control, transfer, avoid by removing the feature, or accept with a documented sign-off. Effectiveness is then checked with code review, the testing methods above, penetration testing before major releases and tracking of findings to closure. Useful measures include the number of open high-severity findings, how long findings stay open and how many defects escape into production. A tool that reports zero findings isn’t proof of security. It may simply not be looking at the right code.</p>
+<p>You measure it against the requirements and risks you defined, using evidence rather than assumptions. Objective 8.3 names two parts. The first is auditing and logging of changes, covered above, which proves who changed what and that the process was followed. Application logs should record authentication events, administrative actions and validation failures, and be protected from tampering.</p>
+<p>The second is risk analysis and mitigation. Threat modeling during design identifies risks, and each one gets a response: mitigate with a control, transfer, avoid by removing the feature, or accept with a documented sign-off. Effectiveness is then checked with code review, the testing methods above, penetration testing before major releases and tracking of findings to closure. A tool that reports zero findings isn’t proof of security. It may simply not be looking at the right code.</p>
 
 <h2>How do you assess the security of acquired software?</h2>
 <p>You can’t review its design the way you review your own, so you assess the supplier, the product and the contract. Objective 8.4 lists four sources.</p>
 <ul>
-<li>Commercial off-the-shelf (COTS) software usually comes without source code. Look at the vendor’s secure development practices, patch history, independent certifications such as Common Criteria for some products, and the contract’s security and support terms. Change default credentials and harden configuration before deployment.</li>
-<li>Open source gives you the code but no vendor obligation. Check how active the project is, how fast it fixes vulnerabilities and what license it uses.</li>
+<li>Commercial off-the-shelf (COTS) software usually comes without source code. Review the vendor’s development practices, patch history, certifications such as Common Criteria and support terms, then harden it before deployment.</li>
+<li>Open source gives you the code but no vendor obligation. Check how active the project is and what license it uses.</li>
 <li>Third-party and outsourced code needs contract terms for secure coding standards, right to audit, testing and ownership of the code.</li>
 <li>Managed services move operation to the provider, so your controls become contractual and configuration based.</li>
 </ul>
 <p>Source code escrow protects you when you depend on a COTS vendor. A neutral third party holds a copy of the source code, and it’s released to you under conditions in the agreement, such as the vendor going out of business or ending support. It’s the classic answer to “what if the vendor disappears?”</p>
-<p>A software bill of materials (SBOM) is an inventory of every component, library and version inside a piece of software. Common formats are SPDX and CycloneDX. When a new vulnerability is announced in a popular library, an SBOM lets you answer “are we affected?” in minutes instead of weeks. SCA tools produce and consume SBOMs.</p>
-<p>Open source licenses carry legal risk. Permissive licenses such as MIT, BSD and Apache 2.0 allow broad reuse with attribution. Copyleft licenses such as the GNU General Public License (GPL) can require you to release your own source code if you distribute software that includes the covered code. Supply chain risk covers both accidental and malicious problems: abandoned packages, typosquatted package names, compromised maintainer accounts and tampered build systems. Controls include trusted repositories, pinned versions with hash checks, signed packages and SBOM review.</p>
+<p>A software bill of materials (SBOM) is an inventory of every component, library and version inside a piece of software. Common formats are SPDX and CycloneDX. When a new library vulnerability is announced, an SBOM tells you quickly whether you’re affected.</p>
+<p>Open source licenses carry legal risk. Permissive licenses such as MIT, BSD and Apache 2.0 allow broad reuse with attribution. Copyleft licenses such as the GNU General Public License (GPL) can require you to release your own source code if you distribute software that includes the covered code. Supply chain risk covers abandoned packages, typosquatted package names, compromised maintainer accounts and tampered build systems. Controls include trusted repositories, pinned versions with hash checks, signed packages and SBOM review.</p>
 <p>For cloud services, the shared responsibility model decides who secures what.</p>
 <table>
 <thead><tr><th>Service model</th><th>Provider secures</th><th>Customer still secures</th></tr></thead>
@@ -170,7 +168,7 @@ export default {
 <tr><td>Software as a Service (SaaS)</td><td>The full application stack</td><td>Their data, user accounts and access, and the security settings the application exposes</td></tr>
 </tbody>
 </table>
-<p>In every model, the customer stays accountable for its data. Enterprise applications delivered as managed services follow the same logic. Read the contract and the provider’s independent audit reports, such as a SOC 2 Type II report, to confirm the provider’s side.</p>
+<p>In every model, the customer stays accountable for its data. Independent audit reports, such as a SOC 2 Type II report, confirm the provider’s side.</p>
 
 <h2>What database security concepts appear in Domain 8?</h2>
 <p>Databases show up because most applications sit on one. These are the terms to know.</p>
@@ -182,7 +180,7 @@ export default {
 <li>View-based access control limits users to a virtual table showing only the rows and columns they need, without granting access to the underlying tables.</li>
 <li>Content-dependent access control decides based on the data itself, such as hiding salary fields. Context-dependent access control decides based on circumstances, such as time of day or the sequence of earlier queries.</li>
 </ul>
-<p>Other inference defenses include cell suppression (hiding specific values), partitioning the database and adding noise or perturbation to statistical results. Concurrency controls such as locking stop two users from overwriting each other’s updates, which is the database version of a race condition.</p>
+<p>Other inference defenses include cell suppression (hiding specific values), partitioning and adding noise or perturbation to statistical results. Locking handles concurrency so two users can’t overwrite each other’s updates.</p>
 
 <h2>How do you secure an API?</h2>
 <p>Treat every application programming interface (API) as a public front door, even if it was built only for your own mobile app, because attackers will find it and call it directly. The basics are:</p>
@@ -193,12 +191,12 @@ export default {
 <li>Apply rate limiting and throttling per client to slow brute force, credential stuffing, scraping and denial of service.</li>
 <li>Encrypt traffic with TLS, return only the data the client needs, and log requests for monitoring.</li>
 </ul>
-<p>OWASP publishes a separate API Security Top 10 because broken object-level authorization and excessive data exposure are so common in APIs. An API gateway is a convenient place to enforce authentication, rate limits and logging consistently.</p>
-<p>Software-defined security, also in objective 8.5, means security controls are expressed and enforced in code instead of configured by hand on individual devices. Firewall rules in infrastructure as code templates, policy as code evaluated in the pipeline and software-defined networking rules all count. The benefit is that security settings get version control, peer review and automated testing like any other code. The risk is that one bad template change spreads everywhere at once, so those templates need the same change control as application code.</p>
+<p>OWASP publishes a separate API Security Top 10, and an API gateway is a convenient place to enforce authentication, rate limits and logging consistently.</p>
+<p>Software-defined security, also in objective 8.5, means security controls are expressed and enforced in code instead of configured by hand on individual devices. Firewall rules in infrastructure as code templates, policy as code evaluated in the pipeline and software-defined networking rules all count. Security settings then get version control and peer review, but one bad template change spreads everywhere at once, so templates need the same change control as application code.</p>
 
 <h2>What is the difference between certification and accreditation?</h2>
 <p>Certification is the technical evaluation of a system’s security controls against a set of requirements. Accreditation is the formal decision by a senior management official to accept the remaining risk and authorize the system to operate. Certification produces evidence. Accreditation is the business decision based on that evidence.</p>
-<p>In current U.S. federal practice under the NIST Risk Management Framework, accreditation is called authorization, the senior official is the authorizing official (AO), and the result is an authorization to operate (ATO). Older material uses the term designated approving authority (DAA). The exam point stays the same: the technical team certifies, management accredits, and accreditation should be revisited when the system or its environment changes significantly. If a question asks who accepts the risk of putting new software into production, the answer is management, never the developers or the testers.</p>`,
+<p>In current U.S. federal practice under the NIST Risk Management Framework, accreditation is called authorization, the senior official is the authorizing official (AO), and the result is an authorization to operate (ATO). Older material calls this person the designated approving authority (DAA). Either way, the technical team certifies and management accredits. If a question asks who accepts the risk of putting new software into production, the answer is management, never the developers or testers.</p>`,
     },
     {
       id: 'exam-tips',

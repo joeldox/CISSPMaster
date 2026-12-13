@@ -2,7 +2,7 @@
 export default {
   domain: 7,
   metaTitle: 'CISSP Domain 7: Security Operations Study Guide (2026)',
-  description: 'Free CISSP master class lesson on Domain 7, Security Operations: forensics, incident response, backups, RAID, DR testing, physical security and practice questions.',
+  description: 'Free CISSP master class lesson on Domain 7, Security Operations: forensics, incident response, backups, RAID, DR tests, physical security and exam questions.',
   h1: 'CISSP Domain 7: Security Operations',
   intro: `<p class="lead">Domain 7, Security Operations, is 13% of the CISSP exam under the ISC2 exam outline in effect for 2026, which makes it one of the heavier domains. It covers investigations and evidence, logging and monitoring, configuration and change management, incident response, patching, backups, disaster recovery, business continuity exercises and physical and personnel security.</p>
 <p>This is the domain where working admins feel at home and then lose points anyway. The questions rarely ask how to configure a tool. They ask what should happen first when evidence is at risk, a change is urgent or a disaster plan hasn’t been tested. Learn the sequences (evidence handling, incident steps, backup restores, test types) and you’ll pick up easy marks that other candidates give away.</p>`,

@@ -1,9 +1,10 @@
 # Serve index.html as the home page, ahead of any leftover index.php
 DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^$ index.html [L]
 # Build sources and repo files are not part of the public site
-RewriteRule ^(src/|README\.md$|\.git) - [R=404,L]
+RewriteRule ^(src/|README\.md$|\.git|\.gitignore) - [R=404,L]
 </IfModule>

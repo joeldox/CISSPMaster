@@ -1,9 +1,10 @@
 // Home page and the request-training page.
-import { SITE, DOMAINS, VENDORS } from './site.mjs';
+import { SITE, DOMAINS, VENDORS, GUIDES } from './site.mjs';
 import { esc } from './layout.mjs';
 
 export const homeFaq = [
-  { q: 'Is this CISSP master class really free?', a: 'Yes. Every lesson, practice question and cheat sheet on CISSP Master is free to read, with no signup or login. If you want live instruction, you can ask for training options, but you never need to.' },
+  { q: 'What is a CISSP masterclass?', a: 'A CISSP masterclass is a structured course that teaches all eight domains of the ISC2 CISSP exam, usually with practice questions and exam strategy. This one is free and text based, so you read the lessons at your own pace instead of watching videos.' },
+  { q: 'Is this CISSP masterclass really free?', a: 'Yes. Every lesson, practice question and cheat sheet on CISSP Master is free to read, with no signup or login. If you want live instruction, you can ask for training options, but you never need to.' },
   { q: 'How long does it take to study for the CISSP?', a: 'Most self study candidates spend two to four months, often 10 to 15 hours a week. People with broad security experience across several domains tend to need less time than specialists.' },
   { q: 'How many questions are on the CISSP exam?', a: 'The English CISSP exam is computerized adaptive testing (CAT) with 100 to 150 questions over three hours. You need a scaled score of 700 out of 1000 to pass.' },
   { q: 'How much does the CISSP exam cost?', a: 'ISC2 lists the CISSP exam at $749 in the United States as of 2026. Prices differ by region, so confirm the current fee on isc2.org before you book.' },
@@ -13,7 +14,7 @@ export const homeFaq = [
 
 export function homeBody() {
   const cards = DOMAINS.map((d) => {
-    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam</span>${d.ready ? '<span class="card-go"><span>Start lesson →</span></span>' : '<span class="card-soon">Coming soon</span>'}`;
+    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam</span>${d.ready ? '<span class="card-go"><span>Start lesson</span></span>' : '<span class="card-soon">Coming soon</span>'}`;
     return d.ready ? `<a class="card" href="/${d.slug}/">${inner}</a>` : `<div class="card is-soon">${inner}</div>`;
   }).join('');
 
@@ -21,8 +22,8 @@ export function homeBody() {
 <section class="hero">
   <div class="wrap">
     <span class="pill">Free CISSP Master Class</span>
-    <h1>A free CISSP master class <span class="grad-text">you can read, not watch</span></h1>
-    <p class="lead">CISSP Master is a free online CISSP course built around all eight domains of the ISC2 exam. Each domain has plain language lessons, practice questions with explanations and a one page cheat sheet. No videos to sit through and no account to create.</p>
+    <h1>A free CISSP masterclass <span class="grad-text">you can read, not watch</span></h1>
+    <p class="lead">CISSP Master is a free CISSP master class built around all eight domains of the ISC2 exam. Each domain has plain language lessons, practice questions with explanations and a one page cheat sheet. No videos to sit through and no account to create.</p>
     <div class="hero-actions">
       <a class="btn" href="/${DOMAINS[0].slug}/">Start with Domain 1</a>
       <a class="btn btn-ghost" href="/request-training/">Prefer a live class?</a>
@@ -39,10 +40,27 @@ export function homeBody() {
 <section id="domains">
   <div class="section-head">
   <p class="eyebrow">The course</p>
-  <h2>What does the CISSP master class cover?</h2>
+  <h2>What does the CISSP masterclass cover?</h2>
   <p>The course follows the eight domains in the ISC2 CISSP exam outline effective April 15, 2024. The percentage on each card is that domain’s share of the exam, so you can see where the points are.</p>
   </div>
   <div class="cards">${cards}</div>
+</section>
+
+<section>
+  <h2>What is a CISSP masterclass?</h2>
+  <p>A CISSP masterclass is a full course for the Certified Information Systems Security Professional (CISSP) exam from ISC2. It walks through all eight domains, teaches the management mindset the exam rewards, and gives you practice questions to test yourself. Most are paid video courses or live classes. This one is free and written, so you can read a lesson on your lunch break, search it, and come back to a single table the night before your exam.</p>
+  <p>Written lessons have a practical edge for this exam. CISSP questions are long scenarios, so reading carefully is the skill you’re training anyway.</p>
+</section>
+
+<section>
+  <h2>Who is this free CISSP masterclass for?</h2>
+  <ul>
+    <li>Security professionals with a few years of experience who want a structured way through all eight domains</li>
+    <li>Technical people who keep missing questions because they answer like an engineer instead of a manager</li>
+    <li>Anyone comparing paid courses who wants to see what a full CISSP master class covers first</li>
+    <li>People who already took a bootcamp and need a review source for the weeks before the exam</li>
+  </ul>
+  <p>If you’re brand new to security, the CISSP probably isn’t your first certification. You need five years of paid experience to become fully certified, so check the <a href="/cissp-exam-cost-and-requirements/">CISSP requirements</a> before you start.</p>
 </section>
 
 <section>
@@ -75,6 +93,14 @@ export function homeBody() {
     </tbody>
   </table>
   <p>Source: <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">ISC2 CISSP certification page</a>. ISC2 updates the exam every few years, so check there before you book.</p>
+</section>
+
+<section id="guides">
+  <div class="section-head">
+  <p class="eyebrow">Guides</p>
+  <h2>Planning your CISSP prep</h2>
+  </div>
+  <div class="cards">${GUIDES.map((g) => `<a class="card" href="/${g.slug}/"><span class="card-title">${esc(g.title)}</span><span class="card-weight">${esc(g.blurb)}</span><span class="card-go"><span>Read the guide</span></span></a>`).join('')}</div>
 </section>
 
 <section class="cta-band">
@@ -142,4 +168,39 @@ document.querySelector('.request-form').addEventListener('submit', (e) => {
 });
 </script>
 </div>`;
+}
+
+export function aboutBody() {
+  return `
+<article class="article">
+  <span class="pill">About</span>
+  <h1>About CISSP Master</h1>
+  <p class="lead">CISSP Master is a free, text based CISSP masterclass. It covers all eight domains of the ISC2 Certified Information Systems Security Professional (CISSP) exam with written lessons, practice questions and cheat sheets, and it doesn’t ask you to sign up for anything.</p>
+
+  <h2>Why build a free CISSP master class?</h2>
+  <p>Most CISSP prep is locked behind paid video courses or week long bootcamps. Those work well for some people. Plenty of others just want to read the material, look something up quickly, and test themselves without paying first. This site is for them, and for anyone who wants to see what a full CISSP course covers before deciding whether to pay for one.</p>
+
+  <h2>How is the course written?</h2>
+  <p>Every domain follows the ISC2 CISSP exam outline effective April 15, 2024, objective by objective. Lessons are written in plain language with tables and worked examples. Practice questions are written for this site in the style of the exam, and each one explains why the right answer is right and why the most tempting wrong answer isn’t.</p>
+  <p>Exam rules such as fees, question counts and experience requirements come from ISC2’s published information. ISC2 changes these from time to time, so each page shows when it was last updated, and you should confirm anything important on <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a> before you book.</p>
+
+  <h2>Is CISSP Master connected to ISC2?</h2>
+  <p>No. CISSP is a registered certification mark of ISC2, Inc. CISSP Master is independent and isn’t affiliated with, endorsed by or sponsored by ISC2.</p>
+
+  <h2>How does the site pay for itself?</h2>
+  <p>The course is free and stays free. Some readers would rather learn with an instructor, so the <a href="/request-training/">compare training options</a> page lets you choose which CISSP training providers can contact you. CISSP Master may receive a referral fee from those providers. That doesn’t change what the lessons say, and your details only go to the providers you check.</p>
+
+  <h2>Where should you start?</h2>
+  <p>Start with <a href="/${DOMAINS[0].slug}/">Domain 1: Security and Risk Management</a>. It’s the largest domain at ${DOMAINS[0].weight}% of the exam and it sets the mindset the rest of the test expects. If you want a schedule, follow the <a href="/cissp-study-plan/">CISSP study plan</a>.</p>
+</article>`;
+}
+
+export function notFoundBody() {
+  return `
+<section class="not-found">
+  <span class="pill">Page not found</span>
+  <h1>That page doesn’t exist</h1>
+  <p class="lead">The link may be old or mistyped. The whole free CISSP masterclass is one click away.</p>
+  <p><a class="btn" href="/">Go to the course</a></p>
+</section>`;
 }

@@ -28,3 +28,11 @@ export const VENDORS = [
   { id: 'examnav', name: 'ExamNav', url: 'https://examnav.com/' },
   { id: 'intrinsec', name: 'Intrinsec Security', url: 'https://intrinsecsecurity.com/' },
 ];
+
+// Supporting guides (src/articles/<slug>.mjs). Shown on the home page and in the footer.
+export const GUIDES = [
+  { slug: 'cissp-study-plan', title: 'CISSP study plan', blurb: 'A 12 week plan, plus an 8 week version for experienced people.' },
+  { slug: 'cissp-exam-cost-and-requirements', title: 'CISSP exam cost and requirements', blurb: 'The exam fee, experience rules, endorsement and what it costs to keep.' },
+  { slug: 'cissp-masterclass-vs-bootcamp', title: 'CISSP masterclass vs bootcamp', blurb: 'Self paced, live online or in person. Which one fits how you learn.' },
+  { slug: 'is-a-cissp-masterclass-worth-it', title: 'Is a CISSP masterclass worth it?', blurb: 'What a good one covers, red flags, and free versus paid.' },
+];

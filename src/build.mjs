@@ -1,12 +1,11 @@
 // Builds the static site into the repo root, which Cloudways serves as public_html.
 // Run: node src/build.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, DOMAINS } from './site.mjs';
+import { SITE, DOMAINS, GUIDES } from './site.mjs';
 import { layout, esc } from './layout.mjs';
-import { homeBody, homeFaq, faqHtml, faqSchema, requestBody } from './pages.mjs';
-import domain1 from './content/domain-1.mjs';
+import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (rel, html) => {
@@ -15,14 +14,31 @@ const out = (rel, html) => {
   writeFileSync(file, html);
 };
 
-const content = { 1: domain1 };
+const SRC = dirname(fileURLToPath(import.meta.url));
+
+// Load every domain lesson that exists. A domain is "ready" when its content file is present.
+const content = {};
+for (const d of DOMAINS) {
+  const f = join(SRC, 'content', `domain-${d.n}.mjs`);
+  if (existsSync(f)) content[d.n] = (await import(f)).default;
+  d.ready = Boolean(content[d.n]);
+}
+// Load supporting articles listed in GUIDES.
+const articles = [];
+for (const g of GUIDES) {
+  const f = join(SRC, 'articles', `${g.slug}.mjs`);
+  if (existsSync(f)) articles.push((await import(f)).default);
+}
+const readyGuides = GUIDES.filter((g) => articles.some((a) => a.slug === g.slug));
+GUIDES.splice(0, GUIDES.length, ...readyGuides);
+
 const pages = [];
 
 // Home
 pages.push('/');
 out('index.html', layout({
-  title: 'Free CISSP Master Class: Online CISSP Course (2026)',
-  description: 'A free CISSP master class covering all 8 ISC2 exam domains with plain language lessons, practice questions and cheat sheets. No signup needed.',
+  title: 'Free CISSP Masterclass: Online CISSP Master Class 2026',
+  description: 'A free CISSP masterclass covering all 8 ISC2 exam domains with plain language lessons, 120 practice questions and cheat sheets. No signup or videos.',
   path: '/',
   sidebar: false,
   body: homeBody(),
@@ -79,7 +95,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
     <h2>Domain ${d.n} FAQ</h2>
     ${faqHtml(c.faq)}
   </section>
-  <p class="updated">Last updated ${SITE.updatedLabel}. Based on the ISC2 CISSP exam outline effective April 15, 2024.</p>
+  <p class="updated">Last updated ${SITE.updatedLabel}. Based on the ISC2 CISSP exam outline effective April 15, 2024. ${c.tabs[3].html.match(/class="question"/g)?.length || 0} practice questions on this page.</p>
   ${pager}
 </article>`;
 
@@ -112,13 +128,80 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
 }
 
 // Request training
-pages.push('/request-training/');
+
 out('request-training/index.html', layout({
   title: 'Compare CISSP Training Options | CISSP Master',
   description: 'Tell us how and when you want to study for the CISSP and choose which training providers, from live online classes to bootcamps, can contact you.',
   path: '/request-training/',
   sidebar: false,
+  noindex: true,
   body: requestBody(),
+}));
+
+// Articles
+const byslug = Object.fromEntries(articles.map((a) => [a.slug, a]));
+for (const a of articles) {
+  const path = `/${a.slug}/`;
+  pages.push(path);
+  const related = (a.related || []).filter((r) => byslug[r]).map((r) => {
+    const g = GUIDES.find((x) => x.slug === r);
+    return `<a class="card" href="/${r}/"><span class="card-title">${esc(g ? g.title : byslug[r].h1)}</span>${g ? `<span class="card-weight">${esc(g.blurb)}</span>` : ''}<span class="card-go"><span>Read the guide</span></span></a>`;
+  }).join('');
+  const body = `
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">CISSP Master Class</a> / ${esc(a.pill)}</nav>
+  <span class="pill">${esc(a.pill)}</span>
+  <h1>${esc(a.h1)}</h1>
+  ${a.lead}
+  ${a.body}
+  <section class="cta-band small">
+    <h2>Start the free CISSP masterclass</h2>
+    <p>Eight domains of written lessons, practice questions with explanations and a cheat sheet for each. No signup.</p>
+    <a class="btn" href="/${DOMAINS[0].slug}/">Start with Domain 1</a>
+  </section>
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    ${faqHtml(a.faq)}
+  </section>
+  ${related ? `<section class="related"><h2>Related guides</h2><div class="cards">${related}</div></section>` : ''}
+  <p class="updated">Last updated ${SITE.updatedLabel}.</p>
+</article>`;
+  out(`${a.slug}/index.html`, layout({
+    title: a.metaTitle, description: a.description, path, sidebar: false, type: 'article', body,
+    schema: [
+      {
+        '@context': 'https://schema.org', '@type': 'Article',
+        headline: a.h1, description: a.description, url: SITE.url + path,
+        image: SITE.url + '/assets/og-image.png',
+        dateModified: SITE.updated, datePublished: SITE.updated, inLanguage: 'en',
+        author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/about/' },
+        publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: SITE.url + '/apple-touch-icon.png' } },
+      },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CISSP Master Class', item: SITE.url + '/' },
+          { '@type': 'ListItem', position: 2, name: a.pill, item: SITE.url + path },
+        ],
+      },
+      faqSchema(a.faq),
+    ],
+  }));
+}
+
+// About
+pages.push('/about/');
+out('about/index.html', layout({
+  title: 'About CISSP Master: A Free, Independent CISSP Course',
+  description: 'Who CISSP Master is for, how the free CISSP masterclass is written and kept current, how the site is funded, and its independence from ISC2.',
+  path: '/about/', sidebar: false, body: aboutBody(),
+  schema: [{ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/apple-touch-icon.png', description: 'A free, independent CISSP masterclass.' }],
+}));
+
+// 404
+out('404.html', layout({
+  title: 'Page not found | CISSP Master', description: 'This page doesn’t exist. Go to the free CISSP masterclass.',
+  path: '/404.html', sidebar: false, noindex: true, body: notFoundBody(),
 }));
 
 // sitemap, robots, llms.txt
@@ -139,8 +222,11 @@ out('llms.txt', `# ${SITE.name}
 ## Course
 ${DOMAINS.filter((d) => d.ready).map((d) => `- [Domain ${d.n}: ${d.name}](${SITE.url}/${d.slug}/): ${d.weight}% of the CISSP exam`).join('\n')}
 
-## Other
-- [Compare CISSP training options](${SITE.url}/request-training/)
+## Guides
+${articles.map((a) => `- [${a.h1}](${SITE.url}/${a.slug}/): ${a.description}`).join('\n')}
+
+## About
+- [About CISSP Master](${SITE.url}/about/)
 `);
 
 console.log(`Built ${pages.length} pages.`);

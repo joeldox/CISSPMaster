@@ -110,6 +110,48 @@ export default {
 <h2>Which threat modeling methods should you know?</h2>
 <p>STRIDE, created at Microsoft, sorts threats into six types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. PASTA (Process for Attack Simulation and Threat Analysis) is a seven stage, risk centered method that starts from business objectives. You may also see DREAD, an older scoring model for ranking threats, and attack trees.</p>
 
+<h2>What does security governance mean on the CISSP?</h2>
+<p>Security governance is how senior leadership sets direction for security and holds people accountable for it. The exam wants security to support the business, so a security program exists to protect the organization’s mission, not the other way around.</p>
+<p>Know who does what. Senior management (the board and executives) owns the risk and is ultimately accountable. The chief information security officer (CISO) runs the program and advises leadership. Data owners decide classification and access for their data, and custodians carry out the day to day protection. A security steering committee is how business units and security agree on priorities.</p>
+<p>Governance also comes in layers of planning. A strategic plan covers roughly three to five years, a tactical plan about a year, and operational plans cover the next weeks or months. Control frameworks give the program structure. The ones worth recognizing are ISO/IEC 27001 and 27002, the NIST Cybersecurity Framework (CSF 2.0 added a sixth function, Govern), NIST SP 800-53, COBIT for IT governance and the CIS Critical Security Controls.</p>
+
+<h2>Which laws and regulations come up in Domain 1?</h2>
+<p>The exam won’t make you a lawyer, but it expects you to know what major laws protect and how legal systems differ. Civil (code) law, common law and religious law are the main systems. In the US, criminal law punishes crimes against society, civil law settles disputes between parties, and administrative law covers rules from government agencies.</p>
+<table>
+<thead><tr><th>Law or rule</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td>GDPR (EU General Data Protection Regulation)</td><td>Personal data of people in the EU. Breach notification to the supervisory authority within 72 hours, fines up to 4% of global annual turnover or €20 million, whichever is higher.</td></tr>
+<tr><td>HIPAA</td><td>US health information held by covered entities and their business associates</td></tr>
+<tr><td>GLBA</td><td>Customer financial information at US financial institutions</td></tr>
+<tr><td>SOX (Sarbanes-Oxley)</td><td>Accuracy of financial reporting at US public companies, including IT controls behind it</td></tr>
+<tr><td>PCI DSS</td><td>Cardholder data. It’s an industry standard enforced by contract, not a law.</td></tr>
+<tr><td>CFAA (Computer Fraud and Abuse Act)</td><td>US federal law against unauthorized access to computers</td></tr>
+<tr><td>FISMA</td><td>Security programs at US federal agencies</td></tr>
+</tbody>
+</table>
+<p>Intellectual property shows up too. Copyright protects expression (code, writing) automatically. Patents protect inventions for about 20 years in exchange for public disclosure. Trademarks protect brand names and logos. Trade secrets stay protected only as long as you keep them secret, usually with NDAs. On the import and export side, know that cryptography exports are controlled, by the Export Administration Regulations (EAR) in the US and the Wassenaar Arrangement internationally.</p>
+<p>For transborder data flow, the key idea is that personal data can’t simply leave the EU for a country without adequate protection. Mechanisms like standard contractual clauses and adequacy decisions make those transfers legal.</p>
+
+<h2>What are the types of investigations?</h2>
+<table>
+<thead><tr><th>Type</th><th>Who drives it</th><th>Standard of proof</th></tr></thead>
+<tbody>
+<tr><td>Administrative (operational)</td><td>The organization, for internal issues like policy violations</td><td>Lowest. Whatever the organization needs to make a decision.</td></tr>
+<tr><td>Civil</td><td>One party suing another</td><td>Preponderance of the evidence (more likely than not)</td></tr>
+<tr><td>Criminal</td><td>Law enforcement and prosecutors</td><td>Beyond a reasonable doubt</td></tr>
+<tr><td>Regulatory</td><td>Government agencies checking compliance</td><td>Varies by regulator</td></tr>
+<tr><td>Industry standards</td><td>Bodies like the PCI Security Standards Council</td><td>Set by the standard</td></tr>
+</tbody>
+</table>
+<p>One judgment call to remember: an administrative investigation can turn criminal. Handle evidence carefully from the start, because you may not know on day one where the case will end up. Evidence handling itself is covered in Domain 7.</p>
+
+<h2>What is supply chain risk management?</h2>
+<p>Supply chain risk management (SCRM) is managing the risk that comes in through vendors, hardware, software and service providers. Your security is only as strong as the weakest supplier with access to your systems or data. The SolarWinds Orion compromise in 2020 is the case everyone cites, where attackers slipped malicious code into a trusted software update.</p>
+<p>Exam level controls include assessing suppliers before you sign, writing security requirements and audit rights into contracts, asking for third party assessments such as SOC 2 reports, minimum security requirements for vendors, and service level requirements. For hardware and firmware, watch for tampering and counterfeits, and know that a software bill of materials (SBOM) lists the components inside a product so you can track vulnerabilities in them.</p>
+
+<h2>How do security awareness, training and education differ?</h2>
+<p>Awareness changes behavior across everyone, with things like posters, phishing simulations and short reminders. Training teaches specific skills to people who need them for their job, such as secure coding for developers. Education builds deeper understanding over a longer time, like a degree or a certification such as the CISSP. Programs should be refreshed at least once a year and whenever things change, and the exam likes you to measure them, for example by tracking phishing simulation click rates over time. Methods worth knowing include social engineering exercises, gamification and security champions inside business units.</p>
+
 <h2>What should you know about personnel security?</h2>
 <p>Expect questions on background checks before hire, nondisclosure agreements, job rotation and mandatory vacations (both help uncover fraud), separation of duties and least privilege. On termination, access should be removed at or before the moment the person is told, and an escort plus exit interview are standard for sensitive roles.</p>`,
     },
@@ -181,6 +223,66 @@ export default {
 <p><strong>5.</strong> Which document is NOT mandatory?</p>
 <ol type="A"><li>Standard</li><li>Procedure</li><li>Baseline</li><li>Guideline</li></ol>
 <details><summary>Show answer</summary><p>D. Guidelines are recommendations. Policies, standards, baselines and procedures are all required.</p></details>
+</div>
+
+<div class="question">
+<p><strong>6.</strong> A new CISO finds that the company has no information security policy. What should the CISO do FIRST?</p>
+<ol type="A"><li>Get senior management support and approval to create a security policy</li><li>Buy a next generation firewall</li><li>Run a vulnerability scan of all servers</li><li>Write detailed procedures for the help desk</li></ol>
+<details><summary>Show answer</summary><p>A. Policy sets direction for everything else, and it only works with senior management behind it. A scan (C) feels productive, but without a policy there’s no agreed standard to measure results against.</p></details>
+</div>
+
+<div class="question">
+<p><strong>7.</strong> An EU company discovers a breach of customer personal data. Under GDPR, how soon must it normally notify the supervisory authority?</p>
+<ol type="A"><li>Within 24 hours</li><li>Within 30 days</li><li>Only if customers complain</li><li>Within 72 hours of becoming aware of it</li></ol>
+<details><summary>Show answer</summary><p>D. GDPR requires notification within 72 hours where feasible. 24 hours (A) is a common guess but isn’t the GDPR rule.</p></details>
+</div>
+
+<div class="question">
+<p><strong>8.</strong> A company protects its product formula by limiting access and having employees sign nondisclosure agreements. It never files for legal registration. Which protection is it relying on?</p>
+<ol type="A"><li>Patent</li><li>Copyright</li><li>Trade secret</li><li>Trademark</li></ol>
+<details><summary>Show answer</summary><p>C. A trade secret stays protected only while it stays secret, which is why NDAs and access limits matter. A patent (A) would require publicly disclosing the formula.</p></details>
+</div>
+
+<div class="question">
+<p><strong>9.</strong> Which control is MOST likely to uncover fraud that an employee is hiding by doing the same task every day?</p>
+<ol type="A"><li>Mandatory vacation</li><li>Least privilege</li><li>Background checks</li><li>Nondisclosure agreements</li></ol>
+<details><summary>Show answer</summary><p>A. When someone else has to do the work while the employee is away, hidden activity tends to surface. Least privilege (B) limits what a person can do but won’t expose something already going on.</p></details>
+</div>
+
+<div class="question">
+<p><strong>10.</strong> Which threat category in STRIDE covers an attacker changing data in transit between two systems?</p>
+<ol type="A"><li>Spoofing</li><li>Tampering</li><li>Repudiation</li><li>Elevation of privilege</li></ol>
+<details><summary>Show answer</summary><p>B. Tampering is unauthorized modification of data. Spoofing (A) is pretending to be someone else, which may be how the attacker got in, but it isn’t the change to the data itself.</p></details>
+</div>
+
+<div class="question">
+<p><strong>11.</strong> A company is suing a former vendor for breach of contract after a data leak. What standard of proof applies?</p>
+<ol type="A"><li>Beyond a reasonable doubt</li><li>Whatever management decides</li><li>Clear and convincing evidence in every case</li><li>Preponderance of the evidence</li></ol>
+<details><summary>Show answer</summary><p>D. Civil cases are decided on the preponderance of the evidence, meaning more likely than not. Beyond a reasonable doubt (A) is the criminal standard.</p></details>
+</div>
+
+<div class="question">
+<p><strong>12.</strong> Management decides a low risk isn’t worth the cost of a control. What MUST happen for this to be valid risk acceptance?</p>
+<ol type="A"><li>The risk must be transferred to an insurer</li><li>The IT team must stop monitoring the asset</li><li>The decision must be documented and approved by someone with authority to accept the risk</li><li>The asset must be removed from the risk register</li></ol>
+<details><summary>Show answer</summary><p>C. Acceptance is a formal, informed decision by the right person, and the risk stays on the register so it can be reviewed later. Removing it from the register (D) turns acceptance into ignoring the risk.</p></details>
+</div>
+
+<div class="question">
+<p><strong>13.</strong> Which activity is the BEST example of due diligence?</p>
+<ol type="A"><li>Reviewing a cloud provider’s SOC 2 report before signing the contract</li><li>Applying patches every month</li><li>Locking the server room door</li><li>Encrypting backup tapes</li></ol>
+<details><summary>Show answer</summary><p>A. Due diligence is the investigation and research before you act. Patching (B) and the other options are due care, the ongoing actions of protecting assets.</p></details>
+</div>
+
+<div class="question">
+<p><strong>14.</strong> A hardware supplier is found to be shipping devices with tampered firmware. Which program is MOST directly responsible for addressing this risk?</p>
+<ol type="A"><li>Security awareness training</li><li>Business impact analysis</li><li>Threat modeling of internal apps</li><li>Supply chain risk management</li></ol>
+<details><summary>Show answer</summary><p>D. Supply chain risk management covers risk introduced through suppliers, including hardware and firmware integrity. A BIA (B) tells you how bad an outage would be, not how to manage supplier risk.</p></details>
+</div>
+
+<div class="question">
+<p><strong>15.</strong> A company wants to know whether its phishing awareness program is working. Which measure is MOST useful?</p>
+<ol type="A"><li>The number of posters in the office</li><li>Whether employees signed the acceptable use policy</li><li>The trend in phishing simulation click and report rates over time</li><li>The length of the training videos</li></ol>
+<details><summary>Show answer</summary><p>C. A falling click rate and rising report rate show behavior is changing, which is the goal of awareness. A signed policy (B) proves acknowledgment, not changed behavior.</p></details>
 </div>`,
     },
     {
@@ -202,6 +304,10 @@ export default {
 <tr><th>Mandatory documents</th><td>Policy, standard, baseline, procedure (not guidelines)</td></tr>
 <tr><th>Due diligence vs due care</th><td>Knowing vs doing</td></tr>
 <tr><th>Fraud detection controls</th><td>Job rotation, mandatory vacation, separation of duties</td></tr>
+<tr><th>GDPR breach notice</th><td>72 hours to the supervisory authority</td></tr>
+<tr><th>Proof standards</th><td>Criminal: beyond a reasonable doubt. Civil: preponderance of the evidence.</td></tr>
+<tr><th>Intellectual property</th><td>Copyright (expression), patent (invention, about 20 years), trademark (brand), trade secret (kept secret)</td></tr>
+<tr><th>Awareness vs training vs education</th><td>Behavior for everyone, skills for a role, deep understanding over time</td></tr>
 </tbody>
 </table>`,
     },

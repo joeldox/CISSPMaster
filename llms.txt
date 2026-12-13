@@ -4,6 +4,15 @@
 
 ## Course
 - [Domain 1: Security and Risk Management](https://cisspmaster.com/domain-1-security-and-risk-management/): 16% of the CISSP exam
+- [Domain 2: Asset Security](https://cisspmaster.com/domain-2-asset-security/): 10% of the CISSP exam
+- [Domain 3: Security Architecture and Engineering](https://cisspmaster.com/domain-3-security-architecture-and-engineering/): 13% of the CISSP exam
+- [Domain 5: Identity and Access Management (IAM)](https://cisspmaster.com/domain-5-identity-and-access-management/): 13% of the CISSP exam
+- [Domain 6: Security Assessment and Testing](https://cisspmaster.com/domain-6-security-assessment-and-testing/): 12% of the CISSP exam
+- [Domain 8: Software Development Security](https://cisspmaster.com/domain-8-software-development-security/): 10% of the CISSP exam
 
-## Other
-- [Compare CISSP training options](https://cisspmaster.com/request-training/)
+## Guides
+- [CISSP masterclass vs bootcamp: which one fits you?](https://cisspmaster.com/cissp-masterclass-vs-bootcamp/): CISSP masterclass vs bootcamp vs live online class vs books. Compare format, pace, cost and accountability to pick the CISSP prep that fits how you learn.
+- [Is a CISSP masterclass worth it?](https://cisspmaster.com/is-a-cissp-masterclass-worth-it/): Is a CISSP masterclass worth it? What a good one covers, red flags to avoid, free vs paid options, and a checklist for judging any CISSP course before you start.
+
+## About
+- [About CISSP Master](https://cisspmaster.com/about/)

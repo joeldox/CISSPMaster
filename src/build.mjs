@@ -78,7 +78,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
     });
     const src = (SOURCES[d.n] || []).map(([title, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${esc(title)}</a></li>`).join('');
     t.html = `<nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol>${toc.join('')}</ol></nav>${html}`
-      + (src ? `<h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources">${src}</ul>` : '');
+      + (src ? `<h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources">${src}</ul><p>Stuck on a term? The <a href="/cissp-glossary/">CISSP glossary</a> defines the key acronyms from all eight domains, and the <a href="/cissp-practice-questions/">practice question hub</a> has a sample from every domain.</p>` : '');
   }
 
   const tabList = c.tabs.map((t, k) =>

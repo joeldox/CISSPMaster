@@ -77,7 +77,7 @@ export function homeBody() {
       <tr><td>Cheat Sheet</td><td>One table with the facts to memorize the week before your test</td></tr>
     </tbody>
   </table>
-  <p>Start with Domain 1 even if you know it well. It sets the management mindset the rest of the exam expects.</p>
+  <p>Start with Domain 1 even if you know it well. It sets the management mindset the rest of the exam expects, and our guide on <a href="/how-to-think-like-a-manager-cissp/">how to think like a manager</a> shows that habit in action. Want to test yourself first? Try the <a href="/cissp-practice-questions/">free CISSP practice questions</a>, with a sample from every domain.</p>
 </section>
 
 <section id="exam">
@@ -107,7 +107,7 @@ export function homeBody() {
 ${DOMAINS.map((d) => `      <tr><td>${d.n}. ${esc(d.name)}${d.name2027 ? `<br><small>Renamed ${esc(d.name2027)}</small>` : ''}</td><td>${d.weight}%</td><td>${d.w2027}%</td></tr>`).join('\n')}
     </tbody>
   </table>
-  <p>ISC2 says the update mostly refines wording and adds named technologies to topics the exam already covers. Examples include AI ethics and adversarial AI, post-quantum cryptography, operational technology, cloud-native application protection platforms (CNAPP), SOAR, EDR and XDR, immutable backups, the NIST Secure Software Development Framework and memory-safe languages. The security principles behind them don’t change, and that’s what this course teaches. We’ll add the new named topics to each domain before the switch.</p>
+  <p>ISC2 says the update mostly refines wording and adds named technologies to topics the exam already covers. Examples include AI ethics and adversarial AI, post-quantum cryptography, operational technology, cloud-native application protection platforms (CNAPP), SOAR, EDR and XDR, immutable backups, the NIST Secure Software Development Framework and memory-safe languages. The security principles behind them don’t change, and that’s what this course teaches. We’ll add the new named topics to each domain before the switch. For a domain by domain breakdown and advice on which outline to study, read our <a href="/cissp-2027-exam-outline-changes/">CISSP 2027 outline changes guide</a>.</p>
 </section>
 
 <section id="guides">

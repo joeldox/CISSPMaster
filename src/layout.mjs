@@ -53,6 +53,7 @@ ${ld}
     <a class="logo" href="/"><i class="logo-mark" aria-hidden="true"></i><b>CISSP<span>MASTER</span></b></a>
     <nav class="top-nav" aria-label="Main">
       <a href="/#domains">Course</a>
+      <a href="/cissp-practice-questions/">Practice</a>
       <a href="/cissp-study-plan/">Study plan</a>
       <a href="/cissp-exam-cost-and-requirements/">Exam &amp; cost</a>
       <a href="/about/">About</a>

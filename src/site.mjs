@@ -44,6 +44,11 @@ export const GUIDES = [
   { slug: 'cissp-exam-cost-and-requirements', title: 'CISSP exam cost and requirements', blurb: 'The exam fee, experience rules, endorsement and what it costs to keep.' },
   { slug: 'cissp-masterclass-vs-bootcamp', title: 'CISSP masterclass vs bootcamp', blurb: 'Self paced, live online or in person. Which one fits how you learn.' },
   { slug: 'is-a-cissp-masterclass-worth-it', title: 'Is a CISSP masterclass worth it?', blurb: 'What a good one covers, red flags, and free versus paid.' },
+  { slug: 'cissp-practice-questions', title: 'CISSP practice questions', blurb: '120 free questions with explanations, plus a sample from every domain.' },
+  { slug: 'how-to-think-like-a-manager-cissp', title: 'Think like a manager', blurb: 'How to read CISSP questions the way ISC2 writes them.' },
+  { slug: 'how-hard-is-the-cissp-exam', title: 'How hard is the CISSP?', blurb: 'What makes it hard, how the adaptive exam works and how to know you’re ready.' },
+  { slug: 'cissp-2027-exam-outline-changes', title: 'CISSP 2027 outline changes', blurb: 'The new domain weights from April 15, 2027 and which outline to study.' },
+  { slug: 'cissp-glossary', title: 'CISSP glossary', blurb: 'Key CISSP terms and acronyms in plain language, linked to the lessons.' },
 ];
 
 // Primary sources shown at the end of each domain's Key Concepts tab.

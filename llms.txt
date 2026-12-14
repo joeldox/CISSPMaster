@@ -17,6 +17,8 @@
 - [CISSP exam cost and requirements in 2026](https://cisspmaster.com/cissp-exam-cost-and-requirements/): CISSP exam cost and requirements for 2026: the $749 exam fee, the $135 yearly fee, experience rules, Associate of ISC2, endorsement, CPEs and retakes.
 - [CISSP masterclass vs bootcamp: which one fits you?](https://cisspmaster.com/cissp-masterclass-vs-bootcamp/): CISSP masterclass vs bootcamp vs live online class vs books. Compare format, pace, cost and accountability to pick the CISSP prep that fits how you learn.
 - [Is a CISSP masterclass worth it?](https://cisspmaster.com/is-a-cissp-masterclass-worth-it/): Is a CISSP masterclass worth it? What a good one covers, red flags to avoid, free vs paid, and a checklist for judging any CISSP course before you start.
+- [Free CISSP practice questions with explanations](https://cisspmaster.com/cissp-practice-questions/): 120 free CISSP practice questions with explained answers, 15 for each of the eight ISC2 domains. Try a sample from every domain, no signup needed.
+- [How hard is the CISSP exam?](https://cisspmaster.com/how-hard-is-the-cissp-exam/): How hard is the CISSP exam? Why it feels tough, how the adaptive CAT format works, which domains trip people up, how to know you’re ready and what to do if you fail.
 
 ## About
 - [About CISSP Master](https://cisspmaster.com/about/)

@@ -215,8 +215,19 @@ for (const a of articles) {
         ],
       },
       faqSchema(a.faq),
+      ...glossarySchema(a, path),
     ],
   }));
+}
+
+// A DefinedTermSet for pages that hold a <dl class="glossary">.
+function glossarySchema(a, path) {
+  if (!a.body.includes('class="glossary"')) return [];
+  const strip = (h) => h.replace(/<a\b[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const terms = [...a.body.matchAll(/<dt id="([^"]+)">([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map(([, id, t, d]) => ({
+    '@type': 'DefinedTerm', name: strip(t), description: strip(d), url: `${SITE.url}${path}#${id}`,
+  }));
+  return [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: a.h1, url: SITE.url + path, hasDefinedTerm: terms }];
 }
 
 // About

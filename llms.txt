@@ -14,13 +14,14 @@
 
 ## Guides
 - [CISSP study plan: a 12 week schedule that works](https://cisspmaster.com/cissp-study-plan/): A free 12 week CISSP study plan built on the eight exam domains and their weights, plus an 8 week plan for experienced pros, practice tips and exam day advice.
-- [CISSP exam cost and requirements in 2026](https://cisspmaster.com/cissp-exam-cost-and-requirements/): CISSP exam cost and requirements for 2026: the $749 exam fee, the $135 yearly fee, experience rules, Associate of ISC2, endorsement, CPEs and retakes.
-- [CISSP masterclass vs bootcamp: which one fits you?](https://cisspmaster.com/cissp-masterclass-vs-bootcamp/): CISSP masterclass vs bootcamp vs live online class vs books. Compare format, pace, cost and accountability to pick the CISSP prep that fits how you learn.
-- [Is a CISSP masterclass worth it?](https://cisspmaster.com/is-a-cissp-masterclass-worth-it/): Is a CISSP masterclass worth it? What a good one covers, red flags to avoid, free vs paid, and a checklist for judging any CISSP course before you start.
 - [Free CISSP practice questions with explanations](https://cisspmaster.com/cissp-practice-questions/): 120 free CISSP practice questions with explained answers, 15 for each of the eight ISC2 domains. Try a sample from every domain, no signup needed.
 - [How to think like a manager on the CISSP exam](https://cisspmaster.com/how-to-think-like-a-manager-cissp/): What the CISSP manager mindset means, how to read FIRST, BEST and MOST questions, the traps engineers fall into, and worked examples with full reasoning.
 - [How hard is the CISSP exam?](https://cisspmaster.com/how-hard-is-the-cissp-exam/): How hard is the CISSP exam? Why it feels tough, how the adaptive CAT format works, the hardest domains, how to tell you’re ready and what to do if you fail.
+- [CISSP exam cost and requirements in 2026](https://cisspmaster.com/cissp-exam-cost-and-requirements/): CISSP exam cost and requirements for 2026: the $749 exam fee, the $135 yearly fee, experience rules, Associate of ISC2, endorsement, CPEs and retakes.
 - [CISSP 2027 exam outline changes: what’s new and what to study](https://cisspmaster.com/cissp-2027-exam-outline-changes/): The new CISSP exam outline starts April 15, 2027. See the new domain weights, the Domain 1 rename, what ISC2 added to each domain and which outline to study.
+- [CISSP masterclass vs bootcamp: which one fits you?](https://cisspmaster.com/cissp-masterclass-vs-bootcamp/): CISSP masterclass vs bootcamp vs live online class vs books. Compare format, pace, cost and accountability to pick the CISSP prep that fits how you learn.
+- [Is a CISSP masterclass worth it?](https://cisspmaster.com/is-a-cissp-masterclass-worth-it/): Is a CISSP masterclass worth it? What a good one covers, red flags to avoid, free vs paid, and a checklist for judging any CISSP course before you start.
+- [CISSP glossary: key terms in plain language](https://cisspmaster.com/cissp-glossary/): A free CISSP glossary of 180 key terms and acronyms, from ALE, BIA and RPO to Kerberos, SAML and zero trust, each in plain language and linked to its domain.
 
 ## About
 - [About CISSP Master](https://cisspmaster.com/about/)

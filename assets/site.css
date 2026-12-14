@@ -231,3 +231,10 @@ details p { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; backgroun
 .panel h2[id] { scroll-margin-top: 150px; }
 .sources li { margin: 6px 0; }
 @media (max-width: 960px) { .toc ol { columns: 1; } }
+
+/* Glossary page */
+.toc-letters { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 700; }
+.glossary { margin: 0 0 8px; }
+.glossary dt { font-weight: 700; color: var(--ink); margin-top: 18px; scroll-margin-top: 90px; }
+.glossary dd { margin: 4px 0 0; color: inherit; }
+.article h2[id] { scroll-margin-top: 90px; }

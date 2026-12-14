@@ -60,60 +60,13 @@ export default {
 <h2>What is the CIA triad?</h2>
 <p>Confidentiality keeps information away from people who shouldn’t see it. Integrity makes sure data isn’t changed without authorization. Availability means systems and data are there when authorized users need them. The exam also adds authenticity (proof that something is genuine) and nonrepudiation (a sender can’t later deny an action, usually backed by digital signatures).</p>
 
-<h2>What is the difference between due care and due diligence?</h2>
-<p>Due diligence is the research and planning: knowing your risks, assessing vendors, understanding what the law requires. Due care is acting on it: actually putting reasonable controls in place and keeping them running. A common memory trick is “diligence is doing your homework, care is doing the right thing.” Failing at due care is what usually gets an organization found negligent.</p>
-
-<h2>How do policies, standards, procedures and guidelines differ?</h2>
-<table>
-<thead><tr><th>Document</th><th>Mandatory?</th><th>What it does</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td>Policy</td><td>Yes</td><td>High level statement of management intent, approved by senior leadership</td><td>“All company data must be classified.”</td></tr>
-<tr><td>Standard</td><td>Yes</td><td>Specific required technology or method that supports a policy</td><td>“Laptops use full disk encryption with AES 256.”</td></tr>
-<tr><td>Baseline</td><td>Yes</td><td>Minimum security configuration for a system type</td><td>A hardened server build image</td></tr>
-<tr><td>Procedure</td><td>Yes</td><td>Step by step instructions</td><td>How to onboard a new hire’s account</td></tr>
-<tr><td>Guideline</td><td>No</td><td>Recommended practice where flexibility is allowed</td><td>Tips for writing strong passphrases</td></tr>
-</tbody>
-</table>
-
-<h2>How do you calculate risk on the CISSP exam?</h2>
-<p>Quantitative risk analysis uses three formulas you should know cold.</p>
-<ul>
-<li>Single loss expectancy: SLE = asset value (AV) × exposure factor (EF)</li>
-<li>Annualized loss expectancy: ALE = SLE × annualized rate of occurrence (ARO)</li>
-<li>Value of a safeguard = ALE before the control − ALE after the control − annual cost of the control</li>
-</ul>
-<p>Worked example: a $200,000 server room has a flood exposure factor of 25%, so SLE is $50,000. Floods are expected once every 10 years, so ARO is 0.1 and ALE is $5,000 a year. A control that costs $8,000 a year to stop a $5,000 a year loss isn’t worth buying.</p>
-<p>Qualitative analysis ranks risk with categories like high, medium and low, often on a likelihood and impact matrix. It’s faster and works when you can’t put a solid dollar value on an asset.</p>
-
-<h2>What are the four ways to respond to risk?</h2>
-<ul>
-<li>Avoid it by stopping the activity that creates the risk.</li>
-<li>Mitigate (reduce) it with controls.</li>
-<li>Transfer (share) it, usually through insurance or a contract.</li>
-<li>Accept it, which requires a documented decision by someone with the authority to accept.</li>
-</ul>
-<p>Ignoring a risk is never a valid answer. Residual risk is what remains after your controls, and total risk is the risk before any controls are applied.</p>
-
-<h2>What do RTO, RPO and MTD mean?</h2>
-<p>These come from the business impact analysis (BIA), which identifies critical processes and how long the business can survive without them.</p>
-<table>
-<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td>MTD (maximum tolerable downtime)</td><td>The longest a process can be down before the damage is unacceptable. Also called MAO, maximum allowable outage.</td></tr>
-<tr><td>RTO (recovery time objective)</td><td>The target time to get the system back up</td></tr>
-<tr><td>WRT (work recovery time)</td><td>Time to verify data and get the process fully working after the system is restored</td></tr>
-<tr><td>RPO (recovery point objective)</td><td>How much data loss, measured in time, the business can tolerate. It drives backup frequency.</td></tr>
-</tbody>
-</table>
-<p>The relationship to remember is RTO + WRT ≤ MTD.</p>
-
-<h2>Which threat modeling methods should you know?</h2>
-<p>STRIDE, created at Microsoft, sorts threats into six types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. PASTA (Process for Attack Simulation and Threat Analysis) is a seven stage, risk centered method that starts from business objectives. You may also see DREAD, an older scoring model for ranking threats, and attack trees.</p>
-
 <h2>What does security governance mean on the CISSP?</h2>
 <p>Security governance is how senior leadership sets direction for security and holds people accountable for it. The exam wants security to support the business, so a security program exists to protect the organization’s mission, not the other way around.</p>
 <p>Know who does what. Senior management (the board and executives) owns the risk and is ultimately accountable. The chief information security officer (CISO) runs the program and advises leadership. Data owners decide classification and access for their data, and custodians carry out the day to day protection. A security steering committee is how business units and security agree on priorities.</p>
 <p>Governance also comes in layers of planning. A strategic plan covers roughly three to five years, a tactical plan about a year, and operational plans cover the next weeks or months. Control frameworks give the program structure. The ones worth recognizing are ISO/IEC 27001 and 27002, the NIST Cybersecurity Framework (CSF 2.0 added a sixth function, Govern), NIST SP 800-53, COBIT for IT governance and the CIS Critical Security Controls.</p>
+
+<h2>What is the difference between due care and due diligence?</h2>
+<p>Due diligence is the research and planning: knowing your risks, assessing vendors, understanding what the law requires. Due care is acting on it: actually putting reasonable controls in place and keeping them running. A common memory trick is “diligence is doing your homework, care is doing the right thing.” Failing at due care is what usually gets an organization found negligent.</p>
 
 <h2>Which laws and regulations come up in Domain 1?</h2>
 <p>The exam won’t make you a lawyer, but it expects you to know what major laws protect and how legal systems differ. Civil (code) law, common law and religious law are the main systems. In the US, criminal law punishes crimes against society, civil law settles disputes between parties, and administrative law covers rules from government agencies.</p>
@@ -145,15 +98,100 @@ export default {
 </table>
 <p>One judgment call to remember: an administrative investigation can turn criminal. Handle evidence carefully from the start, because you may not know on day one where the case will end up. Evidence handling itself is covered in Domain 7.</p>
 
+<h2>How do policies, standards, procedures and guidelines differ?</h2>
+<table>
+<thead><tr><th>Document</th><th>Mandatory?</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Policy</td><td>Yes</td><td>High level statement of management intent, approved by senior leadership</td><td>“All company data must be classified.”</td></tr>
+<tr><td>Standard</td><td>Yes</td><td>Specific required technology or method that supports a policy</td><td>“Laptops use full disk encryption with AES 256.”</td></tr>
+<tr><td>Baseline</td><td>Yes</td><td>Minimum security configuration for a system type</td><td>A hardened server build image</td></tr>
+<tr><td>Procedure</td><td>Yes</td><td>Step by step instructions</td><td>How to onboard a new hire’s account</td></tr>
+<tr><td>Guideline</td><td>No</td><td>Recommended practice where flexibility is allowed</td><td>Tips for writing strong passphrases</td></tr>
+</tbody>
+</table>
+
+<h2>What goes into business continuity planning?</h2>
+<p>Business continuity planning (BCP) keeps critical business functions running during and after a disruption. Domain 1 focuses on the planning side, while running and testing the plans is covered in Domain 7.</p>
+<p>The planning starts with project scope and senior management support. Without an executive sponsor, the plan won’t get people, budget or priority. Next comes a BCP team with members from every major business unit, not just IT, plus legal and HR. Then the business impact analysis (BIA) ranks processes by how critical they are and sets the MTD, RTO and RPO for each. After that, the team designs continuity strategies, writes the plan and gets it approved.</p>
+<p>Know the difference from disaster recovery. BCP is about keeping the business functioning. Disaster recovery planning (DRP) is the narrower job of restoring IT systems and facilities. On the exam, if the question is about protecting the business as a whole, the answer leans toward BCP. The first priority in both is always the safety of people.</p>
+
+<h2>What do RTO, RPO and MTD mean?</h2>
+<p>These come from the business impact analysis (BIA), which identifies critical processes and how long the business can survive without them.</p>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>MTD (maximum tolerable downtime)</td><td>The longest a process can be down before the damage is unacceptable. Also called MAO, maximum allowable outage.</td></tr>
+<tr><td>RTO (recovery time objective)</td><td>The target time to get the system back up</td></tr>
+<tr><td>WRT (work recovery time)</td><td>Time to verify data and get the process fully working after the system is restored</td></tr>
+<tr><td>RPO (recovery point objective)</td><td>How much data loss, measured in time, the business can tolerate. It drives backup frequency.</td></tr>
+</tbody>
+</table>
+<p>The relationship to remember is RTO + WRT ≤ MTD.</p>
+
+<h2>What should you know about personnel security?</h2>
+<p>Expect questions on background checks before hire, nondisclosure agreements, job rotation and mandatory vacations (both help uncover fraud), separation of duties and least privilege. On termination, access should be removed at or before the moment the person is told, and an escort plus exit interview are standard for sensitive roles.</p><h2>What are the types of security controls?</h2>
+<p>The exam sorts controls two ways, and a single control usually fits both. By category, controls are administrative (policies, training, background checks), technical or logical (encryption, firewalls, access control lists) and physical (locks, fences, guards). By function, they’re grouped by what they do.</p>
+<table>
+<thead><tr><th>Function</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Preventive</td><td>Stops an incident before it happens</td><td>Locked door, firewall rule, separation of duties</td></tr>
+<tr><td>Detective</td><td>Finds an incident while or after it happens</td><td>Audit logs, CCTV review, intrusion detection</td></tr>
+<tr><td>Corrective</td><td>Fixes the problem and limits damage after an incident</td><td>Restoring a file, killing a malicious process, patching</td></tr>
+<tr><td>Deterrent</td><td>Discourages an attacker from trying</td><td>Warning signs, visible cameras, guard dogs</td></tr>
+<tr><td>Recovery</td><td>Brings operations back to normal after a larger event</td><td>Backups, a hot site, disaster recovery plans</td></tr>
+<tr><td>Compensating</td><td>An alternative when the primary control isn’t possible</td><td>Extra monitoring on a legacy system that can’t be patched</td></tr>
+<tr><td>Directive</td><td>Tells people what to do</td><td>Acceptable use policy, “authorized personnel only” signs</td></tr>
+</tbody>
+</table>
+<p>A camera is a good test case. Visible, it deters. Recorded and reviewed, it detects. It never prevents anything on its own, which is a favorite wrong answer.</p>
+
+<h2>How do you calculate risk on the CISSP exam?</h2>
+<p>Quantitative risk analysis uses three formulas you should know cold.</p>
+<ul>
+<li>Single loss expectancy: SLE = asset value (AV) × exposure factor (EF)</li>
+<li>Annualized loss expectancy: ALE = SLE × annualized rate of occurrence (ARO)</li>
+<li>Value of a safeguard = ALE before the control − ALE after the control − annual cost of the control</li>
+</ul>
+<p>Worked example: a $200,000 server room has a flood exposure factor of 25%, so SLE is $50,000. Floods are expected once every 10 years, so ARO is 0.1 and ALE is $5,000 a year. A control that costs $8,000 a year to stop a $5,000 a year loss isn’t worth buying.</p>
+<p>Qualitative analysis ranks risk with categories like high, medium and low, often on a likelihood and impact matrix. It’s faster and works when you can’t put a solid dollar value on an asset.</p>
+
+<h2>How do you run a risk assessment?</h2>
+<p>A risk assessment identifies assets, the threats to them and the vulnerabilities those threats could exploit, then estimates likelihood and impact. Risk is often described as threat × vulnerability × impact. If any one of those is zero, there’s no meaningful risk.</p>
+<p>The usual order is to inventory and value assets, identify threats and vulnerabilities, assess existing controls, determine likelihood and impact, then recommend responses. NIST SP 800-30 is the standard reference for this process. Remember that a vulnerability with no matching threat, such as a flood risk for a data center on a hilltop far from water, may not need spending at all.</p>
+<p>Supply chain, cloud providers and third parties belong in the assessment too. Many real breaches start with a vendor’s weakness rather than the organization’s own.</p>
+
+<h2>What are the four ways to respond to risk?</h2>
+<ul>
+<li>Avoid it by stopping the activity that creates the risk.</li>
+<li>Mitigate (reduce) it with controls.</li>
+<li>Transfer (share) it, usually through insurance or a contract.</li>
+<li>Accept it, which requires a documented decision by someone with the authority to accept.</li>
+</ul>
+<p>Ignoring a risk is never a valid answer. Residual risk is what remains after your controls, and total risk is the risk before any controls are applied.</p>
+
+<h2>What is the NIST Risk Management Framework?</h2>
+<p>The NIST Risk Management Framework (RMF), described in NIST SP 800-37 Revision 2, is a seven step process for managing risk to a system across its life. The steps are Prepare, Categorize, Select, Implement, Assess, Authorize and Monitor.</p>
+<ol>
+<li>Prepare the organization and the system, including roles and risk tolerance.</li>
+<li>Categorize the system by the impact of losing confidentiality, integrity or availability, using FIPS 199.</li>
+<li>Select a baseline of controls from NIST SP 800-53 and tailor it.</li>
+<li>Implement the controls and document how.</li>
+<li>Assess whether the controls work as intended.</li>
+<li>Authorize the system. A senior official accepts the remaining risk and grants an authorization to operate (ATO).</li>
+<li>Monitor the controls and the risk continuously.</li>
+</ol>
+<p>Other frameworks you may see are ISO/IEC 27005 and ISO 31000 for risk management, and OCTAVE, a self directed risk assessment approach. The exam rarely asks you to recite a framework, but it does expect you to know that categorization comes before control selection, and that authorization is a management decision, not a technical one.</p>
+
+<h2>Which threat modeling methods should you know?</h2>
+<p>STRIDE, created at Microsoft, sorts threats into six types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. PASTA (Process for Attack Simulation and Threat Analysis) is a seven stage, risk centered method that starts from business objectives. You may also see DREAD, an older scoring model for ranking threats, and attack trees.</p>
+
 <h2>What is supply chain risk management?</h2>
 <p>Supply chain risk management (SCRM) is managing the risk that comes in through vendors, hardware, software and service providers. Your security is only as strong as the weakest supplier with access to your systems or data. The SolarWinds Orion compromise in 2020 is the case everyone cites, where attackers slipped malicious code into a trusted software update.</p>
 <p>Exam level controls include assessing suppliers before you sign, writing security requirements and audit rights into contracts, asking for third party assessments such as SOC 2 reports, minimum security requirements for vendors, and service level requirements. For hardware and firmware, watch for tampering and counterfeits, and know that a software bill of materials (SBOM) lists the components inside a product so you can track vulnerabilities in them.</p>
 
 <h2>How do security awareness, training and education differ?</h2>
 <p>Awareness changes behavior across everyone, with things like posters, phishing simulations and short reminders. Training teaches specific skills to people who need them for their job, such as secure coding for developers. Education builds deeper understanding over a longer time, like a degree or a certification such as the CISSP. Programs should be refreshed at least once a year and whenever things change, and the exam likes you to measure them, for example by tracking phishing simulation click rates over time. Methods worth knowing include social engineering exercises, gamification and security champions inside business units.</p>
-
-<h2>What should you know about personnel security?</h2>
-<p>Expect questions on background checks before hire, nondisclosure agreements, job rotation and mandatory vacations (both help uncover fraud), separation of duties and least privilege. On termination, access should be removed at or before the moment the person is told, and an escort plus exit interview are standard for sensitive roles.</p>`,
+`,
     },
     {
       id: 'exam-tips',
@@ -304,6 +342,9 @@ export default {
 <tr><th>Mandatory documents</th><td>Policy, standard, baseline, procedure (not guidelines)</td></tr>
 <tr><th>Due diligence vs due care</th><td>Knowing vs doing</td></tr>
 <tr><th>Fraud detection controls</th><td>Job rotation, mandatory vacation, separation of duties</td></tr>
+<tr><th>Control functions</th><td>Preventive, detective, corrective, deterrent, recovery, compensating, directive</td></tr>
+<tr><th>NIST RMF steps</th><td>Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor</td></tr>
+<tr><th>BCP first step</th><td>Senior management support and project scope, then the BCP team, then the BIA</td></tr>
 <tr><th>GDPR breach notice</th><td>72 hours to the supervisory authority</td></tr>
 <tr><th>Proof standards</th><td>Criminal: beyond a reasonable doubt. Civil: preponderance of the evidence.</td></tr>
 <tr><th>Intellectual property</th><td>Copyright (expression), patent (invention, about 20 years), trademark (brand), trade secret (kept secret)</td></tr>

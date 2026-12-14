@@ -77,8 +77,8 @@
 <li>Work the 15 practice questions and read every explanation, especially for the wrong answers you were tempted by.</li>
 <li>Return to the Exam Tips and Cheat Sheet tabs in the last week before your exam.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>How do the OSI and TCP/IP models compare?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#how-do-the-osi-and-tcp-ip-models-compare">How do the OSI and TCP/IP models compare?</a></li><li><a href="#which-well-known-ports-do-you-need-to-memorize">Which well-known ports do you need to memorize?</a></li><li><a href="#what-is-the-difference-between-ipv4-and-ipv6">What is the difference between IPv4 and IPv6?</a></li><li><a href="#how-does-ipsec-work-and-what-is-the-difference-between-ah-an">How does IPsec work, and what is the difference between AH and ESP?</a></li><li><a href="#what-are-multilayer-and-converged-protocols">What are multilayer and converged protocols?</a></li><li><a href="#what-are-the-types-and-generations-of-firewalls">What are the types and generations of firewalls?</a></li><li><a href="#what-are-the-data-control-and-management-planes">What are the data, control and management planes?</a></li><li><a href="#how-do-you-measure-and-monitor-network-performance">How do you measure and monitor network performance?</a></li><li><a href="#how-do-segmentation-and-micro-segmentation-reduce-risk">How do segmentation and micro-segmentation reduce risk?</a></li><li><a href="#how-does-wpa3-differ-from-wpa2-and-what-other-wireless-risks">How does WPA3 differ from WPA2, and what other wireless risks matter?</a></li><li><a href="#how-do-you-secure-network-components-like-media-nac-and-endp">How do you secure network components like media, NAC and endpoints?</a></li><li><a href="#how-do-you-secure-voice-remote-access-and-third-party-connec">How do you secure voice, remote access and third-party connections?</a></li><li><a href="#which-network-attacks-show-up-on-the-cissp-exam">Which network attacks show up on the CISSP exam?</a></li></ol></nav>
+<h2 id="how-do-the-osi-and-tcp-ip-models-compare">How do the OSI and TCP/IP models compare?</h2>
 <p>The OSI model has seven layers and the TCP/IP model has four, and the exam uses OSI as the common language for placing protocols, devices and attacks. OSI is a reference model published as ISO/IEC 7498. TCP/IP is the model the internet actually runs on. A classic memory aid from the bottom up is “Please Do Not Throw Sausage Pizza Away.”</p>
 <table>
 <thead><tr><th>OSI layer</th><th>Example protocols and standards</th><th>Typical devices</th><th>PDU</th><th>TCP/IP layer</th></tr></thead>
@@ -94,7 +94,7 @@
 </table>
 <p>Layer 2 has two sublayers worth knowing. Logical Link Control (LLC) talks to layer 3, and Media Access Control (MAC) handles hardware addressing and access to the medium. Encapsulation means each layer wraps the data from the layer above in its own header as it moves down the stack, and the receiver strips those headers off on the way back up.</p>
 
-<h2>Which well-known ports do you need to memorize?</h2>
+<h2 id="which-well-known-ports-do-you-need-to-memorize">Which well-known ports do you need to memorize?</h2>
 <p>You should know the default ports for common protocols because ISC2 uses them in firewall and hardening scenarios. These are the ones that come up most.</p>
 <table>
 <thead><tr><th>Port</th><th>Protocol</th><th>Notes</th></tr></thead>
@@ -127,14 +127,14 @@
 </table>
 <p>Ports 0 to 1023 are the well-known range, 1024 to 49151 are registered ports and 49152 to 65535 are dynamic or ephemeral ports.</p>
 
-<h2>What is the difference between IPv4 and IPv6?</h2>
+<h2 id="what-is-the-difference-between-ipv4-and-ipv6">What is the difference between IPv4 and IPv6?</h2>
 <p>IPv4 uses 32-bit addresses written as four decimal octets, and IPv6 uses 128-bit addresses written as eight groups of four hexadecimal digits. That jump removes the address shortage that pushed IPv4 networks onto network address translation (NAT).</p>
 <p>Know the four delivery types. Unicast goes to one host. Broadcast goes to every host on a segment. Multicast goes to a group that has joined (IPv4 uses 224.0.0.0/4 for this). Anycast sends to the nearest of several hosts sharing one address, which is how DNS root servers and CDNs spread load. IPv6 has no broadcast at all. It uses multicast instead, and Neighbor Discovery Protocol (NDP) replaces ARP.</p>
 <p>A few IPv4 ranges show up constantly. The RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 127.0.0.1 is loopback and 169.254.0.0/16 is automatic private addressing when DHCP fails. In IPv6, ::1 is loopback and fe80::/10 is link-local.</p>
 <p>The security angle ISC2 likes is the transition period. Dual-stack hosts and tunneling methods like 6to4 and Teredo can carry IPv6 traffic that an IPv4-only firewall or IDS never inspects. If your organization hasn’t planned for IPv6, it may already be running on your network without monitoring.</p>
 <p>Subnet math stays light. A /24 gives 254 usable hosts, a /26 gives 62 and a /30 gives 2. The formula is 2 to the power of the host bits, minus 2 for the network and broadcast addresses.</p>
 
-<h2>How does IPsec work, and what is the difference between AH and ESP?</h2>
+<h2 id="how-does-ipsec-work-and-what-is-the-difference-between-ah-an">How does IPsec work, and what is the difference between AH and ESP?</h2>
 <p>IPsec is a suite of protocols that secures traffic at layer 3, and its two main protocols differ on confidentiality. Authentication Header (AH) gives integrity, data origin authentication and anti-replay protection but no encryption. Encapsulating Security Payload (ESP) adds encryption and can also provide integrity and authentication.</p>
 <table>
 <thead><tr><th></th><th>AH</th><th>ESP</th></tr></thead>
@@ -148,7 +148,7 @@
 <p>The two modes matter just as much. Transport mode protects the payload and keeps the original IP header, so it’s used host to host. Tunnel mode encrypts the entire original packet and wraps it in a new IP header, so it’s used gateway to gateway in site-to-site VPNs and hides internal addresses. Keys and parameters are negotiated by Internet Key Exchange (IKE) on UDP 500. Each security association (SA) is one-way, so a two-way conversation needs two, and each is identified by a Security Parameter Index (SPI).</p>
 <p>The other secure protocols in 4.1 are simpler. SSH on port 22 replaced Telnet, rlogin and FTP for remote administration and file transfer. SSL is fully deprecated, and TLS 1.0 and 1.1 are deprecated too. TLS 1.3 dropped static RSA key exchange, so every session uses ephemeral Diffie-Hellman and gets forward secrecy.</p>
 
-<h2>What are multilayer and converged protocols?</h2>
+<h2 id="what-are-multilayer-and-converged-protocols">What are multilayer and converged protocols?</h2>
 <p>A multilayer protocol is one that spans or tunnels across several layers, and a converged protocol carries a specialty traffic type over standard IP or Ethernet networks. The benefit is cost. The risk is that encapsulation can hide traffic from filters and create covert channels.</p>
 <p>Distributed Network Protocol 3 (DNP3), used in SCADA and utility systems, is the usual multilayer example. It was built for serial links and is now often carried over TCP/IP, which exposes industrial control traffic to IP-based attacks it was never designed to resist. The converged protocols to know are below.</p>
 <ul>
@@ -160,7 +160,7 @@
 <li>Multiprotocol Label Switching (MPLS) forwards traffic by short labels instead of IP lookups. Carriers sell it for private WAN links, and people often call it layer 2.5.</li>
 </ul>
 
-<h2>What are the types and generations of firewalls?</h2>
+<h2 id="what-are-the-types-and-generations-of-firewalls">What are the types and generations of firewalls?</h2>
 <p>Firewalls are best learned by the layer they inspect, because generation numbering varies between sources while the capabilities don’t.</p>
 <table>
 <thead><tr><th>Type</th><th>OSI layer</th><th>How it works</th><th>Tradeoff</th></tr></thead>
@@ -175,14 +175,14 @@
 </table>
 <p>Placement matters as much as type. A screened subnet (DMZ) puts public servers between an outer and inner firewall, or on a third interface of one firewall. A bastion host is a hardened system exposed to untrusted networks. Firewall rules should end with an implicit or explicit deny all.</p>
 
-<h2>What are the data, control and management planes?</h2>
+<h2 id="what-are-the-data-control-and-management-planes">What are the data, control and management planes?</h2>
 <p>Network devices do three jobs, and separating them is a design principle the exam now tests directly. The data plane forwards traffic. The control plane decides where traffic should go by running routing protocols like OSPF and BGP and building tables. The management plane is how administrators configure and monitor the device through SSH, SNMP, APIs or a console.</p>
 <p>Protecting the management plane is the priority, because anyone who controls it controls everything else.</p>
 <p>Software-defined networking (SDN) pulls the control plane out of each device into a central controller. The controller talks down to switches through a southbound interface such as OpenFlow and up to applications through northbound APIs. That makes the controller a very high-value target. SD-WAN applies the same idea to branch connectivity, building encrypted overlays across broadband, MPLS and cellular links and steering traffic by policy. A virtual private cloud (VPC) is a logically isolated network inside a public cloud, with its own subnets, route tables and security groups.</p>
 <p>Switching methods also appear. Store-and-forward receives the whole frame and checks its frame check sequence before forwarding, so it drops corrupted frames at the cost of latency. Cut-through forwards as soon as it reads the destination MAC address, which is faster but passes bad frames along. Fragment-free sits between them by reading the first 64 bytes.</p>
 <p>For topology, know bus, ring, star and mesh. A full mesh gives the most redundancy, and a star is simple but its central device is a single point of failure.</p>
 
-<h2>How do you measure and monitor network performance?</h2>
+<h2 id="how-do-you-measure-and-monitor-network-performance">How do you measure and monitor network performance?</h2>
 <p>Five performance metrics show up in Domain 4, and the trick is not confusing them.</p>
 <ul>
 <li>Bandwidth is the maximum capacity of a link, such as 1 Gbps.</li>
@@ -193,7 +193,7 @@
 </ul>
 <p>Monitoring and management covers network observability, flow data, traffic shaping, capacity management and fault detection. NetFlow, IPFIX and sFlow export records of who talked to whom, when and how much, which is often enough to spot data exfiltration without full packet capture. Traffic shaping and quality of service (QoS) give priority to latency-sensitive traffic like voice. Capacity management tracks usage trends so links get upgraded before they saturate. Fault detection relies on SNMP traps, syslog and health checks. Use SNMPv3, since it’s the only version with authentication and encryption.</p>
 
-<h2>How do segmentation and micro-segmentation reduce risk?</h2>
+<h2 id="how-do-segmentation-and-micro-segmentation-reduce-risk">How do segmentation and micro-segmentation reduce risk?</h2>
 <p>Segmentation limits how far an attacker can move once inside, and the exam separates physical, logical and micro-segmentation.</p>
 <p>Physical segmentation uses separate hardware. An air-gapped network has no connection to other networks at all, which is common for classified systems and some industrial control systems, though removable media can still bridge the gap. Out-of-band management uses a dedicated network for administration, while in-band management shares the production path.</p>
 <p>Logical segmentation shares hardware but separates traffic. VLANs use 802.1Q tags to split one switch into many broadcast domains, with a limit of 4,094 usable VLAN IDs. VPNs create encrypted tunnels across shared networks. Virtual routing and forwarding (VRF) gives one router several independent routing tables. Virtual domains split one firewall into several logical firewalls with separate policies and administrators.</p>
@@ -201,7 +201,7 @@
 <p>Two traffic flow terms tie this together. North-south traffic enters or leaves the data center. East-west traffic moves between systems inside it, and that’s where lateral movement happens. Traditional perimeter firewalls watch north-south and often miss east-west, which is the gap micro-segmentation closes.</p>
 <p>At the edge, filter both ingress and egress. Ingress filtering per BCP 38 drops inbound packets with spoofed internal or private source addresses. Egress filtering stops your own network from sending spoofed traffic and limits malware calling home. Peering, where networks exchange traffic directly through BGP, brings route hijacking risk that RPKI route validation helps reduce.</p>
 
-<h2>How does WPA3 differ from WPA2, and what other wireless risks matter?</h2>
+<h2 id="how-does-wpa3-differ-from-wpa2-and-what-other-wireless-risks">How does WPA3 differ from WPA2, and what other wireless risks matter?</h2>
 <p>WPA3 replaces WPA2’s pre-shared key handshake with Simultaneous Authentication of Equals (SAE), which stops offline dictionary attacks against a captured handshake. That’s the headline difference ISC2 expects you to know.</p>
 <table>
 <thead><tr><th></th><th>WEP</th><th>WPA</th><th>WPA2</th><th>WPA3</th></tr></thead>
@@ -216,7 +216,7 @@
 <p>For enterprise Wi-Fi, EAP-TLS uses certificates on both client and server and is the strongest common choice. PEAP and EAP-TTLS need only a server certificate and wrap a password method in a TLS tunnel. Rogue access points and evil twins are the attacks to remember, and wireless IDS plus 802.1X are the answers.</p>
 <p>Other wireless networks in 4.1 have their own quirks. Bluetooth attacks include bluejacking (unsolicited messages), bluesnarfing (data theft) and bluebugging (taking control of the device). Zigbee is a low-power mesh protocol for IoT built on IEEE 802.15.4, and its security depends heavily on how keys are distributed. Satellite links have high latency and wide signal footprints, so encryption is a must. For cellular, 4G LTE improved mutual authentication over older generations, and 5G adds network slicing and encrypts the subscriber’s permanent identifier to defeat IMSI catchers. Content distribution networks (CDNs) cache content on edge servers near users, which cuts latency and absorbs much of a DDoS attack before it reaches your origin servers.</p>
 
-<h2>How do you secure network components like media, NAC and endpoints?</h2>
+<h2 id="how-do-you-secure-network-components-like-media-nac-and-endp">How do you secure network components like media, NAC and endpoints?</h2>
 <p>Objective 4.2 is about keeping the hardware and wiring trustworthy and available. On the operations side, that means redundant power (dual power supplies, UPS units and generators), active warranties and vendor support contracts, and replacing devices before they reach end of life and stop getting security patches.</p>
 <p>Transmission media differ in how easy they are to tap and how far signals travel.</p>
 <table>
@@ -232,7 +232,7 @@
 <p>Network access control (NAC) checks devices before and after they join the network. The usual standard is IEEE 802.1X, with three roles: the supplicant (the device), the authenticator (the switch or access point) and the authentication server (usually RADIUS). Pre-admission NAC checks posture, like patch level and antivirus status, before granting access. Post-admission NAC keeps watching after the device connects. Devices that fail go to a quarantine or remediation VLAN.</p>
 <p>Endpoint security is the host-based layer. Expect host firewalls, HIDS and HIPS, endpoint detection and response (EDR), anti-malware, application allowlisting, full disk encryption and timely patching. Endpoints are where users click, so network controls alone are never enough.</p>
 
-<h2>How do you secure voice, remote access and third-party connections?</h2>
+<h2 id="how-do-you-secure-voice-remote-access-and-third-party-connec">How do you secure voice, remote access and third-party connections?</h2>
 <p>Objective 4.3 asks you to build communication channels that match the security design, and the exam focuses on choosing the stronger option.</p>
 <p>For voice, put VoIP phones on their own VLAN, use SIP over TLS (5061) with SRTP and lock down the PBX against toll fraud, where attackers place expensive calls through your system. Vishing, phishing by phone, is the social engineering angle. For video and collaboration tools, use meeting passcodes or waiting rooms, control screen sharing and recording, and treat chat file sharing as a data loss channel.</p>
 <p>Remote access usually means a VPN, either IPsec or TLS-based. Full tunnel sends all traffic through the corporate network, and split tunneling sends only corporate traffic through the VPN. Split tunneling saves bandwidth but lets a compromised home network sit beside your corporate session, so ISC2 generally prefers full tunnel for sensitive work. Require MFA for every remote connection.</p>
@@ -240,7 +240,7 @@
 <p>Administrative functions should go through a hardened jump box or privileged access management system, over SSH with key-based or MFA login, ideally on an out-of-band network.</p>
 <p>Third-party connectivity includes telecom carriers, managed service providers and hardware support vendors who need remote access to equipment. Give them dedicated, logged and time-limited access to only the systems they support, never a general VPN account on your internal network. Document the connection in an interconnection security agreement (ISA), as NIST SP 800-47 describes, backed by contract terms and SLAs. Using two carriers with physically diverse paths avoids a single point of failure.</p>
 
-<h2>Which network attacks show up on the CISSP exam?</h2>
+<h2 id="which-network-attacks-show-up-on-the-cissp-exam">Which network attacks show up on the CISSP exam?</h2>
 <p>Most network attack questions ask you to recognize an attack from a short description and pick its countermeasure.</p>
 <table>
 <thead><tr><th>Attack</th><th>How it works</th><th>Main countermeasure</th></tr></thead>
@@ -256,7 +256,7 @@
 <tr><td>DNS amplification</td><td>Small spoofed queries produce large responses aimed at the victim</td><td>Disable open resolvers, BCP 38 filtering</td></tr>
 </tbody>
 </table>
-<p>The common thread is that encryption and strong authentication defeat most interception attacks, while redundancy and upstream filtering handle most availability attacks.</p></section>
+<p>The common thread is that encryption and strong authentication defeat most interception attacks, while redundancy and upstream filtering handle most availability attacks.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml" target="_blank" rel="noopener">IANA service names and port numbers</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener">RFC 4301, Security Architecture for IP (IPsec)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">RFC 8446, TLS 1.3</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207, Zero Trust Architecture</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 4 mistakes?</h2>
 <ul>

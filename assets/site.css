@@ -220,3 +220,14 @@ details p { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; backgroun
   th, td { min-width: 120px; }
   .tabs.js [role="tablist"] { top: 72px; }
 }
+
+/* Jump-to-topic list and sources */
+.toc { margin: 24px 0 8px; padding: 18px 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.toc-title { margin: 0 0 8px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; font-size: 0.92rem; line-height: 1.5; }
+.toc li { break-inside: avoid; margin: 4px 0; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.panel h2[id] { scroll-margin-top: 150px; }
+.sources li { margin: 6px 0; }
+@media (max-width: 960px) { .toc ol { columns: 1; } }

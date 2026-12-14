@@ -80,13 +80,13 @@
 <li>Work the practice questions and read every explanation, especially the reason the tempting wrong answer fails.</li>
 <li>Review the cheat sheet the week before your exam.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>What is the difference between identification, authentication, authorization and accounting?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#what-is-the-difference-between-identification-authentication">What is the difference between identification, authentication, authorization and accounting?</a></li><li><a href="#what-are-the-authentication-factor-types">What are the authentication factor types?</a></li><li><a href="#how-do-biometric-error-rates-work">How do biometric error rates work?</a></li><li><a href="#how-should-identities-be-registered-proofed-and-managed">How should identities be registered, proofed and managed?</a></li><li><a href="#how-do-you-control-physical-and-logical-access-to-assets">How do you control physical and logical access to assets?</a></li><li><a href="#what-is-the-difference-between-dac-mac-rbac-rule-based-and-a">What is the difference between DAC, MAC, RBAC, rule-based and ABAC?</a></li><li><a href="#how-do-policy-decision-points-and-policy-enforcement-points-">How do policy decision points and policy enforcement points work?</a></li><li><a href="#what-is-the-difference-between-single-sign-on-and-federated-">What is the difference between single sign-on and federated identity management?</a></li><li><a href="#what-is-the-difference-between-saml-oauth-and-openid-connect">What is the difference between SAML, OAuth and OpenID Connect?</a></li><li><a href="#how-does-kerberos-work">How does Kerberos work?</a></li><li><a href="#what-is-the-difference-between-radius-and-tacacs">What is the difference between RADIUS and TACACS+?</a></li><li><a href="#what-is-session-management-and-why-does-it-matter">What is session management and why does it matter?</a></li><li><a href="#how-does-the-identity-and-access-provisioning-lifecycle-work">How does the identity and access provisioning lifecycle work?</a></li><li><a href="#how-should-privileged-and-service-accounts-be-managed">How should privileged and service accounts be managed?</a></li></ol></nav>
+<h2 id="what-is-the-difference-between-identification-authentication">What is the difference between identification, authentication, authorization and accounting?</h2>
 <p>Identification is claiming an identity, authentication is proving it, authorization is deciding what that identity may do, and accounting is recording what it actually did. Typing a username is identification. Entering the password is authentication. The file server checking an access control list is authorization. The log entry showing you opened the payroll file at 9:14 is accounting.</p>
 <p>The outline calls this AAA (authentication, authorization and accounting). You’ll also see accountability used in place of accounting. It needs unique identities. Shared accounts like a team login called “admin” break it, because the logs can’t tell you which person did what. That’s why ISC2 answers almost always favor individual accounts over shared ones, even for administrators.</p>
 <p>Groups and roles sit on top of identities. A group is a collection of users that receives the same permissions. A role is defined by a job function, such as accounts payable clerk, and carries the permissions that job needs. Assigning rights to groups or roles instead of individuals makes reviews and changes far easier.</p>
 
-<h2>What are the authentication factor types?</h2>
+<h2 id="what-are-the-authentication-factor-types">What are the authentication factor types?</h2>
 <p>There are three classic factor types, and two more that the exam treats as supporting factors.</p>
 <table>
 <thead><tr><th>Factor</th><th>Also called</th><th>Examples</th></tr></thead>
@@ -102,22 +102,22 @@
 <p>One-time password tokens come in two flavors. HMAC-based one-time passwords (HOTP, RFC 4226) use a counter that advances each time you press the button. Time-based one-time passwords (TOTP, RFC 6238) change on a fixed interval, commonly 30 seconds, so the token and server need roughly synchronized clocks.</p>
 <p>Passwordless authentication removes the shared secret entirely. FIDO2 with WebAuthn, including passkeys, stores a private key on the user’s device and proves possession with a public key challenge, usually unlocked by a fingerprint or local PIN. Because nothing reusable crosses the network and the key is bound to the real website, it resists phishing far better than passwords or text message codes.</p>
 
-<h2>How do biometric error rates work?</h2>
+<h2 id="how-do-biometric-error-rates-work">How do biometric error rates work?</h2>
 <p>A Type I error is a false rejection, and a Type II error is a false acceptance. The false rejection rate (FRR) measures how often the system turns away a legitimate user. The false acceptance rate (FAR) measures how often it lets in someone who shouldn’t get in.</p>
 <p>The two rates move in opposite directions as you adjust sensitivity. Turn sensitivity up and FAR drops, but FRR climbs and your employees get locked out of the data center. Turn it down and people get in easily, including some who shouldn’t. The point where the two curves meet is the crossover error rate (CER), also called the equal error rate (EER).</p>
 <p>Lower CER is better. If one fingerprint reader has a CER of 2% and another has 4%, the first is the more accurate device. CER is the standard way to compare biometric systems from different vendors. For pure security, a Type II error is the worse one because it admits an impostor.</p>
 <p>Beyond accuracy, expect questions on enrollment time, throughput (how many people per minute can pass), and user acceptance.</p>
 
-<h2>How should identities be registered, proofed and managed?</h2>
+<h2 id="how-should-identities-be-registered-proofed-and-managed">How should identities be registered, proofed and managed?</h2>
 <p>Identity proofing is verifying that a person is who they claim to be before you issue them a credential. Registration collects their details, proofing checks those details against evidence such as a government ID or an in-person visit, and establishment binds the verified person to an account and credential.</p>
 <p>NIST SP 800-63 is the reference to know. It separates identity assurance levels (IAL1 to IAL3, how strongly identity was proofed), authenticator assurance levels (AAL1 to AAL3, how strong the login is) and federation assurance levels (FAL).</p>
 <p>Credential management covers how secrets are issued, stored, changed and revoked. NIST SP 800-63B moved away from forced periodic password changes and complexity rules. It favors longer passwords, screening new passwords against lists of breached ones, and changing a password when there’s evidence of compromise. Password vaults (password managers) store credentials encrypted behind one strong master secret and let users keep a unique password for every site. Enterprise privileged access management tools go further by checking out administrator passwords, rotating them after use and recording sessions.</p>
 
-<h2>How do you control physical and logical access to assets?</h2>
+<h2 id="how-do-you-control-physical-and-logical-access-to-assets">How do you control physical and logical access to assets?</h2>
 <p>Physical access control protects facilities and devices with things like badges, locks, guards and access control vestibules (mantraps). Logical access control protects information, systems, applications and services through accounts, permissions, network controls and encryption. The exam treats both as the same discipline with the same goals: only authorized subjects reach the asset, and every access can be traced.</p>
 <p>A few points come up often. Tailgating (following someone through a door) defeats badges, which is why vestibules and turnstiles exist. For logical access, assets include more than files. Application programming interfaces, cloud services, mobile devices and Internet of Things gear all need an owner, an access policy and some way to log use. The principle of least privilege applies to all of it, and need to know narrows it further to the specific data a task requires.</p>
 
-<h2>What is the difference between DAC, MAC, RBAC, rule-based and ABAC?</h2>
+<h2 id="what-is-the-difference-between-dac-mac-rbac-rule-based-and-a">What is the difference between DAC, MAC, RBAC, rule-based and ABAC?</h2>
 <p>The models differ in who decides access and what the decision is based on.</p>
 <table>
 <thead><tr><th>Model</th><th>Who controls access</th><th>Based on</th><th>Typical example</th></tr></thead>
@@ -132,17 +132,17 @@
 </table>
 <p>DAC is the most flexible and the weakest, because owners can hand out access freely and malware running as the user inherits all of it. MAC is the strictest. Users can’t change labels or grant access, and the system enforces rules such as Bell-LaPadula’s “no read up, no write down.” RBAC and rule-based models are both nondiscretionary, so watch the wording. “Role” points to job functions. “Rule” points to conditions that apply to everyone, like a time window. ABAC is the most granular and is often described with Extensible Access Control Markup Language (XACML). Risk-based control is a form of adaptive access that steps up authentication or blocks access when the score crosses a threshold.</p>
 
-<h2>How do policy decision points and policy enforcement points work?</h2>
+<h2 id="how-do-policy-decision-points-and-policy-enforcement-points-">How do policy decision points and policy enforcement points work?</h2>
 <p>The policy decision point (PDP) evaluates a request against policy and decides allow or deny. The policy enforcement point (PEP) sits in front of the resource, intercepts the request, asks the PDP, and carries out the answer.</p>
 <p>A simple example is a web gateway in front of an internal app. A user’s request hits the gateway (the PEP), which sends the user’s identity, device posture and the requested resource to the policy engine (the PDP). The engine returns “permit” and the gateway lets the traffic through. Two supporting parts appear in the XACML model: the policy administration point (PAP), where policies are written, and the policy information point (PIP), which supplies attributes like department or clearance. Zero trust architecture, described in NIST SP 800-207, is built on this same split. If a question asks which component makes the decision, the answer is the PDP. If it asks which component blocks or allows the traffic, the answer is the PEP.</p>
 
-<h2>What is the difference between single sign-on and federated identity management?</h2>
+<h2 id="what-is-the-difference-between-single-sign-on-and-federated-">What is the difference between single sign-on and federated identity management?</h2>
 <p>Single sign-on (SSO) lets a user authenticate once and reach many systems inside one organization. Federated identity management (FIM) extends that trust across organizational boundaries, so a user authenticated by one organization can use services run by another.</p>
 <p>In a federation, the identity provider (IdP) authenticates the user and vouches for them. The service provider, also called the relying party, trusts the IdP’s assertion instead of keeping its own password for that user. The trust is set up ahead of time through exchanged metadata and signing certificates.</p>
 <p>Objective 5.3 asks about deployment models. An on-premises federation uses an IdP the organization runs itself, often tied to its own directory. A cloud model uses identity as a service (IDaaS) from a third party. A hybrid model keeps the authoritative directory on premises and synchronizes identities to a cloud IdP, which is how many companies connect an internal directory to software as a service apps. With a third-party IdP, due diligence on the provider matters, because its outage or breach affects every connected app.</p>
 <p>The weakness of SSO and federation is the same as its strength. One stolen credential opens everything, so MFA at the IdP is close to mandatory. Just-in-time (JIT) provisioning is a related idea in federation: the service provider creates a local account automatically the first time a federated user signs in, using attributes from the assertion.</p>
 
-<h2>What is the difference between SAML, OAuth and OpenID Connect?</h2>
+<h2 id="what-is-the-difference-between-saml-oauth-and-openid-connect">What is the difference between SAML, OAuth and OpenID Connect?</h2>
 <p>Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) handle authentication. Open Authorization (OAuth) handles authorization. That single sentence answers a large share of the exam questions on this topic.</p>
 <table>
 <thead><tr><th>Feature</th><th>SAML 2.0</th><th>OAuth 2.0</th><th>OpenID Connect</th></tr></thead>
@@ -156,7 +156,7 @@
 <p>SAML assertions come in three kinds: authentication statements, attribute statements and authorization decision statements. The IdP signs the assertion and the user’s browser carries it to the service provider.</p>
 <p>OAuth 2.0 is defined in RFC 6749. A user (resource owner) approves a client app, and the authorization server issues an access token with a limited scope, such as read only access to photos. The token says what the client may do. It doesn’t reliably say who the user is, which is why using raw OAuth for login caused real security problems and why OIDC was created. OIDC adds the ID token and a standard user info endpoint. On the exam, if the scenario is about granting a third-party app limited access to data, pick OAuth. If it’s about logging in, pick SAML or OIDC, with SAML more likely for enterprise web SSO.</p>
 
-<h2>How does Kerberos work?</h2>
+<h2 id="how-does-kerberos-work">How does Kerberos work?</h2>
 <p>Kerberos is a ticket-based authentication protocol that uses symmetric key cryptography and a trusted third party, the key distribution center (KDC), so passwords never cross the network. It runs on port 88 over both TCP and UDP and is the default authentication protocol in Microsoft Active Directory.</p>
 <p>The KDC has two services: the authentication service (AS) and the ticket-granting service (TGS). The exchange works in these steps.</p>
 <ol>
@@ -176,7 +176,7 @@
 <li>Tickets cached on a client can be stolen and reused in pass-the-ticket attacks, and a stolen KDC account key allows forged “golden tickets.”</li>
 </ul>
 
-<h2>What is the difference between RADIUS and TACACS+?</h2>
+<h2 id="what-is-the-difference-between-radius-and-tacacs">What is the difference between RADIUS and TACACS+?</h2>
 <p>Remote Authentication Dial-In User Service (RADIUS) uses UDP and encrypts only the password, while Terminal Access Controller Access Control System Plus (TACACS+) uses TCP and encrypts the whole payload.</p>
 <table>
 <thead><tr><th>Feature</th><th>RADIUS</th><th>TACACS+</th></tr></thead>
@@ -190,20 +190,20 @@
 </table>
 <p>You may see the older RADIUS ports 1645 and 1646 in some environments. Because TACACS+ separates the three A’s, an organization can authenticate admins one way and authorize each command they type on a switch, then log every command. That’s why it’s the usual answer for device administration. RADIUS is the usual answer for authenticating large numbers of users onto the network. Diameter is a newer AAA protocol designed as the successor to RADIUS, widely used in mobile carrier networks.</p>
 
-<h2>What is session management and why does it matter?</h2>
+<h2 id="what-is-session-management-and-why-does-it-matter">What is session management and why does it matter?</h2>
 <p>Session management controls what happens after a user authenticates: how the session is tracked, how long it lasts and how it ends. A web session usually rides on a session token stored in a cookie. If an attacker steals that token, they skip authentication entirely, so the token is worth as much as the password.</p>
 <p>Good practice includes long random session identifiers, cookies marked Secure and HttpOnly, sending tokens only over TLS, issuing a new session ID after login to stop session fixation, idle timeouts, absolute session time limits and a logout that destroys the session on the server. For sensitive actions such as changing a payout bank account, many systems force reauthentication even inside an active session.</p>
 
-<h2>How does the identity and access provisioning lifecycle work?</h2>
+<h2 id="how-does-the-identity-and-access-provisioning-lifecycle-work">How does the identity and access provisioning lifecycle work?</h2>
 <p>The lifecycle has three main phases: provisioning access when someone joins, adjusting it when their role changes, and removing it when they leave. Reviews run across all three.</p>
 <p>Onboarding should grant access based on an approved role, not by copying another employee’s account. Copying is how one new hire inherits ten years of someone else’s leftover permissions. Transfers are where things usually go wrong. The new access gets added, the old access never gets removed, and the person slowly collects rights from every job they’ve held. That’s privilege creep, and it violates least privilege. Offboarding should disable accounts at or before the time the person is told, especially for a hostile termination, and then remove or archive them under the retention policy.</p>
 <p>Access reviews (also called recertification) catch what the process misses. A manager or data owner looks at each person’s access and confirms it’s still needed. Reviews should cover user accounts, system accounts and service accounts, and privileged accounts deserve a shorter review cycle than standard ones. Role definition and transition fit here too: roles need owners, should be reviewed as the business changes, and should be designed so a single role doesn’t combine duties that ought to be separated.</p>
 
-<h2>How should privileged and service accounts be managed?</h2>
+<h2 id="how-should-privileged-and-service-accounts-be-managed">How should privileged and service accounts be managed?</h2>
 <p>Privileged access should be temporary, approved and logged. Admins should use a normal account for email and browsing and a separate privileged account for administration, so a phishing link doesn’t run with domain admin rights.</p>
 <p>On Linux and Unix, sudo is the standard way to grant controlled privilege escalation. The /etc/sudoers file, edited with visudo, defines which users may run which commands as root or as another user. Granting specific commands is far better than giving everyone the root password, because sudo ties each action to an individual and records it in the system logs. Those logs only help if someone reviews them, ideally by forwarding them to a SIEM and alerting on unusual use.</p>
 <p>Just-in-time (JIT) access takes this further. Instead of permanent admin rights, a user requests elevation for a task, gets it for a set window such as one hour, and loses it automatically.</p>
-<p>Service accounts run applications and scheduled jobs rather than people. They’re a common weak point because they often have broad rights, passwords that never change and no clear owner. Assign each one an owner, give it only the rights the service needs, deny interactive logon, store its credentials in a vault or use managed service accounts that rotate passwords automatically, and include it in access reviews.</p></section>
+<p>Service accounts run applications and scheduled jobs rather than people. They’re a common weak point because they often have broad rights, passwords that never change and no clear owner. Assign each one an owner, give it only the rights the service needs, deny interactive logon, store its credentials in a vault or use managed service accounts that rotate passwords automatically, and include it in access reviews.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://pages.nist.gov/800-63-3/" target="_blank" rel="noopener">NIST SP 800-63, Digital Identity Guidelines</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener">RFC 6749, OAuth 2.0</a></li><li><a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4120" target="_blank" rel="noopener">RFC 4120, Kerberos V5</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 5 mistakes?</h2>
 <ul>

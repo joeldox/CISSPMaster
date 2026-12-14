@@ -84,8 +84,8 @@
 <li>Read the facility section once with a floor plan of your own office in mind. It sticks better that way.</li>
 <li>Work the practice questions and read every explanation.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>What secure design principles does the CISSP expect you to know?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#what-secure-design-principles-does-the-cissp-expect-you-to-k">What secure design principles does the CISSP expect you to know?</a></li><li><a href="#how-do-bell-lapadula-biba-and-the-other-security-models-work">How do Bell-LaPadula, Biba and the other security models work?</a></li><li><a href="#what-is-common-criteria-and-what-do-the-eal-levels-mean">What is Common Criteria and what do the EAL levels mean?</a></li><li><a href="#how-do-memory-protection-tpms-and-hsms-protect-a-system">How do memory protection, TPMs and HSMs protect a system?</a></li><li><a href="#what-vulnerabilities-come-with-clients-servers-and-databases">What vulnerabilities come with clients, servers and databases?</a></li><li><a href="#how-do-you-secure-industrial-control-systems-iot-and-embedde">How do you secure industrial control systems, IoT and embedded devices?</a></li><li><a href="#how-do-cloud-virtualization-containers-and-serverless-change">How do cloud, virtualization, containers and serverless change security?</a></li><li><a href="#what-is-the-difference-between-symmetric-and-asymmetric-encr">What is the difference between symmetric and asymmetric encryption?</a></li><li><a href="#how-do-hashing-digital-signatures-and-certificates-provide-i">How do hashing, digital signatures and certificates provide integrity and nonrepudiation?</a></li><li><a href="#how-should-cryptographic-keys-be-managed">How should cryptographic keys be managed?</a></li><li><a href="#which-cryptanalytic-attacks-are-on-the-cissp-exam">Which cryptanalytic attacks are on the CISSP exam?</a></li><li><a href="#what-is-cpted-and-how-does-it-shape-facility-design">What is CPTED and how does it shape facility design?</a></li><li><a href="#how-do-you-protect-server-rooms-wiring-closets-and-storage-a">How do you protect server rooms, wiring closets and storage areas?</a></li><li><a href="#which-fire-suppression-agent-matches-each-fire-class">Which fire suppression agent matches each fire class?</a></li><li><a href="#what-are-the-stages-of-the-information-system-lifecycle">What are the stages of the information system lifecycle?</a></li></ol></nav>
+<h2 id="what-secure-design-principles-does-the-cissp-expect-you-to-k">What secure design principles does the CISSP expect you to know?</h2>
 <p>ISC2 expects you to recognize about a dozen principles and pick the one that fits a scenario. Threat modeling comes first because it tells you what you’re designing against. Methods such as STRIDE and PASTA belong here as much as in Domain 1.</p>
 <ul>
 <li>Least privilege gives each user and process only the access it needs for its job, for only as long as it needs it.</li>
@@ -100,7 +100,7 @@
 <li>Secure access service edge (SASE) combines networking such as SD-WAN with cloud-delivered security like a secure web gateway, cloud access security broker (CASB), zero trust network access (ZTNA) and firewall as a service.</li>
 </ul>
 
-<h2>How do Bell-LaPadula, Biba and the other security models work?</h2>
+<h2 id="how-do-bell-lapadula-biba-and-the-other-security-models-work">How do Bell-LaPadula, Biba and the other security models work?</h2>
 <p>Security models are formal rule sets that describe how a system should control access. Bell-LaPadula protects confidentiality and Biba protects integrity, and most exam questions come down to knowing which is which and what each rule blocks. The outline’s “Star Model” refers to the star (*) properties in these models.</p>
 <table>
 <thead><tr><th>Model</th><th>Goal</th><th>Key rules</th></tr></thead>
@@ -117,7 +117,7 @@
 <p>A memory trick for the arrows: in Bell-LaPadula, secrets can’t leak down, so you can’t write down. In Biba, dirty data can’t flow up, so you can’t write up and you shouldn’t read down. Expect ISC2 to describe the rule in words and ask for its name.</p>
 <p>These models also rely on the trusted computing base (TCB), the hardware, firmware and software that enforce security. The reference monitor is the concept that mediates every access, and the security kernel is its implementation. It must be tamperproof, always invoked and small enough to verify.</p>
 
-<h2>What is Common Criteria and what do the EAL levels mean?</h2>
+<h2 id="what-is-common-criteria-and-what-do-the-eal-levels-mean">What is Common Criteria and what do the EAL levels mean?</h2>
 <p>Common Criteria (ISO/IEC 15408) is the international framework for evaluating the security of IT products. A buyer or government group writes a Protection Profile (PP) describing the security needs for a type of product. The vendor writes a Security Target (ST) describing what its product claims to do. The product under test is the Target of Evaluation (TOE).</p>
 <table>
 <thead><tr><th>Level</th><th>Name</th></tr></thead>
@@ -133,12 +133,12 @@
 </table>
 <p>A higher EAL means more assurance that the evaluation was thorough. It doesn’t mean the product has more security features. That distinction shows up in questions. When you select controls for a system, start from its security requirements, then look at certification and accreditation evidence such as these ratings.</p>
 
-<h2>How do memory protection, TPMs and HSMs protect a system?</h2>
+<h2 id="how-do-memory-protection-tpms-and-hsms-protect-a-system">How do memory protection, TPMs and HSMs protect a system?</h2>
 <p>Hardware gives the operating system tools to enforce security that software alone can’t. Memory protection keeps one process from reading or changing another’s memory. Processors use protection rings, with ring 0 for the kernel and ring 3 for user applications. Address space layout randomization (ASLR) moves memory locations around to frustrate exploits, and data execution prevention (DEP) marks memory regions as non-executable.</p>
 <p>A Trusted Platform Module (TPM) is a chip on the motherboard defined by the Trusted Computing Group, with TPM 2.0 as the current version. It stores keys, records boot measurements in platform configuration registers (PCRs) for measured boot, and can seal a key so it’s released only when the system is in a known good state. BitLocker uses a TPM this way.</p>
 <p>A hardware security module (HSM) is a dedicated, tamper-resistant device for generating, storing and using keys at high volume. Banks, certificate authorities and payment processors use them. They’re validated under FIPS 140-2 or its successor FIPS 140-3. The simple way to separate them is that a TPM protects one device, and an HSM protects keys for an enterprise or a service. Self-encrypting drives and processor instruction sets such as AES-NI round out the built-in encryption features.</p>
 
-<h2>What vulnerabilities come with clients, servers and databases?</h2>
+<h2 id="what-vulnerabilities-come-with-clients-servers-and-databases">What vulnerabilities come with clients, servers and databases?</h2>
 <p>Each layer has its own classic weaknesses. Clients are exposed to malicious downloads, unpatched browsers and mobile code such as old ActiveX controls and Java applets. Servers face data flow control problems, unpatched services and weak configuration. Database questions focus on two problems that are easy to mix up.</p>
 <ul>
 <li>Aggregation is combining many pieces of low-sensitivity data into something more sensitive. Troop shipment records that are harmless one at a time can reveal a deployment plan together.</li>
@@ -147,11 +147,11 @@
 <p>Countermeasures include polyinstantiation (different versions of a record at different classification levels), cell suppression, adding noise or perturbation to results, and database views that limit what each user sees. Also know the ACID properties of transactions: atomicity, consistency, isolation and durability.</p>
 <p>Cryptographic systems fail more often through implementation than through math. Weak random number generators, hardcoded keys and deprecated algorithms such as DES, RC4 and MD5 are the usual culprits.</p>
 
-<h2>How do you secure industrial control systems, IoT and embedded devices?</h2>
+<h2 id="how-do-you-secure-industrial-control-systems-iot-and-embedde">How do you secure industrial control systems, IoT and embedded devices?</h2>
 <p>Operational technology (OT) puts availability and safety first, which is the reverse of the confidentiality focus in most IT. Industrial control systems (ICS) include supervisory control and data acquisition (SCADA) systems that span wide areas, distributed control systems (DCS) inside a plant, and programmable logic controllers (PLC) that run individual machines. Many run old protocols such as Modbus with no authentication, and you can’t patch them on a Tuesday because a reboot can halt production. Segmentation, often based on the Purdue model, and the ISA/IEC 62443 standards are the main defenses. Patches get tested in a lab first.</p>
 <p>Internet of Things (IoT) and embedded systems share similar problems: default credentials, no update path and long service lives. Put them on their own network segment and change default passwords before deployment. Edge computing pushes processing close to where data is created, which spreads more devices into places with weak physical security. High-performance computing (HPC) clusters trade some security for speed and often run shared, multi-user workloads, so isolation between jobs and protection of the scheduler matter. Distributed systems add the risk that a compromise of one node or of the communication between them affects the whole system.</p>
 
-<h2>How do cloud, virtualization, containers and serverless change security?</h2>
+<h2 id="how-do-cloud-virtualization-containers-and-serverless-change">How do cloud, virtualization, containers and serverless change security?</h2>
 <p>The more the provider manages, the less the customer secures, but the customer always keeps responsibility for its data and for who can access it. NIST SP 800-145 defines the three service models.</p>
 <table>
 <thead><tr><th>Model</th><th>Provider manages</th><th>Customer manages</th><th>Example</th></tr></thead>
@@ -164,7 +164,7 @@
 <p>A Type 1 hypervisor runs directly on hardware (bare metal) and a Type 2 hypervisor runs on top of a host operating system. Type 1 is the more secure choice for servers. The big virtualization risks are VM escape, where code breaks out of a guest into the hypervisor, and VM sprawl, where forgotten unpatched machines pile up.</p>
 <p>Containers share the host kernel, so they’re lighter than virtual machines but isolate less. A kernel exploit in one container can reach the host. Scan images, run containers without root privileges and keep orchestrator access tight. Microservices split an application into small services that talk over APIs, which means API authentication and service-to-service encryption become your perimeter. Serverless functions remove server management entirely, but each function needs least privilege permissions, and event inputs need validation like any other user input.</p>
 
-<h2>What is the difference between symmetric and asymmetric encryption?</h2>
+<h2 id="what-is-the-difference-between-symmetric-and-asymmetric-encr">What is the difference between symmetric and asymmetric encryption?</h2>
 <p>Symmetric encryption uses one shared secret key to encrypt and decrypt, while asymmetric encryption uses a mathematically related key pair, one public and one private. Symmetric is fast and good for bulk data. Asymmetric solves key distribution and enables digital signatures but is far slower.</p>
 <table>
 <thead><tr><th>Feature</th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
@@ -181,16 +181,16 @@
 <p>Worked example of the key count formula: a team of 10 people who all need to talk privately with symmetric keys needs 10 × 9 ÷ 2 = 45 keys. Grow that to 100 people and it becomes 100 × 99 ÷ 2 = 4,950 keys. With asymmetric encryption, those same 100 people need only 200 keys, one pair each. That jump is why real systems use a hybrid. TLS uses asymmetric methods to agree on a session key and then switches to a symmetric cipher such as AES for the data.</p>
 <p>Block cipher modes come up too. Electronic Codebook (ECB) encrypts identical blocks to identical ciphertext and leaks patterns, so avoid it. Cipher Block Chaining (CBC) chains each block to the one before. Counter (CTR) mode turns a block cipher into a stream. Galois/Counter Mode (GCM) adds authentication to encryption.</p>
 
-<h2>How do hashing, digital signatures and certificates provide integrity and nonrepudiation?</h2>
+<h2 id="how-do-hashing-digital-signatures-and-certificates-provide-i">How do hashing, digital signatures and certificates provide integrity and nonrepudiation?</h2>
 <p>A hash function turns any input into a fixed-length digest, and any change to the input changes the digest, which proves integrity. Hashes are one-way and use no key. MD5 produces 128 bits and SHA-1 produces 160 bits, and both are broken for collision resistance. The SHA-2 family includes SHA-224, SHA-256, SHA-384 and SHA-512. SHA-3 is a separate design based on Keccak. A hash-based message authentication code (HMAC) mixes a secret key into the hash, which proves integrity and origin between two parties who share the key, but it can’t give nonrepudiation because both hold the same key.</p>
 <p>A digital signature does give nonrepudiation. The sender hashes the message and encrypts the hash with the sender’s private key. The receiver decrypts it with the sender’s public key and compares hashes. For confidentiality you do the opposite and encrypt with the recipient’s public key so only the recipient’s private key can open it. Get these four combinations straight and a whole category of questions becomes free points.</p>
 <p>Public key infrastructure (PKI) ties public keys to identities with X.509 certificates. A certificate authority (CA) signs certificates, often through intermediate CAs below an offline root. A registration authority (RA) verifies identity before the CA issues. Revoked certificates are listed on a certificate revocation list (CRL) or checked in real time with the Online Certificate Status Protocol (OCSP). OCSP stapling lets the server attach a fresh signed status so clients don’t have to ask the CA.</p>
 
-<h2>How should cryptographic keys be managed?</h2>
+<h2 id="how-should-cryptographic-keys-be-managed">How should cryptographic keys be managed?</h2>
 <p>Keys follow a lifecycle of generation, distribution, storage, use, rotation, archival and destruction, and NIST SP 800-57 is the main guidance. Generate keys with a strong random source, store them away from the data they protect, rotate them on a schedule and destroy them so they can’t be recovered. Split knowledge means no single person knows the whole key. Dual control means two people must act together to use it. Key escrow places a copy with a trusted third party, and key recovery lets authorized staff restore a lost key. Algorithm selection is part of the lifecycle too. Algorithms age, so plan to replace them, a quality called crypto agility.</p>
 <p>Quantum computing is the reason crypto agility now matters. Shor’s algorithm on a large enough quantum computer would break RSA, Diffie-Hellman and ECC. Grover’s algorithm roughly halves the effective strength of symmetric keys, which is why AES-256 is considered safe. NIST published its first post-quantum standards in 2024: FIPS 203 (ML-KEM) for key establishment, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures. Quantum key distribution (QKD) is a different idea that uses physics to detect eavesdropping on key exchange.</p>
 
-<h2>Which cryptanalytic attacks are on the CISSP exam?</h2>
+<h2 id="which-cryptanalytic-attacks-are-on-the-cissp-exam">Which cryptanalytic attacks are on the CISSP exam?</h2>
 <p>Most attack names describe what the attacker has to work with. Read the scenario for that detail and the name usually follows.</p>
 <table>
 <thead><tr><th>Attack</th><th>What the attacker does</th></tr></thead>
@@ -211,11 +211,11 @@
 </table>
 <p>Pass the hash steals a password hash, usually an NTLM hash in Windows, and reuses it to authenticate without ever cracking it. Kerberos exploitation includes Kerberoasting (requesting service tickets and cracking the service account password offline), golden tickets (forging ticket-granting tickets with the KRBTGT account hash) and silver tickets (forging service tickets with a service account hash). Ransomware is on the list because it turns cryptography against you, encrypting your data and demanding payment for the key. Tested offline backups are the defense ISC2 wants to see.</p>
 
-<h2>What is CPTED and how does it shape facility design?</h2>
+<h2 id="what-is-cpted-and-how-does-it-shape-facility-design">What is CPTED and how does it shape facility design?</h2>
 <p>Crime prevention through environmental design (CPTED) uses the layout of a site to discourage crime before guards or locks get involved. It has three main strategies. Natural surveillance places windows, lighting and open sight lines so people can see what happens. Natural access control guides people toward controlled entrances with walkways, landscaping and barriers. Territorial reinforcement uses fences, signs and design to make it clear who owns a space. Maintenance is often listed as a fourth, since a cared-for site signals that someone is watching.</p>
 <p>Site selection comes before any of that. Look at crime rates, flood risk, distance from emergency services and neighbors. Data centers should sit in the interior of a building, away from exterior walls, top floors and basements. Fence height matters too. Three to four feet deters casual trespassers, six to seven feet is hard to climb, and eight feet with barbed wire deters determined intruders.</p>
 
-<h2>How do you protect server rooms, wiring closets and storage areas?</h2>
+<h2 id="how-do-you-protect-server-rooms-wiring-closets-and-storage-a">How do you protect server rooms, wiring closets and storage areas?</h2>
 <p>Sensitive areas need layered access control, logging and the right environment. Server rooms and data centers should have a single controlled entry, no windows, badge or biometric access with logging, and mantraps where the risk justifies them. Wiring closets often get forgotten, but anyone with access can tap or disrupt the network, so lock them and don’t share them with janitorial storage. Media storage needs inventory control and environmental protection. Evidence storage needs strict access logs to preserve chain of custody. Restricted work areas, such as a sensitive compartmented information facility (SCIF), add stronger entry controls and sometimes shielding against emanations.</p>
 <p>For HVAC, ASHRAE recommends a server inlet temperature of about 64.4 to 80.6°F (18 to 27°C). Humidity that’s too low causes static discharge, and humidity that’s too high causes condensation and corrosion. Data centers use positive air pressure so smoke and dust get pushed out, not in. Use water detection sensors under raised floors.</p>
 <table>
@@ -232,7 +232,7 @@
 </table>
 <p>A UPS covers short outages and conditions power. A generator covers long ones. The memory trick is that momentary problems have short, sharp names and prolonged ones sound bigger.</p>
 
-<h2>Which fire suppression agent matches each fire class?</h2>
+<h2 id="which-fire-suppression-agent-matches-each-fire-class">Which fire suppression agent matches each fire class?</h2>
 <p>Fire needs heat, fuel and oxygen, plus the chemical chain reaction that makes it a tetrahedron. Each suppression agent removes one of those. Water removes heat, CO2 removes oxygen, and dry chemicals and halon replacements interrupt the chain reaction. The US classes are below.</p>
 <table>
 <thead><tr><th>Class</th><th>Fuel</th><th>Suppression choices</th></tr></thead>
@@ -247,7 +247,7 @@
 <p>Halon production stopped under the Montreal Protocol because it damages the ozone layer. Replacements include FM-200 (HFC-227ea), Inergen, argon and FE-13. CO2 is effective but can kill people in an enclosed room, so it belongs in unoccupied spaces or needs an evacuation alarm first.</p>
 <p>Sprinkler systems come in four types. Wet pipe holds water in the pipes at all times and is the cheapest and most common. Dry pipe holds pressurized air and suits freezing areas. Preaction needs a detector to fill the pipes before heads open, which gives a chance to stop a false alarm, and it’s the usual best answer for data centers. Deluge opens every head at once for high-hazard areas. Detectors include ionization and photoelectric smoke detectors, fixed temperature and rate of rise heat detectors, and flame detectors that sense infrared or ultraviolet light.</p>
 
-<h2>What are the stages of the information system lifecycle?</h2>
+<h2 id="what-are-the-stages-of-the-information-system-lifecycle">What are the stages of the information system lifecycle?</h2>
 <p>The outline follows the systems engineering lifecycle described in ISO/IEC/IEEE 15288 and NIST SP 800-160. Security has a job in every stage.</p>
 <ol>
 <li>Stakeholder needs and requirements: capture what the business and users need, including security and privacy needs.</li>
@@ -260,7 +260,7 @@
 <li>Operations and maintenance: patch, monitor and manage change.</li>
 <li>Retirement or disposal: migrate or archive data per retention rules, sanitize media and remove the system from inventory.</li>
 </ol>
-<p>Security is cheapest to add early. Fixing a design flaw in requirements costs far less than fixing it in production, and ISC2 answers favor building security in from the first stage.</p></section>
+<p>Security is cheapest to add early. Fixing a design flaw in requirements costs far less than fixing it in production, and ISC2 answers favor building security in from the first stage.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://csrc.nist.gov/pubs/fips/197/final" target="_blank" rel="noopener">FIPS 197, Advanced Encryption Standard</a></li><li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203, ML-KEM post-quantum standard</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207, Zero Trust Architecture</a></li><li><a href="https://www.commoncriteriaportal.org/" target="_blank" rel="noopener">Common Criteria portal</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 3 mistakes?</h2>
 <ul>

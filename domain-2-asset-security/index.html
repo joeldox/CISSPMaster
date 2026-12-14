@@ -79,8 +79,8 @@
 <li>Memorize both classification ladders, government and commercial, from top to bottom.</li>
 <li>Work the practice questions, then reread the Key Concepts sections behind any you missed.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>What is data classification and who decides it?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#what-is-data-classification-and-who-decides-it">What is data classification and who decides it?</a></li><li><a href="#what-are-the-government-and-commercial-classification-levels">What are the government and commercial classification levels?</a></li><li><a href="#what-is-the-difference-between-marking-labeling-and-handling">What is the difference between marking, labeling and handling?</a></li><li><a href="#how-do-asset-inventory-and-asset-management-work">How do asset inventory and asset management work?</a></li><li><a href="#what-is-the-difference-between-a-data-owner-and-a-data-custo">What is the difference between a data owner and a data custodian?</a></li><li><a href="#what-is-the-difference-between-a-gdpr-controller-and-a-proce">What is the difference between a GDPR controller and a processor?</a></li><li><a href="#what-happens-at-each-stage-of-the-data-lifecycle">What happens at each stage of the data lifecycle?</a></li><li><a href="#what-is-data-remanence-and-how-do-clearing-purging-and-destr">What is data remanence and how do clearing, purging and destroying differ?</a></li><li><a href="#why-doesnt-degaussing-work-on-ssds-and-what-is-crypto-erase">Why doesn’t degaussing work on SSDs, and what is crypto erase?</a></li><li><a href="#how-do-end-of-life-and-end-of-support-affect-asset-retention">How do end of life and end of support affect asset retention?</a></li><li><a href="#how-do-you-protect-data-at-rest-in-transit-and-in-use">How do you protect data at rest, in transit and in use?</a></li><li><a href="#what-is-the-difference-between-scoping-and-tailoring">What is the difference between scoping and tailoring?</a></li><li><a href="#what-is-the-difference-between-pseudonymization-anonymizatio">What is the difference between pseudonymization, anonymization and tokenization?</a></li><li><a href="#how-do-drm-dlp-and-casb-protect-data">How do DRM, DLP and CASB protect data?</a></li></ol></nav>
+<h2 id="what-is-data-classification-and-who-decides-it">What is data classification and who decides it?</h2>
 <p>Data classification is the process of sorting information by how much harm its loss, alteration or unavailability would cause, so the organization can spend protection money where it matters. The data owner decides the classification, not IT and not the security team. Security writes the classification policy and advises, but the business manager accountable for the data makes the call.</p>
 <p>Owners usually weigh a handful of criteria:</p>
 <ul>
@@ -93,7 +93,7 @@
 <p>Classification isn’t permanent. A product launch plan is highly sensitive the week before launch and public the day after. Good programs include a review cycle and a process for declassifying or downgrading data. Asset classification works the same way for hardware and systems. A laptop or server takes the classification of the most sensitive data it stores or processes.</p>
 <p>Keep the number of levels small. Most organizations do well with three or four. More levels confuse users, and confused users mislabel data.</p>
 
-<h2>What are the government and commercial classification levels?</h2>
+<h2 id="what-are-the-government-and-commercial-classification-levels">What are the government and commercial classification levels?</h2>
 <p>The exam expects both ladders. The United States government scheme comes from Executive Order 13526 and is defined by the damage unauthorized disclosure could do to national security.</p>
 <table>
 <thead><tr><th>Government level</th><th>Damage if disclosed</th><th>Commercial equivalent (typical)</th></tr></thead>
@@ -107,12 +107,12 @@
 <p>Commercial schemes aren’t standardized. Every company picks its own names, so treat the right column as a common pattern rather than a rule. In many study materials, Private refers to personal information about employees or customers, and Sensitive covers internal data that needs more than normal care.</p>
 <p>Watch the trap in the word Confidential. It’s the lowest classified level in the government scheme and often the highest level in a commercial one. Also know that Controlled Unclassified Information (CUI) is a separate federal program for sensitive data that isn’t classified, such as export controlled technical data. It replaced older markings like For Official Use Only (FOUO).</p>
 
-<h2>What is the difference between marking, labeling and handling?</h2>
+<h2 id="what-is-the-difference-between-marking-labeling-and-handling">What is the difference between marking, labeling and handling?</h2>
 <p>Marking is the human readable classification you can see, such as a banner at the top and bottom of a document or a sticker on a backup tape. Labeling, in the stricter NIST sense, is the classification attached to data in a form systems can read, such as a metadata tag or the security label a mandatory access control system checks. Many organizations use the two words loosely, so read the question for clues about whether a person or a system consumes it.</p>
 <p>Handling requirements are the rules that follow from the level. They spell out who may access the asset, how it’s stored (locked cabinet, encrypted volume, safe), how it’s transported (sealed courier, encrypted channel), whether it may be printed or emailed, and how it’s destroyed.</p>
 <p>Two rules come up often. First, media holding mixed data is marked and handled at the highest classification on it. Second, unmarked media should be treated as sensitive until someone identifies what’s on it. The worst handling failures usually aren’t clever attacks. They’re a backup tape shipped by regular post or a spreadsheet emailed to a personal account.</p>
 
-<h2>How do asset inventory and asset management work?</h2>
+<h2 id="how-do-asset-inventory-and-asset-management-work">How do asset inventory and asset management work?</h2>
 <p>You can’t protect what you don’t know you have, so the asset inventory comes before almost every other control. An inventory lists each asset, its owner, its location, its classification and its value.</p>
 <table>
 <thead><tr><th>Asset type</th><th>Examples</th><th>How it’s tracked</th></tr></thead>
@@ -124,7 +124,7 @@
 <p>Asset management covers the whole life of the asset, from procurement through deployment, maintenance and disposal. Configuration management and a configuration management database (CMDB) record how each system is built and changed. Every asset needs a named owner, and that owner is responsible for its classification and for approving who uses it.</p>
 <p>Provisioning securely means an asset is configured to its baseline, assigned to an owner, recorded in inventory and given only the access its users need before it goes into service. Automated discovery matters because shadow IT, such as a team running its own cloud storage account, never shows up on a purchase order.</p>
 
-<h2>What is the difference between a data owner and a data custodian?</h2>
+<h2 id="what-is-the-difference-between-a-data-owner-and-a-data-custo">What is the difference between a data owner and a data custodian?</h2>
 <p>The data owner is accountable for the data and makes the decisions. The data custodian carries those decisions out day to day. Owners classify data, decide who should get access, set protection requirements and accept residual risk. Custodians run the backups, apply the access controls, patch the systems and keep the data available and intact.</p>
 <table>
 <thead><tr><th>Role</th><th>Who it usually is</th><th>Main responsibility</th></tr></thead>
@@ -140,7 +140,7 @@
 </table>
 <p>Ownership means accountability, and accountability can’t be delegated. An owner may hand the work to a custodian, but if the data is lost the owner still answers for it. When a question asks who is ultimately responsible, the answer is almost always the owner or senior management, never the custodian.</p>
 
-<h2>What is the difference between a GDPR controller and a processor?</h2>
+<h2 id="what-is-the-difference-between-a-gdpr-controller-and-a-proce">What is the difference between a GDPR controller and a processor?</h2>
 <p>Under the General Data Protection Regulation (GDPR), the controller decides why and how personal data is processed, and the processor processes it on the controller’s behalf and under its instructions. A retailer that collects customer data is the controller. The cloud payroll or email marketing company it hires is the processor.</p>
 <ul>
 <li>The controller carries primary accountability, including a lawful basis for processing and honoring data subject rights such as access and erasure.</li>
@@ -150,7 +150,7 @@
 </ul>
 <p>Map these to the general roles this way. The controller behaves like an owner, and the processor behaves like a custodian. The data subject is the individual, and the data protection officer (DPO) advises on and monitors compliance where GDPR requires one.</p>
 
-<h2>What happens at each stage of the data lifecycle?</h2>
+<h2 id="what-happens-at-each-stage-of-the-data-lifecycle">What happens at each stage of the data lifecycle?</h2>
 <p>The data lifecycle runs from creation or collection to destruction, and each stage has its own security questions. One common version uses six phases: create, store, use, share, archive and destroy.</p>
 <ul>
 <li>Collection. Collect only what you need for a stated purpose. This is data minimization, and it’s the cheapest privacy control there is because data you never collect can’t leak.</li>
@@ -161,7 +161,7 @@
 </ul>
 <p>A legal hold overrides the retention schedule. Once litigation is reasonably expected, the organization must preserve relevant records, even if they were due for destruction. Destroying them anyway can be treated as spoliation of evidence.</p>
 
-<h2>What is data remanence and how do clearing, purging and destroying differ?</h2>
+<h2 id="what-is-data-remanence-and-how-do-clearing-purging-and-destr">What is data remanence and how do clearing, purging and destroying differ?</h2>
 <p>Data remanence is the data left on media after someone tries to delete it. Deleting a file usually removes only the pointer to it, and a quick format leaves most data in place, so recovery tools can bring it back. Sanitization is how you deal with remanence, and NIST Special Publication 800-88, Guidelines for Media Sanitization, defines three categories.</p>
 <table>
 <thead><tr><th>Category</th><th>What it protects against</th><th>Example methods</th><th>Media reusable?</th></tr></thead>
@@ -173,17 +173,17 @@
 </table>
 <p>The decision depends on the classification and on where the media goes next. Media staying inside the organization at the same sensitivity may only need clearing. Media leaving organizational control needs purging. Highly sensitive media, or media that can’t be purged reliably, should be destroyed. Whatever you choose, verify it and record it, often with a certificate of sanitization. When the exam asks for the most secure method, destruction wins. When it asks for the best method for media you plan to resell or reuse, look for purge.</p>
 
-<h2>Why doesn’t degaussing work on SSDs, and what is crypto erase?</h2>
+<h2 id="why-doesnt-degaussing-work-on-ssds-and-what-is-crypto-erase">Why doesn’t degaussing work on SSDs, and what is crypto erase?</h2>
 <p>Degaussing works by blasting magnetic media with a strong magnetic field. Solid state drives (SSDs) and other flash storage don’t store data magnetically. They store it as electrical charge in NAND flash cells, so a degausser leaves the data untouched.</p>
 <p>Overwriting is unreliable on SSDs too. Wear leveling spreads writes across cells, over-provisioning keeps spare capacity the operating system can’t address, and bad block remapping retires cells that may still hold old data. An overwrite program may report success while copies remain in areas it never reached.</p>
 <p>Two approaches work. The first is the drive’s built-in sanitize command, such as ATA Sanitize or NVMe Sanitize, which the firmware runs across all cells, including hidden ones. The second is cryptographic erase (CE). On a self-encrypting drive every block is encrypted with a media encryption key held in the drive. Destroying that key leaves only ciphertext nobody can read, and it takes seconds. NIST treats properly implemented crypto erase as a purge method. It only works if the data was encrypted from the start and the key had no copies elsewhere. For SSDs that held highly sensitive data, physical destruction with a shredder rated for small particle sizes is still the safest answer.</p>
 
-<h2>How do end of life and end of support affect asset retention?</h2>
+<h2 id="how-do-end-of-life-and-end-of-support-affect-asset-retention">How do end of life and end of support affect asset retention?</h2>
 <p>End of life (EOL) usually means the vendor stops selling or making a product. End of support (EOS) means the vendor stops releasing patches, security fixes and technical help. Vendors define these dates a little differently, but EOS is the one that changes your risk, because new vulnerabilities in that product will never be fixed.</p>
 <p>Good asset management tracks these dates in the inventory and plans replacements before EOS arrives. When a system has to keep running past EOS, the owner should formally accept the risk and security should add compensating controls, such as isolating the system on its own network segment, restricting who can reach it, and monitoring it closely. Paid extended support is another option. Running an unsupported system nobody has documented is the failure the exam wants you to spot.</p>
 <p>Asset retention also covers what happens at the end. Retired hardware goes through sanitization before it’s sold, donated or recycled, and the inventory records the disposal.</p>
 
-<h2>How do you protect data at rest, in transit and in use?</h2>
+<h2 id="how-do-you-protect-data-at-rest-in-transit-and-in-use">How do you protect data at rest, in transit and in use?</h2>
 <p>Data exists in three states, and each needs different controls.</p>
 <table>
 <thead><tr><th>State</th><th>Where the data is</th><th>Typical controls</th></tr></thead>
@@ -195,7 +195,7 @@
 </table>
 <p>Data in use is the hardest to protect because most data has to be decrypted before a processor can work on it. That’s why attacks on memory, such as reading secrets from a running process, are so effective. Encryption at rest also won’t help against an attacker who logs in as a legitimate user, since the system decrypts the data for them. Expect at least one question that hinges on picking the control that fits the state described.</p>
 
-<h2>What is the difference between scoping and tailoring?</h2>
+<h2 id="what-is-the-difference-between-scoping-and-tailoring">What is the difference between scoping and tailoring?</h2>
 <p>Scoping decides which controls in a baseline apply to your environment, and tailoring adjusts the controls that remain so they fit your mission and risk. NIST treats scoping as one step inside the larger tailoring process, but the exam usually tests them as separate ideas.</p>
 <p>The process starts with a baseline. In the federal world, you categorize a system as low, moderate or high impact using FIPS 199, then start from the matching control baseline in NIST SP 800-53B, which draws its controls from the NIST SP 800-53 catalog.</p>
 <ul>
@@ -205,7 +205,7 @@
 </ul>
 <p>Standards selection is the step before all of this. The organization picks the frameworks that match its legal and business needs, such as ISO/IEC 27001 for a certifiable information security management system, ISO/IEC 27002 for control guidance, NIST SP 800-53 for federal systems, the CIS Critical Security Controls for prioritized technical safeguards, or PCI DSS when it handles payment card data. Laws and contracts often make the choice for you.</p>
 
-<h2>What is the difference between pseudonymization, anonymization and tokenization?</h2>
+<h2 id="what-is-the-difference-between-pseudonymization-anonymizatio">What is the difference between pseudonymization, anonymization and tokenization?</h2>
 <p>Pseudonymization replaces identifiers with substitutes but can be reversed with extra information. Anonymization removes identifying information so that nobody can reasonably re-identify the person. Tokenization swaps a sensitive value for a random token and keeps the mapping in a secured token vault.</p>
 <table>
 <thead><tr><th>Technique</th><th>Reversible?</th><th>Still personal data under GDPR?</th><th>Common use</th></tr></thead>
@@ -218,14 +218,14 @@
 </table>
 <p>True anonymization is harder than it looks. Combining quasi-identifiers such as postal code, birth date and gender can single out many people, so removing names alone doesn’t anonymize a dataset. Tokens differ from encryption because there’s no mathematical relationship between the token and the original value. Without the vault, a token reveals nothing.</p>
 
-<h2>How do DRM, DLP and CASB protect data?</h2>
+<h2 id="how-do-drm-dlp-and-casb-protect-data">How do DRM, DLP and CASB protect data?</h2>
 <p>These three tools protect data in different places. Digital rights management (DRM) travels with the file. Data loss prevention (DLP) watches where data goes. A cloud access security broker (CASB) sits between users and cloud services.</p>
 <ul>
 <li>DRM, sometimes called information rights management (IRM) in enterprise products, encrypts content and enforces rules such as no printing, no forwarding or expiry after 30 days, even after the file leaves your network.</li>
 <li>DLP inspects content for sensitive patterns like card numbers or classification tags and blocks, quarantines or alerts. Network DLP watches traffic, endpoint DLP watches activity on devices such as copying to USB drives, and discovery DLP scans storage for data at rest.</li>
 <li>A CASB gives visibility into cloud use, including shadow IT, and enforces policy on cloud apps. It can run as a forward or reverse proxy that sees traffic in real time or connect to cloud services through their APIs to inspect stored data.</li>
 </ul>
-<p>DLP only works if data is classified first, because the tool needs to know what sensitive looks like. That’s why “classify the data” is so often the right first step in questions about deploying DLP.</p></section>
+<p>DLP only works if data is classified first, because the tool needs to know what sensitive looks like. That’s why “classify the data” is so often the right first step in questions about deploying DLP.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://csrc.nist.gov/pubs/sp/800/88/r1/final" target="_blank" rel="noopener">NIST SP 800-88, Guidelines for Media Sanitization</a></li><li><a href="https://csrc.nist.gov/pubs/fips/199/final" target="_blank" rel="noopener">FIPS 199, Security Categorization</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EU General Data Protection Regulation (official text)</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 2 mistakes?</h2>
 <ul>

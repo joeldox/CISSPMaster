@@ -19,7 +19,7 @@ document.querySelectorAll('.tabs').forEach((root) => {
       show(i);
       history.replaceState(null, '', '#' + panels[i].id);
       // If the reader is already scrolled past the top of the tabs, bring the new panel's start into view.
-      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
     t.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -27,7 +27,16 @@ document.querySelectorAll('.tabs').forEach((root) => {
     });
   });
 
-  const fromHash = panels.findIndex((p) => '#' + p.id === location.hash);
-  show(fromHash >= 0 ? fromHash : 0);
-  if (fromHash >= 0) requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
+  // A hash can name a panel (#practice) or something inside one (#sources). Open the right panel and scroll to it.
+  const openFromHash = (initial) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) { if (initial) show(0); return; }
+    const target = document.getElementById(id);
+    const k = panels.findIndex((p) => p === target || (target && p.contains(target)));
+    if (k < 0) { if (initial) show(0); return; }
+    show(k);
+    requestAnimationFrame(() => (target === panels[k] ? root : target).scrollIntoView({ block: 'start', behavior: 'instant' }));
+  };
+  openFromHash(true);
+  window.addEventListener('hashchange', () => openFromHash(false));
 });

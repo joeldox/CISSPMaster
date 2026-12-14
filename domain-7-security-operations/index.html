@@ -88,8 +88,8 @@
 <li>Read the evidence sections twice. Legal terms like hearsay and best evidence show up more than people expect.</li>
 <li>Do the 15 practice questions and read every explanation, then come back to the Exam Tips tab the week before your test.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>How should you collect and handle digital evidence?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#how-should-you-collect-and-handle-digital-evidence">How should you collect and handle digital evidence?</a></li><li><a href="#what-types-of-evidence-does-the-cissp-exam-test">What types of evidence does the CISSP exam test?</a></li><li><a href="#what-is-the-difference-between-an-ids-an-ips-a-siem-and-soar">What is the difference between an IDS, an IPS, a SIEM and SOAR?</a></li><li><a href="#how-does-configuration-management-keep-systems-secure">How does configuration management keep systems secure?</a></li><li><a href="#which-foundational-security-operations-concepts-does-isc2-ex">Which foundational security operations concepts does ISC2 expect you to know?</a></li><li><a href="#how-do-you-protect-and-sanitize-media">How do you protect and sanitize media?</a></li><li><a href="#what-are-the-incident-management-steps-in-isc2-order">What are the incident management steps in ISC2 order?</a></li><li><a href="#which-detective-and-preventive-tools-appear-in-domain-7">Which detective and preventive tools appear in Domain 7?</a></li><li><a href="#how-do-patch-vulnerability-and-change-management-work-togeth">How do patch, vulnerability and change management work together?</a></li><li><a href="#what-is-the-difference-between-full-incremental-and-differen">What is the difference between full, incremental and differential backups?</a></li><li><a href="#which-recovery-site-should-you-choose">Which recovery site should you choose?</a></li><li><a href="#how-do-raid-levels-differ-in-fault-tolerance">How do RAID levels differ in fault tolerance?</a></li><li><a href="#how-do-you-run-disaster-recovery-and-test-the-plan">How do you run disaster recovery and test the plan?</a></li><li><a href="#what-physical-and-personnel-security-controls-show-up-on-the">What physical and personnel security controls show up on the exam?</a></li></ol></nav>
+<h2 id="how-should-you-collect-and-handle-digital-evidence">How should you collect and handle digital evidence?</h2>
 <p>Collect the most volatile evidence first, work only on verified copies and document every hand that touches it in a chain of custody. Those three habits answer most evidence questions on the exam.</p>
 <p>The chain of custody records who collected each item, when, where, how it was stored and every transfer after that. A gap in the record lets the other side argue the evidence was altered, and a judge may throw it out. Each item gets labeled, sealed in tamper evident packaging and logged.</p>
 <p>Order of volatility, based on IETF RFC 3227, tells you what disappears fastest. Grab it in this order.</p>
@@ -109,7 +109,7 @@
 <p>Artifacts fall into three groups in the outline. Data artifacts are files, metadata, deleted file fragments and slack space. Computer artifacts are registry entries, browser history, prefetch files, event logs and memory dumps. Network artifacts are packet captures, NetFlow records, firewall logs, DNS logs and proxy logs.</p>
 <p>Investigative techniques include interviews (with an interrogation only done by trained staff or law enforcement), reviewing logs, building a timeline and reconstructing the attack. Locard’s exchange principle says every contact leaves a trace, so criminals leave something behind and take something with them. When building a case, investigators look at motive, opportunity and means (MOM).</p>
 
-<h2>What types of evidence does the CISSP exam test?</h2>
+<h2 id="what-types-of-evidence-does-the-cissp-exam-test">What types of evidence does the CISSP exam test?</h2>
 <p>Evidence must be relevant, material and competent (legally obtained and reliable) to be admissible. After that, know the four evidence types and three rules.</p>
 <table>
 <thead><tr><th>Type</th><th>What it is</th><th>Example</th></tr></thead>
@@ -127,7 +127,7 @@
 </ul>
 <p>Reporting and documentation matter just as much. An investigation report should state facts, the methods used, the timeline and the findings, written so a nontechnical reader can follow it. Keep opinions out unless you’re qualified to give them. Decide early whether law enforcement might be involved, because once they are, the organization loses some control over the pace and publicity of the case.</p>
 
-<h2>What is the difference between an IDS, an IPS, a SIEM and SOAR?</h2>
+<h2 id="what-is-the-difference-between-an-ids-an-ips-a-siem-and-soar">What is the difference between an IDS, an IPS, a SIEM and SOAR?</h2>
 <p>An intrusion detection system (IDS) watches and alerts. An intrusion prevention system (IPS) sits inline and can block. A security information and event management (SIEM) system collects and correlates logs from many sources. Security orchestration, automation and response (SOAR) acts on those alerts with scripted playbooks.</p>
 <table>
 <thead><tr><th>Tool</th><th>Placement</th><th>Main job</th><th>Weak spot</th></tr></thead>
@@ -144,12 +144,12 @@
 <p>Egress monitoring watches what leaves the network. Data loss prevention (DLP) tools inspect outbound email, web uploads and removable media for sensitive content. Watch for steganography, where data is hidden inside images or other files, and use watermarking to tag documents so leaks can be traced.</p>
 <p>Threat intelligence feeds deliver indicators of compromise such as malicious IP addresses, domains and file hashes. Structured Threat Information Expression (STIX) is a format for describing threats and Trusted Automated Exchange of Intelligence Information (TAXII) is the protocol for sharing it. Threat hunting is proactive. Hunters assume an attacker is already inside and go looking, often starting from a hypothesis built on a framework such as MITRE ATT&CK. User and entity behavior analytics (UEBA) builds a baseline for each user, host and service account, then flags odd behavior like a payroll clerk downloading engineering files at 3 a.m.</p>
 
-<h2>How does configuration management keep systems secure?</h2>
+<h2 id="how-does-configuration-management-keep-systems-secure">How does configuration management keep systems secure?</h2>
 <p>Configuration management makes sure every system starts from an approved, hardened state and stays there. The outline breaks it into provisioning, baselining and automation.</p>
 <p>Provisioning is building and deploying systems from a known good source, such as a golden image or a template, rather than installing by hand. Baselining defines the minimum secure configuration for each system type. Public sources like the CIS Benchmarks and the United States government Security Technical Implementation Guides (STIGs) are common starting points that organizations then tailor. Automation uses scripts, infrastructure as code and configuration tools to apply the baseline and detect drift, which is when a system slowly wanders away from its approved settings.</p>
 <p>A configuration management database (CMDB) records each configuration item and how it relates to others. On the exam, configuration management answers “what should this system look like,” and change management answers “who approved changing it.”</p>
 
-<h2>Which foundational security operations concepts does ISC2 expect you to know?</h2>
+<h2 id="which-foundational-security-operations-concepts-does-isc2-ex">Which foundational security operations concepts does ISC2 expect you to know?</h2>
 <p>Need to know, least privilege, separation of duties, privileged account management, job rotation and service level agreements all limit what one person or one failure can do.</p>
 <ul>
 <li>Need to know limits access to specific information required for a task, even for people with the right clearance. A Secret cleared analyst still can’t read every Secret file.</li>
@@ -160,7 +160,7 @@
 <li>A service level agreement (SLA) is a contract with measurable targets such as uptime, response time and penalties. Inside an organization you may see an operational level agreement (OLA) or a memorandum of understanding (MOU), which is less formal.</li>
 </ul>
 
-<h2>How do you protect and sanitize media?</h2>
+<h2 id="how-do-you-protect-and-sanitize-media">How do you protect and sanitize media?</h2>
 <p>Label media with its classification, store it securely, track it through its life and sanitize it to a level that matches the data before reuse or disposal. NIST SP 800-88 gives three sanitization levels.</p>
 <table>
 <thead><tr><th>Level</th><th>What it does</th><th>Typical use</th></tr></thead>
@@ -173,7 +173,7 @@
 <p>Watch for solid state drives. Degaussing does nothing to flash memory, and overwriting may miss blocks because of wear leveling. Use the drive’s built-in sanitize command, cryptographic erase or physical destruction. Formatting or deleting files is never sanitization. Data remanence is the term for data left behind after a weak attempt.</p>
 <p>Data at rest is protected with full disk encryption, file or database encryption and access controls. Data in transit is protected with Transport Layer Security (TLS), IPsec VPNs and SSH. Backup tapes and removable drives moving offsite should be encrypted and sent with a bonded courier and a logged handoff.</p>
 
-<h2>What are the incident management steps in ISC2 order?</h2>
+<h2 id="what-are-the-incident-management-steps-in-isc2-order">What are the incident management steps in ISC2 order?</h2>
 <p>The ISC2 outline lists seven steps: detection, response, mitigation, reporting, recovery, remediation and lessons learned. Learn them in that order, because the exam asks what comes next.</p>
 <table>
 <thead><tr><th>Step</th><th>What happens</th></tr></thead>
@@ -190,7 +190,7 @@
 <p>NIST SP 800-61 groups the work differently. Revision 2 uses four phases: preparation, detection and analysis, containment eradication and recovery, and post-incident activity. A 2025 revision reorganized the guidance around the NIST Cybersecurity Framework 2.0 functions. Both are fine for real life, but answer ISC2 questions using the ISC2 list. Note that “preparation” isn’t one of the seven ISC2 steps, though writing the plan and training the team obviously come before any of them.</p>
 <p>An event is any observable occurrence. An incident is an event that harms or threatens confidentiality, integrity or availability. A breach is an incident where data was actually exposed. Many legal notification clocks start at confirmed breaches, so the distinction matters.</p>
 
-<h2>Which detective and preventive tools appear in Domain 7?</h2>
+<h2 id="which-detective-and-preventive-tools-appear-in-domain-7">Which detective and preventive tools appear in Domain 7?</h2>
 <p>Objective 7.7 covers firewalls, IDS and IPS, allow and deny lists, managed services, sandboxing, honeypots, anti-malware and machine learning tools. Firewalls come up most often.</p>
 <table>
 <thead><tr><th>Firewall type</th><th>OSI layer</th><th>How it decides</th></tr></thead>
@@ -207,7 +207,7 @@
 <p>Sandboxing runs suspicious files in an isolated environment to watch what they do before they reach users. Honeypots are decoy systems and a honeynet is a network of them. Their legal line is enticement versus entrapment. Leaving a vulnerable decoy where an attacker already looking will find it is enticement and generally acceptable. Actively inducing someone to commit a crime they weren’t planning, such as advertising the target on a forum, is entrapment. A padded cell is a related idea where an IDS moves a detected attacker into a simulated environment.</p>
 <p>Anti-malware should run on endpoints, mail gateways and file servers, with centralized management and automatic signature updates. Endpoint detection and response (EDR) adds behavior monitoring and response actions. Third-party provided services include managed security service providers (MSSPs) and managed detection and response (MDR). You can outsource the work, but not the accountability, so the contract and SLA need clear reporting duties. Machine learning and AI based tools spot patterns humans miss, but they need good training data, tuning and human review, and attackers can try to poison or evade them.</p>
 
-<h2>How do patch, vulnerability and change management work together?</h2>
+<h2 id="how-do-patch-vulnerability-and-change-management-work-togeth">How do patch, vulnerability and change management work together?</h2>
 <p>Vulnerability management finds the weaknesses, patch management fixes many of them, and change management controls how every fix reaches production. On the exam, a patch is still a change.</p>
 <p>A sound patch process runs in this order: keep an asset inventory, learn about new patches, evaluate whether they apply, test in a nonproduction environment, approve through change management, deploy, then verify and report. Vulnerability scans can be credentialed (logged in, more accurate and fewer false positives) or noncredentialed (an outsider’s view). Findings are named with Common Vulnerabilities and Exposures (CVE) identifiers and scored with the Common Vulnerability Scoring System (CVSS) on a 0 to 10 scale. A scan only reports possible weaknesses. A penetration test tries to exploit them.</p>
 <p>Change management follows a predictable set of steps.</p>
@@ -221,7 +221,7 @@
 </ol>
 <p>Emergency changes are allowed when waiting would cause more harm, such as during an outage. They still get documented and go through a retroactive review. A change that skips the process entirely is unauthorized, even if it works.</p>
 
-<h2>What is the difference between full, incremental and differential backups?</h2>
+<h2 id="what-is-the-difference-between-full-incremental-and-differen">What is the difference between full, incremental and differential backups?</h2>
 <p>A full backup copies everything, an incremental copies what changed since the last backup of any kind, and a differential copies what changed since the last full backup. The archive bit tells the backup software which files have changed.</p>
 <table>
 <thead><tr><th>Type</th><th>What it copies</th><th>Archive bit</th><th>Backup speed</th><th>To restore you need</th></tr></thead>
@@ -239,7 +239,7 @@
 <p>Either way, anything changed Thursday morning is lost. That gap is your recovery point, which is why the RPO from Domain 1 decides backup frequency. Never mix incrementals and differentials in the same cycle on the exam.</p>
 <p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite. Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite as they happen. Shadowing or mirroring keeps a live copy updated in real time. Test restores regularly, because an untested backup isn’t really a backup.</p>
 
-<h2>Which recovery site should you choose?</h2>
+<h2 id="which-recovery-site-should-you-choose">Which recovery site should you choose?</h2>
 <p>Pick the cheapest site that still meets the recovery time objective (RTO). Faster recovery always costs more.</p>
 <table>
 <thead><tr><th>Site</th><th>What’s there</th><th>Time to recover</th><th>Cost</th></tr></thead>
@@ -253,7 +253,7 @@
 </table>
 <p>Other options include reciprocal agreements, where two organizations promise to host each other, and cloud based recovery. Reciprocal agreements are cheap but hard to enforce and rarely tested, so the exam usually treats them as weak. Resource capacity agreements, often with a vendor or a service bureau, reserve capacity you’ll draw on during a disaster. Check whether the provider has oversold that capacity to many customers in the same region. Multiple processing sites spread live work across locations so one disaster doesn’t stop everything. Keep the alternate site far enough away that the same flood, storm or power grid failure won’t hit both.</p>
 
-<h2>How do RAID levels differ in fault tolerance?</h2>
+<h2 id="how-do-raid-levels-differ-in-fault-tolerance">How do RAID levels differ in fault tolerance?</h2>
 <p>RAID 0 has no fault tolerance, RAID 1 and RAID 5 survive one failed disk, RAID 6 survives any two, and RAID 10 survives one per mirrored pair.</p>
 <table>
 <thead><tr><th>Level</th><th>Method</th><th>Minimum disks</th><th>Fault tolerance</th></tr></thead>
@@ -268,7 +268,7 @@
 <p>RAID protects availability against disk failure. It isn’t a backup, because deletion, corruption and ransomware are copied to every disk instantly.</p>
 <p>The outline also asks about system resilience more broadly. High availability uses clustering, load balancing and failover so a service keeps running when a component fails. Fault tolerance means the system keeps working through a failure without interruption, as with redundant power supplies, dual network links and RAID. Quality of service (QoS) gives priority to time sensitive traffic such as voice over IP so it isn’t starved during congestion. For power, an uninterruptible power supply (UPS) covers short outages and gives time for a generator to start.</p>
 
-<h2>How do you run disaster recovery and test the plan?</h2>
+<h2 id="how-do-you-run-disaster-recovery-and-test-the-plan">How do you run disaster recovery and test the plan?</h2>
 <p>A disaster recovery plan (DRP) gets IT systems back after a disruption, while the business continuity plan (BCP) keeps the business functions running. The outline lists the DR process as response, personnel, communications, assessment, restoration, training and awareness, and lessons learned.</p>
 <p>Response means activating the plan quickly once the disaster is declared, by someone with the authority to declare it. Personnel covers who does what, with named primaries and backups, and always puts life safety first. Communications covers staff, executives, customers, the media and regulators, using call trees and preapproved statements, with a single spokesperson for the press. Assessment determines the damage and whether to fail over. Restoration brings systems back in priority order from the BIA, and the move back to the primary site is planned like a change because it carries its own risk. The least critical functions usually move back first so problems surface before the important ones return. Training and awareness keeps the team ready, and lessons learned updates the plan.</p>
 <p>Testing proves the plan works. These are the test types, from least to most disruptive.</p>
@@ -285,12 +285,12 @@
 <p>A full interruption test can cause the very outage it’s meant to prepare for. It needs senior management approval, careful scheduling and a backout plan, and many organizations never run one. On the exam, if the question asks for the most realistic test that doesn’t risk production, the answer is parallel.</p>
 <p>Test communications cover stakeholders (who needs to know a test is happening), test status (results, pass or fail against RTO and RPO, and issues found) and regulators, who may require proof of testing in industries like banking and healthcare. Update the plan after every test. Business continuity exercises under 7.13 follow the same pattern for business processes, and security staff take part to make sure controls aren’t dropped in the rush to recover.</p>
 
-<h2>What physical and personnel security controls show up on the exam?</h2>
+<h2 id="what-physical-and-personnel-security-controls-show-up-on-the">What physical and personnel security controls show up on the exam?</h2>
 <p>Physical security works in layers from the perimeter inward, and personnel safety always outranks protecting equipment or data.</p>
 <p>Crime Prevention Through Environmental Design (CPTED) uses natural access control, natural surveillance and territorial reinforcement so the layout itself discourages crime. Common fence guidance is 3 to 4 feet to deter casual trespassers, 6 to 7 feet to be too hard to climb easily, and 8 feet with three strands of barbed wire to deter determined intruders. Lighting, bollards, gates, guards, dogs and CCTV round out the perimeter. Guards can use judgment, which cameras can’t.</p>
 <p>Inside, use badge readers, locks, access control vestibules (mantraps) to stop tailgating, visitor logs and escorts, and a separate secured area for wiring closets and data centers. Doors can fail safe (unlock on power loss, used where people must be able to escape) or fail secure (stay locked, used to protect assets). Life safety rules push exits toward fail safe.</p>
 <p>Fire classes in the United States are A for ordinary combustibles, B for flammable liquids, C for electrical equipment, D for combustible metals and K for cooking oils. For data centers, the preferred water system is preaction, which fills its pipes only after a detector triggers and releases water only when a sprinkler head also opens, so a broken head alone won’t flood the room. Wet pipe systems are always full, dry pipe systems hold air until triggered, and deluge systems open every head at once. Clean agent gas systems are also common for equipment rooms. Keep humidity roughly in the 40% to 60% range to avoid static at the low end and corrosion at the high end.</p>
-<p>Personnel safety covers travel, training, emergency management and duress. Travelers to high risk countries should carry loaner laptops and phones with minimal data, use a VPN and assume devices may be inspected at the border. Security awareness training should be ongoing and include social engineering, tailgating and reporting. Emergency management means evacuation plans, assigned floor wardens, meeting points and drills. A duress code or silent alarm lets a person under threat signal for help without alerting the attacker, for example a special PIN that opens the door and quietly notifies security.</p></section>
+<p>Personnel safety covers travel, training, emergency management and duress. Travelers to high risk countries should carry loaner laptops and phones with minimal data, use a VPN and assume devices may be inspected at the border. Security awareness training should be ongoing and include social engineering, tailgating and reporting. Emergency management means evacuation plans, assigned floor wardens, meeting points and drills. A duress code or silent alarm lets a person under threat signal for help without alerting the attacker, for example a special PIN that opens the door and quietly notifies security.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener">NIST SP 800-61 Rev. 3, Incident Response</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/final" target="_blank" rel="noopener">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener">NIST SP 800-86, Integrating Forensic Techniques into Incident Response</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 7 mistakes?</h2>
 <ul>

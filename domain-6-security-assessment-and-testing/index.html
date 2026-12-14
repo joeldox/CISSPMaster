@@ -79,8 +79,8 @@
 <li>Work the 15 practice questions and read every explanation.</li>
 <li>Review the Exam Tips tab in the last week before your test.</li>
 </ol></section>
-<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel">
-<h2>What is the difference between an assessment, a test and an audit?</h2>
+<section role="tabpanel" id="concepts" aria-labelledby="tab-concepts" class="panel"><nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol><li><a href="#what-is-the-difference-between-an-assessment-a-test-and-an-a">What is the difference between an assessment, a test and an audit?</a></li><li><a href="#what-is-the-difference-between-a-vulnerability-assessment-an">What is the difference between a vulnerability assessment and a penetration test?</a></li><li><a href="#how-do-cve-and-cvss-work">How do CVE and CVSS work?</a></li><li><a href="#what-are-the-phases-of-a-penetration-test">What are the phases of a penetration test?</a></li><li><a href="#what-is-the-difference-between-black-box-white-box-and-gray-">What is the difference between black box, white box and gray box testing?</a></li><li><a href="#what-do-red-blue-and-purple-teams-do">What do red, blue and purple teams do?</a></li><li><a href="#what-is-the-difference-between-static-and-dynamic-testing">What is the difference between static and dynamic testing?</a></li><li><a href="#what-are-misuse-case-testing-coverage-analysis-and-interface">What are misuse case testing, coverage analysis and interface testing?</a></li><li><a href="#what-is-the-difference-between-real-user-monitoring-and-synt">What is the difference between real user monitoring and synthetic transactions?</a></li><li><a href="#why-does-log-review-depend-on-time-synchronization">Why does log review depend on time synchronization?</a></li><li><a href="#what-security-process-data-should-you-collect">What security process data should you collect?</a></li><li><a href="#what-happens-after-testing-finds-a-problem">What happens after testing finds a problem?</a></li><li><a href="#what-are-soc-1-soc-2-and-soc-3-reports">What are SOC 1, SOC 2 and SOC 3 reports?</a></li><li><a href="#who-does-what-in-a-security-audit-and-why-must-auditors-be-i">Who does what in a security audit, and why must auditors be independent?</a></li></ol></nav>
+<h2 id="what-is-the-difference-between-an-assessment-a-test-and-an-a">What is the difference between an assessment, a test and an audit?</h2>
 <p>A test checks whether a specific control works, an assessment reviews a wider set of controls and gives an opinion on risk, and an audit compares the organization against a defined standard and reports the result to someone accountable. A vulnerability scan is a test. A review of the whole patch management program, including the scans, is an assessment. A formal check of that program against PCI DSS or ISO/IEC 27001 is an audit.</p>
 <p>Objective 6.1 is about designing a strategy that mixes all three. A good strategy starts from risk and legal obligations, then sets frequency, scope and who does the work. NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment, and NIST SP 800-53A, which describes how to assess controls, are the two federal references worth recognizing.</p>
 <table>
@@ -93,7 +93,7 @@
 </table>
 <p>Location matters too. An on-site audit lets the assessor inspect physical controls and watch processes happen. A remote audit is cheaper but relies on screen shares and documents. Location also brings in jurisdiction, and a cloud provider may not let your auditors in at all, which is exactly why SOC reports exist.</p>
 
-<h2>What is the difference between a vulnerability assessment and a penetration test?</h2>
+<h2 id="what-is-the-difference-between-a-vulnerability-assessment-an">What is the difference between a vulnerability assessment and a penetration test?</h2>
 <p>A vulnerability assessment finds and ranks weaknesses without exploiting them, while a penetration test actively exploits weaknesses to prove what an attacker could achieve. Both have a place. Most organizations scan often and pen test less often.</p>
 <table>
 <thead><tr><th>Factor</th><th>Vulnerability assessment</th><th>Penetration test</th></tr></thead>
@@ -109,7 +109,7 @@
 <p>Scans come in two flavors. A non-credentialed (unauthenticated) scan sees a host the way an outside attacker would, through open ports and service banners. A credentialed (authenticated) scan logs in to the host and reads installed software versions, patch levels and configuration directly. Credentialed scans are more accurate and find far more, especially missing patches on the client side.</p>
 <p>Know the four possible outcomes of any detection. A false positive is an alert on a problem that doesn’t exist, such as a scanner flagging a patch as missing when it’s installed. A false negative is a real problem the tool missed. A true positive is a correct alert and a true negative is correctly reporting nothing. False positives waste analyst time. False negatives are more dangerous because they create false confidence, and ISC2 tends to treat them as the worse outcome.</p>
 
-<h2>How do CVE and CVSS work?</h2>
+<h2 id="how-do-cve-and-cvss-work">How do CVE and CVSS work?</h2>
 <p>Common Vulnerabilities and Exposures (CVE) gives each publicly known vulnerability a unique identifier, and the Common Vulnerability Scoring System (CVSS) rates how severe it is on a scale of 0 to 10. CVE identifiers look like CVE-2021-44228, the year followed by a sequence number. The CVE program is run by MITRE with U.S. government sponsorship, and the National Vulnerability Database (NVD), maintained by NIST, adds CVSS scores and other detail to each entry.</p>
 <p>CVSS is maintained by FIRST, the Forum of Incident Response and Security Teams. Its base score describes the vulnerability itself, such as attack vector, complexity, privileges required and impact on confidentiality, integrity and availability. Other metric groups adjust that score for how actively the flaw is exploited and for your own environment. Version 3.x uses these qualitative bands.</p>
 <table>
@@ -124,7 +124,7 @@
 </table>
 <p>Both belong to the Security Content Automation Protocol (SCAP), a NIST suite that also includes Common Platform Enumeration (CPE) for naming products and Common Configuration Enumeration (CCE) for naming configuration settings. Don’t confuse CVE with Common Weakness Enumeration (CWE). CVE names a specific flaw in a specific product. CWE names a category of mistake, such as SQL injection or buffer overflow.</p>
 
-<h2>What are the phases of a penetration test?</h2>
+<h2 id="what-are-the-phases-of-a-penetration-test">What are the phases of a penetration test?</h2>
 <p>NIST SP 800-115 describes four phases: planning, discovery, attack and reporting. Many references split those into finer steps.</p>
 <ol>
 <li>Planning. Agree on scope, goals, timing, contacts and the rules of engagement, and get written authorization.</li>
@@ -136,7 +136,7 @@
 </ol>
 <p>Written authorization is the single most tested fact here. Without signed permission from someone with the authority to grant it, usually senior management or the system owner, a pen test is an unauthorized intrusion and can be a crime. The rules of engagement (RoE) document spells out what is in and out of scope, IP ranges, permitted techniques, testing windows, whether social engineering or denial of service is allowed, how sensitive data found during the test is handled and who to call if something breaks. If a tester discovers signs of a real compromise mid-test, the usual right answer is to stop and notify the designated contact, not keep testing.</p>
 
-<h2>What is the difference between black box, white box and gray box testing?</h2>
+<h2 id="what-is-the-difference-between-black-box-white-box-and-gray-">What is the difference between black box, white box and gray box testing?</h2>
 <p>The difference is how much the testers know before they start. Black box testing is zero knowledge, white box is full knowledge and gray box is partial knowledge.</p>
 <table>
 <thead><tr><th>Type</th><th>Also called</th><th>What testers get</th><th>Best for</th></tr></thead>
@@ -148,11 +148,11 @@
 </table>
 <p>A separate question is what the defenders know. In a blind test the testers have only public information, but the security staff know a test is coming. In a double-blind test the security staff aren’t told either, so the exercise also measures detection and response. In a targeted test both sides know and work together. Black box is the most realistic, but white box finds the most flaws for a limited budget.</p>
 
-<h2>What do red, blue and purple teams do?</h2>
+<h2 id="what-do-red-blue-and-purple-teams-do">What do red, blue and purple teams do?</h2>
 <p>The red team attacks, the blue team defends and the purple team brings the two together so the defenders learn from each attack in real time. Red team exercises go beyond a normal pen test. They pursue a specific objective, such as reaching a payroll database, over weeks, and they mix technical, physical and social engineering techniques the way a real adversary would. The blue team is usually the security operations center. A purple team is often a way of working, not a separate group, where attackers share techniques as they go and defenders tune detections on the spot. Some exercises also use a white team as referee to set rules and judge results.</p>
 <p>Breach and attack simulation (BAS) automates part of this. BAS platforms run safe, scripted versions of known attacker techniques against production controls on a schedule. They’re good at confirming detections still work and poor at the creative chaining a human red team does.</p>
 
-<h2>What is the difference between static and dynamic testing?</h2>
+<h2 id="what-is-the-difference-between-static-and-dynamic-testing">What is the difference between static and dynamic testing?</h2>
 <p>Static testing examines code without running it, and dynamic testing examines software while it runs. Static Application Security Testing (SAST) scans source code, bytecode or binaries for flaws like hard-coded passwords or unsafe functions. It works early in development and points to the exact line, but it produces many false positives and can’t see runtime or configuration problems. Dynamic Application Security Testing (DAST) attacks a running application from the outside, the way a black box tester would. It finds problems that only show up at runtime, but it can’t tell you which line of code caused them.</p>
 <p>Code review is the human side of static testing. The most formal version is the Fagan inspection, which has six steps: planning, overview, preparation, inspection, rework and follow-up. Lighter peer reviews catch less but cost less.</p>
 <p>Fuzzing is a dynamic technique that feeds a program large volumes of invalid, unexpected or random input to see whether it crashes or behaves badly. There are two kinds.</p>
@@ -164,7 +164,7 @@
 </tbody>
 </table>
 
-<h2>What are misuse case testing, coverage analysis and interface testing?</h2>
+<h2 id="what-are-misuse-case-testing-coverage-analysis-and-interface">What are misuse case testing, coverage analysis and interface testing?</h2>
 <p>These three check different gaps in normal functional testing. Misuse case testing, sometimes called abuse case testing, flips the usual use case around. Instead of “a customer updates their address,” the tester writes “an attacker changes another customer’s address by editing the account number in the request” and checks that the application stops it.</p>
 <p>Coverage analysis measures how much of the software your tests actually exercised. The simple formula is test coverage = number of use cases tested ÷ total number of use cases. If you test 150 of 200 use cases, coverage is 75%. Code-level coverage can also be measured by statement, branch, condition, function or loop.</p>
 <p>Interface testing checks the points where components or people meet a system. The outline names three:</p>
@@ -174,11 +174,11 @@
 <li>Application programming interfaces (APIs), where testers check authentication on every call, authorization on every object, rate limiting and input handling. The OWASP API Security Top 10 is a useful list of what goes wrong.</li>
 </ul>
 
-<h2>What is the difference between real user monitoring and synthetic transactions?</h2>
+<h2 id="what-is-the-difference-between-real-user-monitoring-and-synt">What is the difference between real user monitoring and synthetic transactions?</h2>
 <p>Real user monitoring (RUM) is passive and records what actual users experience, while synthetic transactions are scripted actions that a tool runs on a schedule whether or not anyone is using the system. RUM only reports problems after a real user has hit them. Synthetic transactions are proactive. A script that logs in, searches and checks out every five minutes will catch a broken checkout at 3 a.m. before customers arrive.</p>
 <p>Benchmarks and compliance checks sit next to this objective. A benchmark is a known secure configuration you measure against, such as the CIS Benchmarks or the U.S. Defense Information Systems Agency’s Security Technical Implementation Guides (STIGs). A compliance check compares systems against a required standard. PCI DSS, for example, requires quarterly external vulnerability scans by an Approved Scanning Vendor (ASV). SCAP-based tools can automate both.</p>
 
-<h2>Why does log review depend on time synchronization?</h2>
+<h2 id="why-does-log-review-depend-on-time-synchronization">Why does log review depend on time synchronization?</h2>
 <p>Log review only works if events from different systems can be put in the right order, and that requires every device to share the same clock. If a firewall is four minutes fast and a domain controller is two minutes slow, an analyst can’t tell whether the login came before or after the connection, and the timeline won’t hold up as evidence. Network Time Protocol (NTP), which runs on UDP port 123, keeps clocks aligned by syncing to a hierarchy of time sources called strata. Stratum 0 is a reference clock such as an atomic or GPS clock, stratum 1 servers connect to it directly, and so on down.</p>
 <p>Other log review points the exam likes:</p>
 <ul>
@@ -188,7 +188,7 @@
 <li>When there are too many logs to read, use sampling. Statistical sampling uses random selection so the result can be projected to the whole set. Nonstatistical sampling relies on the reviewer’s judgment.</li>
 </ul>
 
-<h2>What security process data should you collect?</h2>
+<h2 id="what-security-process-data-should-you-collect">What security process data should you collect?</h2>
 <p>Objective 6.3 asks for evidence that security processes keep working over time. A control that only exists on paper doesn’t count. The outline names six sources.</p>
 <table>
 <thead><tr><th>Process</th><th>Example evidence</th></tr></thead>
@@ -204,13 +204,13 @@
 <p>The difference between a key performance indicator (KPI) and a key risk indicator (KRI) is direction. A KPI looks back and measures how well a process is performing against its goal, such as 97% of critical patches applied within 14 days. A KRI looks forward and warns that risk is rising toward the organization’s risk appetite, such as a growing count of internet-facing systems with known critical vulnerabilities.</p>
 <p>For backups, a successful job log isn’t proof. The only real verification is restoring data and checking that it’s complete and usable.</p>
 
-<h2>What happens after testing finds a problem?</h2>
+<h2 id="what-happens-after-testing-finds-a-problem">What happens after testing finds a problem?</h2>
 <p>Findings go into a report, the report drives remediation and anything that can’t be fixed goes through a formal exception process. A good report has an executive summary in business language for leadership and a technical section with evidence, affected systems, severity and specific fixes for the people doing the work. Keep reports confidential, since a pen test report is a map of how to break in.</p>
 <p>Remediation should be prioritized by risk, usually severity combined with asset value and exposure, and then verified with a retest. A fix that hasn’t been retested is still an open finding.</p>
 <p>Exception handling covers findings the business can’t or won’t fix right away, such as a legacy application that breaks when patched. A proper exception is documented, explains the business reason, describes compensating controls, is approved by the risk or system owner with the authority to accept that risk and has an expiration or review date. An undocumented exception is just an ignored vulnerability.</p>
 <p>Ethical disclosure applies when you find a flaw in someone else’s product. Responsible or coordinated disclosure means telling the vendor privately and giving them a reasonable window to release a fix before going public. Many researchers use a fixed deadline, often 90 days. Full disclosure means publishing immediately, before a patch exists. ISC2 favors coordinated disclosure, which also fits the Code of Ethics canon to protect society.</p>
 
-<h2>What are SOC 1, SOC 2 and SOC 3 reports?</h2>
+<h2 id="what-are-soc-1-soc-2-and-soc-3-reports">What are SOC 1, SOC 2 and SOC 3 reports?</h2>
 <p>System and Organization Controls (SOC) reports are independent audit reports on a service organization’s controls, issued by a CPA firm under the American Institute of Certified Public Accountants (AICPA) attestation standards, specifically Statement on Standards for Attestation Engagements No. 18 (SSAE 18). They let a customer rely on a provider’s controls without auditing the provider itself.</p>
 <table>
 <thead><tr><th>Report</th><th>Focus</th><th>Audience</th><th>Detail</th></tr></thead>
@@ -222,7 +222,7 @@
 </table>
 <p>SOC 1 and SOC 2 each come in two types. A Type I report gives an opinion on the design of controls at a single point in time. A Type II report covers both design and operating effectiveness over a period, commonly 6 to 12 months, and includes the auditor’s tests of whether controls actually ran. If a question asks how a customer can confirm a cloud provider’s security controls have worked over time, the answer is a SOC 2 Type II. Security only, not finance, so it isn’t SOC 1. Detailed, so it isn’t SOC 3. Over time, so it isn’t Type I.</p>
 
-<h2>Who does what in a security audit, and why must auditors be independent?</h2>
+<h2 id="who-does-what-in-a-security-audit-and-why-must-auditors-be-i">Who does what in a security audit, and why must auditors be independent?</h2>
 <p>Auditors must be independent because an audit is only worth something if the person giving the opinion has no stake in the outcome. An auditor who reports to the manager whose controls are being reviewed, or who designed those controls, can’t give an objective opinion, and outsiders won’t trust it.</p>
 <p>The common roles are:</p>
 <ul>
@@ -232,7 +232,7 @@
 <li>External auditors, outside firms that give independent opinions, including SOC reports and certification audits such as ISO/IEC 27001.</li>
 <li>The auditee, the business unit or system owner being audited, who provides evidence and owns the fixes.</li>
 </ul>
-<p>An audit runs through planning, fieldwork, a draft report reviewed with management, a final report and follow-up. When a question asks who should receive audit findings or who internal audit should answer to, pick the most senior, most independent option.</p></section>
+<p>An audit runs through planning, fieldwork, a draft report reviewed with management, a final report and follow-up. When a question asks who should receive audit findings or who internal audit should answer to, pick the most senior, most independent option.</p><h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources"><li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" target="_blank" rel="noopener">NIST SP 800-115, Technical Guide to Information Security Testing</a></li><li><a href="https://www.first.org/cvss/" target="_blank" rel="noopener">FIRST Common Vulnerability Scoring System (CVSS)</a></li><li><a href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program</a></li></ul></section>
 <section role="tabpanel" id="exam-tips" aria-labelledby="tab-exam-tips" class="panel">
 <h2>What are the most common Domain 6 mistakes?</h2>
 <ul>

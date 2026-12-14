@@ -36,3 +36,54 @@ export const GUIDES = [
   { slug: 'cissp-masterclass-vs-bootcamp', title: 'CISSP masterclass vs bootcamp', blurb: 'Self paced, live online or in person. Which one fits how you learn.' },
   { slug: 'is-a-cissp-masterclass-worth-it', title: 'Is a CISSP masterclass worth it?', blurb: 'What a good one covers, red flags, and free versus paid.' },
 ];
+
+// Primary sources shown at the end of each domain's Key Concepts tab.
+export const SOURCES = {
+  1: [
+    ['ISC2 Code of Ethics', 'https://www.isc2.org/ethics'],
+    ['NIST Cybersecurity Framework', 'https://www.nist.gov/cyberframework'],
+    ['NIST SP 800-37 Rev. 2, Risk Management Framework', 'https://csrc.nist.gov/pubs/sp/800/37/r2/final'],
+    ['NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments', 'https://csrc.nist.gov/pubs/sp/800/30/r1/final'],
+    ['EU General Data Protection Regulation (official text)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
+  ],
+  2: [
+    ['NIST SP 800-88, Guidelines for Media Sanitization', 'https://csrc.nist.gov/pubs/sp/800/88/r1/final'],
+    ['FIPS 199, Security Categorization', 'https://csrc.nist.gov/pubs/fips/199/final'],
+    ['EU General Data Protection Regulation (official text)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
+  ],
+  3: [
+    ['FIPS 197, Advanced Encryption Standard', 'https://csrc.nist.gov/pubs/fips/197/final'],
+    ['FIPS 203, ML-KEM post-quantum standard', 'https://csrc.nist.gov/pubs/fips/203/final'],
+    ['NIST SP 800-207, Zero Trust Architecture', 'https://csrc.nist.gov/pubs/sp/800/207/final'],
+    ['Common Criteria portal', 'https://www.commoncriteriaportal.org/'],
+  ],
+  4: [
+    ['IANA service names and port numbers', 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml'],
+    ['RFC 4301, Security Architecture for IP (IPsec)', 'https://www.rfc-editor.org/rfc/rfc4301'],
+    ['RFC 8446, TLS 1.3', 'https://www.rfc-editor.org/rfc/rfc8446'],
+    ['NIST SP 800-207, Zero Trust Architecture', 'https://csrc.nist.gov/pubs/sp/800/207/final'],
+  ],
+  5: [
+    ['NIST SP 800-63, Digital Identity Guidelines', 'https://pages.nist.gov/800-63-3/'],
+    ['RFC 6749, OAuth 2.0', 'https://www.rfc-editor.org/rfc/rfc6749'],
+    ['OpenID Connect Core 1.0', 'https://openid.net/specs/openid-connect-core-1_0.html'],
+    ['RFC 4120, Kerberos V5', 'https://www.rfc-editor.org/rfc/rfc4120'],
+  ],
+  6: [
+    ['NIST SP 800-115, Technical Guide to Information Security Testing', 'https://csrc.nist.gov/pubs/sp/800/115/final'],
+    ['FIRST Common Vulnerability Scoring System (CVSS)', 'https://www.first.org/cvss/'],
+    ['CVE Program', 'https://www.cve.org/'],
+  ],
+  7: [
+    ['NIST SP 800-61 Rev. 3, Incident Response', 'https://csrc.nist.gov/pubs/sp/800/61/r3/final'],
+    ['NIST SP 800-34 Rev. 1, Contingency Planning Guide', 'https://csrc.nist.gov/pubs/sp/800/34/r1/final'],
+    ['NIST SP 800-86, Integrating Forensic Techniques into Incident Response', 'https://csrc.nist.gov/pubs/sp/800/86/final'],
+  ],
+  8: [
+    ['OWASP Top 10', 'https://owasp.org/www-project-top-ten/'],
+    ['OWASP Application Security Verification Standard', 'https://owasp.org/www-project-application-security-verification-standard/'],
+    ['OWASP SAMM', 'https://owaspsamm.org/'],
+    ['NIST SP 800-218, Secure Software Development Framework', 'https://csrc.nist.gov/pubs/sp/800/218/final'],
+    ['CISA software bill of materials (SBOM)', 'https://www.cisa.gov/sbom'],
+  ],
+};

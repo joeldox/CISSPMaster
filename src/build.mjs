@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, DOMAINS, GUIDES } from './site.mjs';
+import { SITE, DOMAINS, GUIDES, SOURCES } from './site.mjs';
 import { layout, esc } from './layout.mjs';
 import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody } from './pages.mjs';
 
@@ -65,6 +65,21 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   const i = DOMAINS.indexOf(d);
   const prev = DOMAINS[i - 1];
   const next = DOMAINS[i + 1];
+
+  // Key Concepts: add ids to each H2, a jump-to-topic list at the top and primary sources at the end.
+  const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  for (const t of c.tabs.filter((x) => x.id === 'concepts')) {
+    const toc = [];
+    const used = new Set();
+    let html = t.html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+      let id = slugify(inner); while (used.has(id)) id += '-2'; used.add(id);
+      toc.push(`<li><a href="#${id}">${inner}</a></li>`);
+      return `<h2 id="${id}">${inner}</h2>`;
+    });
+    const src = (SOURCES[d.n] || []).map(([title, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${esc(title)}</a></li>`).join('');
+    t.html = `<nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol>${toc.join('')}</ol></nav>${html}`
+      + (src ? `<h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources">${src}</ul>` : '');
+  }
 
   const tabList = c.tabs.map((t, k) =>
     `<button role="tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${k === 0}">${esc(t.label)}</button>`).join('');

@@ -23,7 +23,7 @@ export default {
 <tr><td>1.4 Legal and regulatory issues</td><td>Cybercrime, licensing and intellectual property, import and export controls, privacy laws such as GDPR</td></tr>
 <tr><td>1.5 Investigation types</td><td>Administrative, criminal, civil, regulatory and industry standards investigations</td></tr>
 <tr><td>1.6 Security policy documents</td><td>Policies, standards, procedures, guidelines and baselines</td></tr>
-<tr><td>1.7 Business continuity requirements</td><td>Project scope and the business impact analysis (BIA)</td></tr>
+<tr><td>1.7 Business continuity requirements</td><td>The business impact analysis (BIA) and external dependencies</td></tr>
 <tr><td>1.8 Personnel security</td><td>Screening, onboarding, transfers, termination, vendor and contractor agreements</td></tr>
 <tr><td>1.9 Risk management</td><td>Identifying, assessing and responding to risk, plus control types and monitoring</td></tr>
 <tr><td>1.10 Threat modeling</td><td>Methods such as STRIDE and PASTA</td></tr>
@@ -82,7 +82,7 @@ export default {
 <tr><td>FISMA</td><td>Security programs at US federal agencies</td></tr>
 </tbody>
 </table>
-<p>Intellectual property shows up too. Copyright protects expression (code, writing) automatically. Patents protect inventions for about 20 years in exchange for public disclosure. Trademarks protect brand names and logos. Trade secrets stay protected only as long as you keep them secret, usually with NDAs. On the import and export side, know that cryptography exports are controlled, by the Export Administration Regulations (EAR) in the US and the Wassenaar Arrangement internationally.</p>
+<p>Intellectual property shows up too. Copyright protects expression (code, writing) automatically. Patents protect inventions for about 20 years in exchange for public disclosure. Trademarks protect brand names and logos. Trade secrets stay protected only as long as you keep them secret, usually with NDAs. On the import and export side, know that cryptography exports are controlled, by the Export Administration Regulations (EAR) in the US with many other countries following the shared control lists of the Wassenaar Arrangement.</p>
 <p>For transborder data flow, the key idea is that personal data can’t simply leave the EU for a country without adequate protection. Mechanisms like standard contractual clauses and adequacy decisions make those transfers legal.</p>
 
 <h2>What are the types of investigations?</h2>
@@ -341,7 +341,7 @@ export default {
 <tr><th>STRIDE</th><td>Spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege</td></tr>
 <tr><th>Mandatory documents</th><td>Policy, standard, baseline, procedure (not guidelines)</td></tr>
 <tr><th>Due diligence vs due care</th><td>Knowing vs doing</td></tr>
-<tr><th>Fraud detection controls</th><td>Job rotation, mandatory vacation, separation of duties</td></tr>
+<tr><th>Fraud controls</th><td>Job rotation and mandatory vacation (detect), separation of duties (prevent)</td></tr>
 <tr><th>Control functions</th><td>Preventive, detective, corrective, deterrent, recovery, compensating, directive</td></tr>
 <tr><th>NIST RMF steps</th><td>Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor</td></tr>
 <tr><th>BCP first step</th><td>Senior management support and project scope, then the BCP team, then the BIA</td></tr>

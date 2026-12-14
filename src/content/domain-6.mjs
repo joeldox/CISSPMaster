@@ -17,7 +17,7 @@ export default {
 <table>
 <thead><tr><th>Objective</th><th>What it means for the exam</th></tr></thead>
 <tbody>
-<tr><td>6.1 Assessment, test and audit strategies</td><td>Deciding what to test, how often and by whom, using internal, external and third-party resources, on site or remote</td></tr>
+<tr><td>6.1 Assessment, test and audit strategies</td><td>Deciding what to test, how often and by whom, using internal, external and third-party resources, on premises, in the cloud or hybrid</td></tr>
 <tr><td>6.2 Security control testing</td><td>Vulnerability assessments, penetration tests and red, blue and purple teams, log reviews, synthetic transactions, benchmarks, code review, misuse cases, coverage analysis, interface testing, breach and attack simulation, compliance checks</td></tr>
 <tr><td>6.3 Security process data</td><td>Evidence that security processes work: account management, management review, KPIs and KRIs, backup verification, training records, disaster recovery and business continuity results</td></tr>
 <tr><td>6.4 Test output and reporting</td><td>Turning findings into remediation, handling exceptions formally and disclosing vulnerabilities ethically</td></tr>
@@ -52,7 +52,7 @@ export default {
 <tr><td>Third-party (performed by or for another party, such as a customer or regulator)</td><td>Regulatory exams, customer audits of a supplier, SOC reports</td><td>Highest credibility to outsiders</td><td>The organization controls less of the scope and timing</td></tr>
 </tbody>
 </table>
-<p>Location matters too. An on-site audit lets the assessor inspect physical controls and watch processes happen. A remote audit is cheaper but relies on screen shares and documents. Location also brings in jurisdiction, and a cloud provider may not let your auditors in at all, which is exactly why SOC reports exist.</p>
+<p>Location matters too. The outline names on-premises, cloud and hybrid environments, and each changes what an assessor can reach. On premises, the assessor can inspect physical controls and watch processes happen. In the cloud, much of the stack belongs to the provider. Location also brings in jurisdiction, and a cloud provider may not let your auditors in at all, which is exactly why SOC reports exist.</p>
 
 <h2>What is the difference between a vulnerability assessment and a penetration test?</h2>
 <p>A vulnerability assessment finds and ranks weaknesses without exploiting them, while a penetration test actively exploits weaknesses to prove what an attacker could achieve. Both have a place. Most organizations scan often and pen test less often.</p>
@@ -71,8 +71,8 @@ export default {
 <p>Know the four possible outcomes of any detection. A false positive is an alert on a problem that doesn’t exist, such as a scanner flagging a patch as missing when it’s installed. A false negative is a real problem the tool missed. A true positive is a correct alert and a true negative is correctly reporting nothing. False positives waste analyst time. False negatives are more dangerous because they create false confidence, and ISC2 tends to treat them as the worse outcome.</p>
 
 <h2>How do CVE and CVSS work?</h2>
-<p>Common Vulnerabilities and Exposures (CVE) gives each publicly known vulnerability a unique identifier, and the Common Vulnerability Scoring System (CVSS) rates how severe it is on a scale of 0 to 10. CVE identifiers look like CVE-2021-44228, the year followed by a sequence number. The CVE program is run by MITRE with U.S. government sponsorship, and the National Vulnerability Database (NVD), maintained by NIST, adds CVSS scores and other detail to each entry.</p>
-<p>CVSS is maintained by FIRST, the Forum of Incident Response and Security Teams. Its base score describes the vulnerability itself, such as attack vector, complexity, privileges required and impact on confidentiality, integrity and availability. Other metric groups adjust that score for how actively the flaw is exploited and for your own environment. Version 3.x uses these qualitative bands.</p>
+<p>Common Vulnerabilities and Exposures (CVE) gives each publicly known vulnerability a unique identifier, and the Common Vulnerability Scoring System (CVSS) rates how severe it is on a scale of 0 to 10. CVE identifiers look like CVE-2021-44228, the year followed by a sequence number. The CVE program is operated by MITRE and sponsored by CISA, part of the U.S. Department of Homeland Security. The National Vulnerability Database (NVD), maintained by NIST, adds CVSS scores and other detail, though since 2024 many entries rely on scores from the organization that assigned the CVE.</p>
+<p>CVSS is maintained by FIRST, the Forum of Incident Response and Security Teams. Its base score describes the vulnerability itself, such as attack vector, complexity, privileges required and impact on confidentiality, integrity and availability. Other metric groups adjust that score for how actively the flaw is exploited and for your own environment. CVSS 4.0, the current version, uses the same qualitative bands as version 3.x.</p>
 <table>
 <thead><tr><th>CVSS score</th><th>Severity</th></tr></thead>
 <tbody>
@@ -221,7 +221,7 @@ export default {
 <li>SOC reports are issued under SSAE 18 from the AICPA</li>
 <li>Black box is zero knowledge, gray box is partial, white box is full</li>
 <li>Mutation fuzzing changes real inputs, generation fuzzing builds inputs from a model</li>
-<li>CVSS runs 0 to 10, with 7.0 to 8.9 High and 9.0 to 10.0 Critical in version 3.x</li>
+<li>CVSS runs 0 to 10, with 7.0 to 8.9 High and 9.0 to 10.0 Critical in versions 3.x and 4.0</li>
 <li>NTP uses UDP port 123</li>
 <li>Test coverage = use cases tested ÷ total use cases</li>
 <li>NIST SP 800-115 pen test phases: planning, discovery, attack, reporting</li>
@@ -360,6 +360,6 @@ export default {
     { q: 'What is the difference between a vulnerability scan and a penetration test?', a: 'A vulnerability scan finds and ranks known weaknesses without exploiting them. A penetration test goes further and actually exploits weaknesses to show what an attacker could reach, which is why it needs written authorization and rules of engagement first.' },
     { q: 'Which SOC report do I need to know for the CISSP?', a: 'Know all three. SOC 1 covers financial reporting controls, SOC 2 gives detailed results on security and the other Trust Services Criteria, and SOC 3 is a short public version of SOC 2. Type I looks at design at one point in time and Type II tests operating effectiveness over a period.' },
     { q: 'Is a false positive or a false negative worse?', a: 'A false negative is usually worse because a real problem goes unnoticed and people assume they’re safe. False positives cost time and can cause alert fatigue, but at least someone looks at them.' },
-    { q: 'Do I need to know CVSS scores for the CISSP exam?', a: 'You should know that CVSS rates severity from 0 to 10 and that CVE is the identifier for a specific vulnerability. Knowing the version 3.x bands, such as 7.0 to 8.9 for High and 9.0 and above for Critical, is enough for most questions.' },
+    { q: 'Do I need to know CVSS scores for the CISSP exam?', a: 'You should know that CVSS rates severity from 0 to 10 and that CVE is the identifier for a specific vulnerability. Knowing the CVSS bands, which are the same in 3.x and the current 4.0, such as 7.0 to 8.9 for High and 9.0 and above for Critical, is enough for most questions.' },
   ],
 };

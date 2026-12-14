@@ -17,7 +17,7 @@ export default {
 <table>
 <thead><tr><th>Objective</th><th>What it means for the exam</th></tr></thead>
 <tbody>
-<tr><td>7.1 Investigations</td><td>Evidence collection and handling, chain of custody, reporting, investigative techniques, digital forensics and the artifacts you collect from data, computers and networks</td></tr>
+<tr><td>7.1 Investigations</td><td>Evidence collection and handling, chain of custody, reporting, investigative techniques, digital forensics and the artifacts you collect from data, computers, networks and mobile devices</td></tr>
 <tr><td>7.2 Logging and monitoring</td><td>IDS and IPS, SIEM, SOAR, continuous monitoring and tuning, egress monitoring, log management, threat intelligence and hunting, and UEBA</td></tr>
 <tr><td>7.3 Configuration management</td><td>Provisioning systems, building secure baselines and automating both</td></tr>
 <tr><td>7.4 Foundational security operations concepts</td><td>Need to know, least privilege, separation of duties, privileged account management, job rotation and service level agreements</td></tr>
@@ -67,7 +67,7 @@ export default {
 </table>
 <p>That’s why the exam usually rejects “pull the plug” as a first step on a live compromised machine. You lose memory, and memory often holds the running malware, encryption keys and network connections. Capture RAM first, then image the disk.</p>
 <p>For disks, forensic analysts make a bit-for-bit image through a hardware write blocker, hash the original and the copy (SHA-256 is the usual choice today), and confirm the hashes match. All analysis happens on the copy. Tools like dd on Linux can create raw images, and dedicated forensic suites add indexing and timeline views. The exam won’t test brand names. It tests that you never analyze the original.</p>
-<p>Artifacts fall into three groups in the outline. Data artifacts are files, metadata, deleted file fragments and slack space. Computer artifacts are registry entries, browser history, prefetch files, event logs and memory dumps. Network artifacts are packet captures, NetFlow records, firewall logs, DNS logs and proxy logs.</p>
+<p>Artifacts fall into four groups in the outline. Data artifacts are files, metadata, deleted file fragments and slack space. Computer artifacts are registry entries, browser history, prefetch files, event logs and memory dumps. Network artifacts are packet captures, NetFlow records, firewall logs, DNS logs and proxy logs. Mobile device artifacts are call logs, text messages, app data, location history and device backups.</p>
 <p>Investigative techniques include interviews (with an interrogation only done by trained staff or law enforcement), reviewing logs, building a timeline and reconstructing the attack. Locard’s exchange principle says every contact leaves a trace, so criminals leave something behind and take something with them. When building a case, investigators look at motive, opportunity and means (MOM).</p>
 
 <h2>What types of evidence does the CISSP exam test?</h2>
@@ -122,7 +122,7 @@ export default {
 </ul>
 
 <h2>How do you protect and sanitize media?</h2>
-<p>Label media with its classification, store it securely, track it through its life and sanitize it to a level that matches the data before reuse or disposal. NIST SP 800-88 gives three sanitization levels.</p>
+<p>Label media with its classification, store it securely, track it through its life and sanitize it to a level that matches the data before reuse or disposal. NIST SP 800-88 (Revision 2, 2025) gives three sanitization levels.</p>
 <table>
 <thead><tr><th>Level</th><th>What it does</th><th>Typical use</th></tr></thead>
 <tbody>
@@ -148,7 +148,7 @@ export default {
 <tr><td>7. Lessons learned</td><td>A post-incident review to improve the plan, controls and training. Don’t skip it.</td></tr>
 </tbody>
 </table>
-<p>NIST SP 800-61 groups the work differently. Revision 2 uses four phases: preparation, detection and analysis, containment eradication and recovery, and post-incident activity. A 2025 revision reorganized the guidance around the NIST Cybersecurity Framework 2.0 functions. Both are fine for real life, but answer ISC2 questions using the ISC2 list. Note that “preparation” isn’t one of the seven ISC2 steps, though writing the plan and training the team obviously come before any of them.</p>
+<p>NIST SP 800-61 groups the work differently. Revision 2 uses four phases: preparation, detection and analysis, containment eradication and recovery, and post-incident activity. Revision 3, published in April 2025, replaced it and reorganized the guidance around the NIST Cybersecurity Framework 2.0 functions, with Govern, Identify and Protect covering preparation, followed by Detect, Respond and Recover. You’ll still see the four-phase lifecycle in many books and courses, but answer ISC2 questions using the ISC2 list. Note that “preparation” isn’t one of the seven ISC2 steps, though writing the plan and training the team obviously come before any of them.</p>
 <p>An event is any observable occurrence. An incident is an event that harms or threatens confidentiality, integrity or availability. A breach is an incident where data was actually exposed. Many legal notification clocks start at confirmed breaches, so the distinction matters.</p>
 
 <h2>Which detective and preventive tools appear in Domain 7?</h2>
@@ -198,7 +198,7 @@ export default {
 <li>With differentials, you restore Sunday’s full, then Wednesday’s differential. That’s two sets, because Wednesday’s differential already holds everything changed since Sunday.</li>
 </ul>
 <p>Either way, anything changed Thursday morning is lost. That gap is your recovery point, which is why the RPO from Domain 1 decides backup frequency. Never mix incrementals and differentials in the same cycle on the exam.</p>
-<p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite. Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite as they happen. Shadowing or mirroring keeps a live copy updated in real time. Test restores regularly, because an untested backup isn’t really a backup.</p>
+<p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite. Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite frequently, often hourly, rather than in bulk. Shadowing or mirroring keeps a live copy updated in real time. Test restores regularly, because an untested backup isn’t really a backup.</p>
 
 <h2>Which recovery site should you choose?</h2>
 <p>Pick the cheapest site that still meets the recovery time objective (RTO). Faster recovery always costs more.</p>

@@ -63,7 +63,7 @@
 <tr><td>8.1 Security in the software development life cycle (SDLC)</td><td>Development methods such as Waterfall, Agile, DevOps, DevSecOps and the Scaled Agile Framework, maturity models such as CMM and SAMM, operation and maintenance, change management and the integrated product team</td></tr>
 <tr><td>8.2 Security controls in development ecosystems</td><td>Programming languages, libraries, tool sets, the IDE, runtimes, CI/CD pipelines, software configuration management, code repositories and application security testing (SAST, DAST, SCA, IAST)</td></tr>
 <tr><td>8.3 Effectiveness of software security</td><td>Auditing and logging of changes, plus risk analysis and mitigation for applications</td></tr>
-<tr><td>8.4 Security impact of acquired software</td><td>Commercial off-the-shelf products, open source, third-party code and managed services such as SaaS, PaaS and IaaS</td></tr>
+<tr><td>8.4 Security impact of acquired software</td><td>Commercial off-the-shelf products, open source, third-party code and managed services such as enterprise applications, and cloud services such as SaaS, PaaS and IaaS</td></tr>
 <tr><td>8.5 Secure coding guidelines and standards</td><td>Source-code weaknesses and vulnerabilities, API security, secure coding practices and software-defined security</td></tr>
 </tbody>
 </table>
@@ -188,12 +188,13 @@
 <p>The second is risk analysis and mitigation. Threat modeling during design identifies risks, and each one gets a response: mitigate with a control, transfer, avoid by removing the feature, or accept with a documented sign-off. Effectiveness is then checked with code review, the testing methods above, penetration testing before major releases and tracking of findings to closure. A tool that reports zero findings isn’t proof of security. It may simply not be looking at the right code.</p>
 
 <h2 id="how-do-you-assess-the-security-of-acquired-software">How do you assess the security of acquired software?</h2>
-<p>You can’t review its design the way you review your own, so you assess the supplier, the product and the contract. Objective 8.4 lists four sources.</p>
+<p>You can’t review its design the way you review your own, so you assess the supplier, the product and the contract. Objective 8.4 lists five sources.</p>
 <ul>
 <li>Commercial off-the-shelf (COTS) software usually comes without source code. Review the vendor’s development practices, patch history, certifications such as Common Criteria and support terms, then harden it before deployment.</li>
 <li>Open source gives you the code but no vendor obligation. Check how active the project is and what license it uses.</li>
 <li>Third-party and outsourced code needs contract terms for secure coding standards, right to audit, testing and ownership of the code.</li>
-<li>Managed services move operation to the provider, so your controls become contractual and configuration based.</li>
+<li>Managed services, such as enterprise applications run by a provider, move operation to that provider, so your controls become contractual and configuration based.</li>
+<li>Cloud services (SaaS, PaaS and IaaS) split security duties between you and the provider. The split depends on the service model, as the table below shows.</li>
 </ul>
 <p>Source code escrow protects you when you depend on a COTS vendor. A neutral third party holds a copy of the source code, and it’s released to you under conditions in the agreement, such as the vendor going out of business or ending support. It’s the classic answer to “what if the vendor disappears?”</p>
 <p>A software bill of materials (SBOM) is an inventory of every component, library and version inside a piece of software. Common formats are SPDX and CycloneDX. When a new library vulnerability is announced, an SBOM tells you quickly whether you’re affected.</p>

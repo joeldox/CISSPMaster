@@ -31,8 +31,8 @@ export function homeBody() {
     </div>
     <div class="stats" role="list">
       <div role="listitem"><strong>8</strong><span>Exam domains</span></div>
-      <div role="listitem"><strong>100%</strong><span>Free to read</span></div>
-      <div role="listitem"><strong>0</strong><span>Signups needed</span></div>
+      <div role="listitem"><strong>120</strong><span>Practice questions</span></div>
+      <div role="listitem"><strong>$0</strong><span>No signup, no paywall</span></div>
     </div>
   </div>
 </section>
@@ -61,7 +61,7 @@ export function homeBody() {
     <li>Anyone comparing paid courses who wants to see what a full CISSP master class covers first</li>
     <li>People who already took a bootcamp and need a review source for the weeks before the exam</li>
   </ul>
-  <p>If you’re brand new to security, the CISSP probably isn’t your first certification. You need five years of paid experience to become fully certified, so check the <a href="/cissp-exam-cost-and-requirements/">CISSP requirements</a> before you start.</p>
+  <p>If you’re brand new to security, the CISSP probably isn’t your first certification. You need five years of full-time security experience to become fully certified, so check the <a href="/cissp-exam-cost-and-requirements/">CISSP requirements</a> before you start.</p>
 </section>
 
 <section>
@@ -170,7 +170,7 @@ export function requestBody() {
     ${VENDORS.map((v) => `<label class="vendor"><input type="checkbox" name="vendors[]" value="${v.id}"><span><strong>${esc(v.name)}</strong><a href="${v.url}" target="_blank" rel="noopener">${esc(v.url.replace(/^https:\/\/|\/$/g, ''))}</a></span></label>`).join('\n    ')}
     <p class="vendor-error" hidden>Choose at least one provider.</p>
   </fieldset>
-  <label class="consent"><input type="checkbox" name="consent" required> By checking providers above and submitting, I agree that CISSP Master can share my name, email, phone and answers with the providers I checked, and that they may contact me about CISSP training by email or phone.</label>
+  <label class="consent"><input type="checkbox" name="consent" required> By checking providers above and submitting, I agree that CISSP Master can share my name, email, phone and answers with the providers I checked, and that they may contact me about CISSP training by email or phone. See the <a href="/privacy/">privacy policy</a>.</label>
   <button class="btn" type="submit">Send my request</button>
   <p class="fine">CISSP Master may receive a referral fee from these providers. That never changes what the free course says.</p>
 </form>
@@ -196,7 +196,7 @@ export function aboutBody() {
   <p>Most CISSP prep is locked behind paid video courses or week long bootcamps. Those work well for some people. Plenty of others just want to read the material, look something up quickly, and test themselves without paying first. This site is for them, and for anyone who wants to see what a full CISSP course covers before deciding whether to pay for one.</p>
 
   <h2>How is the course written?</h2>
-  <p>Every domain follows the ISC2 CISSP exam outline effective April 15, 2024, objective by objective. Lessons are written in plain language with tables and worked examples. Practice questions are written for this site in the style of the exam, and each one explains why the right answer is right and why the most tempting wrong answer isn’t.</p>
+  <p>Every domain follows the ISC2 CISSP exam outline effective April 15, 2024, objective by objective. ISC2 uses that outline through April 14, 2027, and each domain page also shows its weight under the new outline that starts April 15, 2027. Lessons are written in plain language with tables and worked examples. Practice questions are written for this site in the style of the exam, and each one explains why the right answer is right and why the most tempting wrong answer isn’t.</p>
   <p>Exam rules such as fees, question counts and experience requirements come from ISC2’s published information. ISC2 changes these from time to time, so each page shows when it was last updated, and you should confirm anything important on <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a> before you book.</p>
 
   <h2>Is CISSP Master connected to ISC2?</h2>
@@ -218,4 +218,62 @@ export function notFoundBody() {
   <p class="lead">The link may be old or mistyped. The whole free CISSP masterclass is one click away.</p>
   <p><a class="btn" href="/">Go to the course</a></p>
 </section>`;
+}
+
+export function privacyBody() {
+  return `
+<article class="article">
+  <span class="pill">Privacy</span>
+  <h1>Privacy policy</h1>
+  <p class="lead">You can read every lesson on CISSP Master without giving us anything. We only collect personal details when you choose to send a training request or a message, and we only share a training request with the providers you pick.</p>
+  <p class="updated">Last updated ${SITE.updatedLabel}.</p>
+
+  <h2>Who runs this site?</h2>
+  <p>CISSP Master (cisspmaster.com) is an independent, free CISSP study site. It isn’t affiliated with ISC2 or with any training provider. If you have a question about this policy, use the <a href="/contact/">contact form</a>.</p>
+
+  <h2>What do we collect when you just read the course?</h2>
+  <p>Nothing that identifies you. There are no accounts, no analytics tools, no advertising and no tracking cookies, and the site doesn’t set cookies at all. Like any web server, our hosting server keeps standard access logs (IP address, browser type, the page requested and the time) for security and troubleshooting.</p>
+
+  <h2>What do we collect when you request training?</h2>
+  <p>The <a href="/request-training/">compare training options</a> form asks for your name, email address, an optional phone number, how and when you want to study, who is paying, any notes you add, and which providers may contact you. We also record the time of the request and the IP address it came from, which helps us spot spam.</p>
+  <p>We send your request to the providers you checked, and to no one else, so they can contact you about CISSP training by email or phone. Each provider then handles your details under its own privacy policy. We don’t sell your details, we don’t pass them to providers you didn’t check, and we don’t add you to a newsletter. CISSP Master may receive a referral fee from a provider you choose.</p>
+
+  <h2>What do we collect when you contact us?</h2>
+  <p>The <a href="/contact/">contact form</a> asks for your name, email address and message. We use them only to reply to you.</p>
+
+  <h2>How long do we keep it, and how is it protected?</h2>
+  <p>Forms are sent over an encrypted HTTPS connection. Copies of requests and messages are kept in a private folder on our server that isn’t reachable from the web, and in the site owner’s email. We keep them only as long as we need them to pass your request on and deal with any follow-up, then delete them.</p>
+
+  <h2>What are your choices?</h2>
+  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it, through the <a href="/contact/">contact form</a> with the topic set to privacy request. If a provider has already contacted you and you don’t want to hear from them, tell that provider directly as well, since they keep their own records.</p>
+  <p>Depending on where you live, laws such as the EU General Data Protection Regulation (GDPR) or the California Consumer Privacy Act may give you further rights, and we’ll honor them.</p>
+
+  <h2>Is the site meant for children?</h2>
+  <p>No. CISSP Master is written for working security professionals, and the forms aren’t meant for anyone under 16.</p>
+
+  <h2>Will this policy change?</h2>
+  <p>If we change how we handle personal details, we’ll update this page and the date at the top.</p>
+</article>`;
+}
+
+export function contactBody() {
+  const topics = ['General question', 'Correction to the course', 'Privacy request'];
+  return `
+<article class="article">
+  <span class="pill">Contact</span>
+  <h1>Contact CISSP Master</h1>
+  <p class="lead">Spotted a mistake in a lesson, have a question about the site, or want to see or delete details you sent us? Send a message and we’ll reply by email.</p>
+<form class="request-form" action="/contact.php" method="post">
+  <div class="row">
+    <label>Name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+  </div>
+  <label>Topic<select name="topic" required><option value="">Choose one</option>${topics.map((t) => `<option>${t}</option>`).join('')}</select></label>
+  <label>Message<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Send message</button>
+  <p class="fine">We use your name and email only to reply. See the <a href="/privacy/">privacy policy</a>.</p>
+</form>
+  <p>If you’re reporting a mistake, tell us the domain and the section or question number so we can fix it quickly. For exam rules such as fees and booking, ISC2 is the official source at <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a>.</p>
+</article>`;
 }

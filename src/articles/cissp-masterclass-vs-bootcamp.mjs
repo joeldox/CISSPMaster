@@ -45,7 +45,7 @@ export default {
 <h2>Is a self paced CISSP masterclass enough to pass?</h2>
 <p>For a lot of people, yes. The exam rewards understanding the concepts and thinking like a security manager, and both of those come from steady reading and lots of practice questions. A self paced CISSP masterclass gives you that if you show up for it.</p>
 <p>The weak spot is accountability. Nobody notices if you skip a week, and one missed week easily turns into three. If you go this route, set your own deadline. Book the exam once you’ve finished a domain or two, put study blocks on your calendar, and tell someone your date.</p>
-<p>The free course here is organized by domain. Each lesson has key concepts, exam tips, practice questions and a cheat sheet. <a href="/domain-1-security-and-risk-management/">Domain 1, Security and Risk Management</a> is the best place to start because it sets the manager mindset the other seven domains assume. You can see the full list of domains and their exam weights on the <a href="/#domains">course home page</a>.</p>
+<p>The free course here is organized by domain. Each lesson has key concepts, exam tips, practice questions and a cheat sheet. <a href="/domain-1-security-and-risk-management/">Domain 1, Security and Risk Management,</a> is the best place to start because it sets the manager mindset the other seven domains assume. You can see the full list of domains and their exam weights on the <a href="/#domains">course home page</a>.</p>
 
 <h2>What about live online classes?</h2>
 <p>A live online class is a sensible compromise. You get an instructor who can answer questions and a schedule that keeps you moving, without travel or a full week away from your job.</p>

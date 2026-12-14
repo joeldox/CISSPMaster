@@ -5,7 +5,7 @@ export default {
   description: 'Free CISSP master class lesson on Domain 3, Security Architecture and Engineering: security models, cryptography, PKI, fire classes and practice questions.',
   h1: 'CISSP Domain 3: Security Architecture and Engineering',
   intro: `<p class="lead">Domain 3 is Security Architecture and Engineering, worth 13% of your CISSP score under the ISC2 exam outline in effect for 2026. It covers secure design principles, formal security models, Common Criteria, hardware security, system vulnerabilities from the cloud to industrial controls, cryptography, physical and facility security, and the system lifecycle.</p>
-<p>This is the widest domain on the exam. One question asks about Bell-LaPadula, the next about which key verifies a signature, the next about sprinklers in a server room. Most people don’t struggle with any single topic here. They struggle because there are so many, and the cryptography sections punish fuzzy memory. If you can say exactly which key does what and which model protects which goal, you’ll pick up points that other candidates give away.</p>`,
+<p>This is the widest domain on the exam. One question asks about Bell-LaPadula, the next about which key verifies a signature, the next about sprinklers in a server room. Few of these topics are hard on their own, but there are a lot of them, and the cryptography sections punish fuzzy memory. If you can say exactly which key does what and which model protects which goal, you’ll pick up points that other candidates give away.</p>`,
 
   tabs: [
     {
@@ -31,7 +31,7 @@ export default {
 </table>
 
 <h2>How hard is Domain 3?</h2>
-<p>It’s the domain with the most memorization and the most technical vocabulary. Engineers often feel at home with the cryptography and virtualization material and then get caught by the security models, which feel academic until you see how often ISC2 asks about them. Managers usually find the facility and lifecycle sections easy and the crypto hard. The good news is that the questions here are more direct than in Domain 1. If you know the fact, the right answer is usually clear.</p>
+<p>It’s the domain with the most memorization and the most technical vocabulary. Engineers often feel at home with the cryptography and virtualization material and then get caught by the security models, which feel academic until you see how often ISC2 asks about them. Managers usually find the facility and lifecycle sections easy and the crypto hard. In return, the questions are more direct than in Domain 1. If you know the fact, the right answer is usually clear.</p>
 
 <h2>How should you study this domain?</h2>
 <ol>
@@ -92,7 +92,7 @@ export default {
 <tr><td>EAL7</td><td>Formally verified design and tested</td></tr>
 </tbody>
 </table>
-<p>A higher EAL means more assurance that the evaluation was thorough. It doesn’t mean the product has more security features. That distinction shows up in questions. When you select controls for a system, start from its security requirements, then look at certification and accreditation evidence such as these ratings.</p>
+<p>A higher EAL means more assurance that the evaluation was thorough. It says nothing about how many security features the product has, and questions test exactly that confusion. When you select controls for a system, start from its security requirements, then look at certification and accreditation evidence such as these ratings.</p>
 
 <h2>How do memory protection, TPMs and HSMs protect a system?</h2>
 <p>Hardware gives the operating system tools to enforce security that software alone can’t. Memory protection keeps one process from reading or changing another’s memory. Processors use protection rings, with ring 0 for the kernel and ring 3 for user applications. Address space layout randomization (ASLR) moves memory locations around to frustrate exploits, and data execution prevention (DEP) marks memory regions as non-executable.</p>
@@ -280,7 +280,7 @@ export default {
 <div class="question">
 <p><strong>3.</strong> A company is building a staffed data center and wants water-based fire protection that reduces the chance of accidental discharge on equipment. Which system is the BEST choice?</p>
 <ol type="A"><li>Deluge</li><li>Wet pipe</li><li>Halon 1301</li><li>Preaction</li></ol>
-<details><summary>Show answer</summary><p>D. Preaction keeps the pipes dry until a detector fires, then a sprinkler head must also open, so a single failure won’t soak the equipment. Wet pipe is tempting because it’s common and cheap, but a damaged head releases water immediately. Halon is no longer produced and isn’t water-based.</p></details>
+<details><summary>Show answer</summary><p>D. Preaction keeps the pipes dry until a detector fires, then a sprinkler head must also open, so a single failure won’t soak the equipment. Wet pipe is common and cheap, but a damaged head releases water immediately. Halon is no longer produced and isn’t water-based.</p></details>
 </div>
 
 <div class="question">
@@ -292,7 +292,7 @@ export default {
 <div class="question">
 <p><strong>5.</strong> An analyst can see a department’s total payroll. After a new manager joins, she compares the before and after totals and works out the manager’s salary. What is this called?</p>
 <ol type="A"><li>Aggregation</li><li>Polyinstantiation</li><li>Inference</li><li>Covert channel</li></ol>
-<details><summary>Show answer</summary><p>C. Inference is deducing sensitive information from data you’re allowed to access. Aggregation is tempting, but it means combining many low-sensitivity items into a more sensitive whole. Polyinstantiation is a countermeasure, not an attack.</p></details>
+<details><summary>Show answer</summary><p>C. Inference is deducing sensitive information from data you’re allowed to access. Aggregation means combining many low-sensitivity items into a more sensitive whole, and nothing was combined here. Polyinstantiation is a countermeasure, not an attack.</p></details>
 </div>
 
 <div class="question">
@@ -304,7 +304,7 @@ export default {
 <div class="question">
 <p><strong>7.</strong> An attacker dumps NTLM password hashes from a workstation and uses them to log on to a file server without cracking any password. Which attack is this?</p>
 <ol type="A"><li>Kerberoasting</li><li>Golden ticket</li><li>Rainbow table</li><li>Pass the hash</li></ol>
-<details><summary>Show answer</summary><p>D. Pass the hash reuses the hash itself as the credential. A rainbow table attack is tempting because it also involves hashes, but it’s a way to crack them back to passwords, and here nothing was cracked.</p></details>
+<details><summary>Show answer</summary><p>D. Pass the hash reuses the hash itself as the credential. A rainbow table attack also involves hashes, but it cracks them back to passwords, and here nothing was cracked.</p></details>
 </div>
 
 <div class="question">
@@ -316,7 +316,7 @@ export default {
 <div class="question">
 <p><strong>9.</strong> A payment processor needs to generate and store signing keys for millions of transactions a day in a tamper-resistant, FIPS 140-3 validated device. Which solution BEST fits?</p>
 <ol type="A"><li>Hardware security module</li><li>Trusted Platform Module</li><li>Software key vault on an application server</li><li>Self-encrypting drives</li></ol>
-<details><summary>Show answer</summary><p>A. An HSM is built for high-volume key generation, storage and use across an enterprise. A TPM is tempting because it also protects keys in hardware, but it’s tied to a single device and isn’t designed for this throughput.</p></details>
+<details><summary>Show answer</summary><p>A. An HSM is built for high-volume key generation, storage and use across an enterprise. A TPM also protects keys in hardware, but it’s tied to a single device and isn’t designed for this throughput.</p></details>
 </div>
 
 <div class="question">
@@ -334,7 +334,7 @@ export default {
 <div class="question">
 <p><strong>12.</strong> A facility team wants to discourage loitering in a parking lot without hiring guards. Which CPTED approach BEST matches adding lighting and placing office windows to overlook the lot?</p>
 <ol type="A"><li>Territorial reinforcement</li><li>Natural access control</li><li>Target hardening</li><li>Natural surveillance</li></ol>
-<details><summary>Show answer</summary><p>D. Lighting and sight lines make people feel watched, which is natural surveillance. Territorial reinforcement is tempting, but it uses signs, fences and design to show ownership of a space rather than visibility. Target hardening is the opposite approach, adding locks and barriers.</p></details>
+<details><summary>Show answer</summary><p>D. Lighting and sight lines make people feel watched, which is natural surveillance. Territorial reinforcement uses signs, fences and design to show ownership of a space, which is a different goal from visibility. Target hardening is the opposite approach, adding locks and barriers.</p></details>
 </div>
 
 <div class="question">
@@ -352,7 +352,7 @@ export default {
 <div class="question">
 <p><strong>15.</strong> A data center’s monitoring shows the incoming voltage stayed well below normal for several minutes. Which term describes this?</p>
 <ol type="A"><li>Sag</li><li>Brownout</li><li>Fault</li><li>Blackout</li></ol>
-<details><summary>Show answer</summary><p>B. A brownout is prolonged low voltage. A sag is tempting, but it’s a momentary drop. Fault and blackout are losses of power, not low voltage.</p></details>
+<details><summary>Show answer</summary><p>B. A brownout is prolonged low voltage. A sag is the same kind of drop but only momentary, and this one lasted minutes. Fault and blackout are losses of power, not low voltage.</p></details>
 </div>`,
     },
     {

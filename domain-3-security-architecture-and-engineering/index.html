@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"CISSP Domain 3: Security Architecture and Engineering","description":"Free CISSP master class lesson on Domain 3, Security Architecture and Engineering: security models, cryptography, PKI, fire classes and practice questions.","url":"https://cisspmaster.com/domain-3-security-architecture-and-engineering/","isAccessibleForFree":true,"learningResourceType":"Course module","educationalLevel":"Professional","inLanguage":"en","dateModified":"2026-12-14","isPartOf":{"@type":"Course","name":"Free CISSP Master Class","url":"https://cisspmaster.com/"},"provider":{"@type":"Organization","name":"CISSP Master","url":"https://cisspmaster.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CISSP Master Class","item":"https://cisspmaster.com/"},{"@type":"ListItem","position":2,"name":"Domain 3","item":"https://cisspmaster.com/domain-3-security-architecture-and-engineering/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What percentage of the CISSP exam is Domain 3?","acceptedAnswer":{"@type":"Answer","text":"Domain 3, Security Architecture and Engineering, is 13% of the CISSP exam under the ISC2 outline effective April 2024. It ties with Domains 4, 5 and 7 as the second-heaviest after Domain 1."}},{"@type":"Question","name":"How much cryptography do I need to know for the CISSP?","acceptedAnswer":{"@type":"Answer","text":"You need concepts and exact key facts, not the math. Know which key does what, the main algorithm block and key sizes, hash output lengths and the symmetric key count formula."}},{"@type":"Question","name":"What is the difference between Bell-LaPadula and Biba?","acceptedAnswer":{"@type":"Answer","text":"Bell-LaPadula protects confidentiality with no read up and no write down. Biba protects integrity and reverses the rules, with no read down and no write up."}},{"@type":"Question","name":"How many keys do 100 users need with symmetric encryption?","acceptedAnswer":{"@type":"Answer","text":"They need 4,950 keys, from the formula n(n − 1)/2, which is 100 × 99 ÷ 2. With asymmetric encryption the same group needs only 200 keys, one public and one private key per person."}},{"@type":"Question","name":"What fire suppression system is best for a data center?","acceptedAnswer":{"@type":"Answer","text":"A preaction sprinkler system is the usual CISSP answer because the pipes stay dry until a detector triggers. Gas clean agents such as FM-200 are also common for protecting equipment without water."}}]}</script>
@@ -51,7 +51,7 @@
   <span class="pill">Domain 3 · 13% of the exam</span>
   <h1>CISSP Domain 3: Security Architecture and Engineering</h1>
   <p class="lead">Domain 3 is Security Architecture and Engineering, worth 13% of your CISSP score under the ISC2 exam outline in effect for 2026. It covers secure design principles, formal security models, Common Criteria, hardware security, system vulnerabilities from the cloud to industrial controls, cryptography, physical and facility security, and the system lifecycle.</p>
-<p>This is the widest domain on the exam. One question asks about Bell-LaPadula, the next about which key verifies a signature, the next about sprinklers in a server room. Most people don’t struggle with any single topic here. They struggle because there are so many, and the cryptography sections punish fuzzy memory. If you can say exactly which key does what and which model protects which goal, you’ll pick up points that other candidates give away.</p>
+<p>This is the widest domain on the exam. One question asks about Bell-LaPadula, the next about which key verifies a signature, the next about sprinklers in a server room. Few of these topics are hard on their own, but there are a lot of them, and the cryptography sections punish fuzzy memory. If you can say exactly which key does what and which model protects which goal, you’ll pick up points that other candidates give away.</p>
   <div class="tabs">
     <div role="tablist" aria-label="Domain 3 sections"><button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button><button role="tab" id="tab-concepts" aria-controls="concepts" aria-selected="false">Key Concepts</button><button role="tab" id="tab-exam-tips" aria-controls="exam-tips" aria-selected="false">Exam Tips</button><button role="tab" id="tab-practice" aria-controls="practice" aria-selected="false">Practice Questions</button><button role="tab" id="tab-cheat-sheet" aria-controls="cheat-sheet" aria-selected="false">Cheat Sheet</button></div>
     <section role="tabpanel" id="overview" aria-labelledby="tab-overview" class="panel">
@@ -74,7 +74,7 @@
 </table>
 
 <h2>How hard is Domain 3?</h2>
-<p>It’s the domain with the most memorization and the most technical vocabulary. Engineers often feel at home with the cryptography and virtualization material and then get caught by the security models, which feel academic until you see how often ISC2 asks about them. Managers usually find the facility and lifecycle sections easy and the crypto hard. The good news is that the questions here are more direct than in Domain 1. If you know the fact, the right answer is usually clear.</p>
+<p>It’s the domain with the most memorization and the most technical vocabulary. Engineers often feel at home with the cryptography and virtualization material and then get caught by the security models, which feel academic until you see how often ISC2 asks about them. Managers usually find the facility and lifecycle sections easy and the crypto hard. In return, the questions are more direct than in Domain 1. If you know the fact, the right answer is usually clear.</p>
 
 <h2>How should you study this domain?</h2>
 <ol>
@@ -131,7 +131,7 @@
 <tr><td>EAL7</td><td>Formally verified design and tested</td></tr>
 </tbody>
 </table>
-<p>A higher EAL means more assurance that the evaluation was thorough. It doesn’t mean the product has more security features. That distinction shows up in questions. When you select controls for a system, start from its security requirements, then look at certification and accreditation evidence such as these ratings.</p>
+<p>A higher EAL means more assurance that the evaluation was thorough. It says nothing about how many security features the product has, and questions test exactly that confusion. When you select controls for a system, start from its security requirements, then look at certification and accreditation evidence such as these ratings.</p>
 
 <h2 id="how-do-memory-protection-tpms-and-hsms-protect-a-system">How do memory protection, TPMs and HSMs protect a system?</h2>
 <p>Hardware gives the operating system tools to enforce security that software alone can’t. Memory protection keeps one process from reading or changing another’s memory. Processors use protection rings, with ring 0 for the kernel and ring 3 for user applications. Address space layout randomization (ASLR) moves memory locations around to frustrate exploits, and data execution prevention (DEP) marks memory regions as non-executable.</p>
@@ -311,7 +311,7 @@
 <div class="question">
 <p><strong>3.</strong> A company is building a staffed data center and wants water-based fire protection that reduces the chance of accidental discharge on equipment. Which system is the BEST choice?</p>
 <ol type="A"><li>Deluge</li><li>Wet pipe</li><li>Halon 1301</li><li>Preaction</li></ol>
-<details><summary>Show answer</summary><p>D. Preaction keeps the pipes dry until a detector fires, then a sprinkler head must also open, so a single failure won’t soak the equipment. Wet pipe is tempting because it’s common and cheap, but a damaged head releases water immediately. Halon is no longer produced and isn’t water-based.</p></details>
+<details><summary>Show answer</summary><p>D. Preaction keeps the pipes dry until a detector fires, then a sprinkler head must also open, so a single failure won’t soak the equipment. Wet pipe is common and cheap, but a damaged head releases water immediately. Halon is no longer produced and isn’t water-based.</p></details>
 </div>
 
 <div class="question">
@@ -323,7 +323,7 @@
 <div class="question">
 <p><strong>5.</strong> An analyst can see a department’s total payroll. After a new manager joins, she compares the before and after totals and works out the manager’s salary. What is this called?</p>
 <ol type="A"><li>Aggregation</li><li>Polyinstantiation</li><li>Inference</li><li>Covert channel</li></ol>
-<details><summary>Show answer</summary><p>C. Inference is deducing sensitive information from data you’re allowed to access. Aggregation is tempting, but it means combining many low-sensitivity items into a more sensitive whole. Polyinstantiation is a countermeasure, not an attack.</p></details>
+<details><summary>Show answer</summary><p>C. Inference is deducing sensitive information from data you’re allowed to access. Aggregation means combining many low-sensitivity items into a more sensitive whole, and nothing was combined here. Polyinstantiation is a countermeasure, not an attack.</p></details>
 </div>
 
 <div class="question">
@@ -335,7 +335,7 @@
 <div class="question">
 <p><strong>7.</strong> An attacker dumps NTLM password hashes from a workstation and uses them to log on to a file server without cracking any password. Which attack is this?</p>
 <ol type="A"><li>Kerberoasting</li><li>Golden ticket</li><li>Rainbow table</li><li>Pass the hash</li></ol>
-<details><summary>Show answer</summary><p>D. Pass the hash reuses the hash itself as the credential. A rainbow table attack is tempting because it also involves hashes, but it’s a way to crack them back to passwords, and here nothing was cracked.</p></details>
+<details><summary>Show answer</summary><p>D. Pass the hash reuses the hash itself as the credential. A rainbow table attack also involves hashes, but it cracks them back to passwords, and here nothing was cracked.</p></details>
 </div>
 
 <div class="question">
@@ -347,7 +347,7 @@
 <div class="question">
 <p><strong>9.</strong> A payment processor needs to generate and store signing keys for millions of transactions a day in a tamper-resistant, FIPS 140-3 validated device. Which solution BEST fits?</p>
 <ol type="A"><li>Hardware security module</li><li>Trusted Platform Module</li><li>Software key vault on an application server</li><li>Self-encrypting drives</li></ol>
-<details><summary>Show answer</summary><p>A. An HSM is built for high-volume key generation, storage and use across an enterprise. A TPM is tempting because it also protects keys in hardware, but it’s tied to a single device and isn’t designed for this throughput.</p></details>
+<details><summary>Show answer</summary><p>A. An HSM is built for high-volume key generation, storage and use across an enterprise. A TPM also protects keys in hardware, but it’s tied to a single device and isn’t designed for this throughput.</p></details>
 </div>
 
 <div class="question">
@@ -365,7 +365,7 @@
 <div class="question">
 <p><strong>12.</strong> A facility team wants to discourage loitering in a parking lot without hiring guards. Which CPTED approach BEST matches adding lighting and placing office windows to overlook the lot?</p>
 <ol type="A"><li>Territorial reinforcement</li><li>Natural access control</li><li>Target hardening</li><li>Natural surveillance</li></ol>
-<details><summary>Show answer</summary><p>D. Lighting and sight lines make people feel watched, which is natural surveillance. Territorial reinforcement is tempting, but it uses signs, fences and design to show ownership of a space rather than visibility. Target hardening is the opposite approach, adding locks and barriers.</p></details>
+<details><summary>Show answer</summary><p>D. Lighting and sight lines make people feel watched, which is natural surveillance. Territorial reinforcement uses signs, fences and design to show ownership of a space, which is a different goal from visibility. Target hardening is the opposite approach, adding locks and barriers.</p></details>
 </div>
 
 <div class="question">
@@ -383,7 +383,7 @@
 <div class="question">
 <p><strong>15.</strong> A data center’s monitoring shows the incoming voltage stayed well below normal for several minutes. Which term describes this?</p>
 <ol type="A"><li>Sag</li><li>Brownout</li><li>Fault</li><li>Blackout</li></ol>
-<details><summary>Show answer</summary><p>B. A brownout is prolonged low voltage. A sag is tempting, but it’s a momentary drop. Fault and blackout are losses of power, not low voltage.</p></details>
+<details><summary>Show answer</summary><p>B. A brownout is prolonged low voltage. A sag is the same kind of drop but only momentary, and this one lasted minutes. Fault and blackout are losses of power, not low voltage.</p></details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">
 <h2>Domain 3 cheat sheet</h2>
@@ -443,11 +443,11 @@
         <p>A free, independent CISSP masterclass. Every lesson, practice question and cheat sheet is free to read. Updated December 2026.</p>
       </div>
       <div><p class="footer-title">The course</p><ul><li><a href="/domain-1-security-and-risk-management/">Domain 1: Security and Risk Management</a></li><li><a href="/domain-2-asset-security/">Domain 2: Asset Security</a></li><li><a href="/domain-3-security-architecture-and-engineering/">Domain 3: Security Architecture and Engineering</a></li><li><a href="/domain-4-communication-and-network-security/">Domain 4: Communication and Network Security</a></li><li><a href="/domain-5-identity-and-access-management/">Domain 5: Identity and Access Management (IAM)</a></li><li><a href="/domain-6-security-assessment-and-testing/">Domain 6: Security Assessment and Testing</a></li><li><a href="/domain-7-security-operations/">Domain 7: Security Operations</a></li><li><a href="/domain-8-software-development-security/">Domain 8: Software Development Security</a></li></ul></div>
-      <div><p class="footer-title">Guides</p><ul><li><a href="/cissp-study-plan/">CISSP study plan</a></li><li><a href="/cissp-exam-cost-and-requirements/">CISSP exam cost and requirements</a></li><li><a href="/cissp-masterclass-vs-bootcamp/">CISSP masterclass vs bootcamp</a></li><li><a href="/is-a-cissp-masterclass-worth-it/">Is a CISSP masterclass worth it?</a></li><li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li></ul></div>
+      <div><p class="footer-title">Guides</p><ul><li><a href="/cissp-study-plan/">CISSP study plan</a></li><li><a href="/cissp-exam-cost-and-requirements/">CISSP exam cost and requirements</a></li><li><a href="/cissp-masterclass-vs-bootcamp/">CISSP masterclass vs bootcamp</a></li><li><a href="/is-a-cissp-masterclass-worth-it/">Is a CISSP masterclass worth it?</a></li><li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
     </div>
     <p class="fine">CISSP is a registered certification mark of ISC2, Inc. CISSP Master is not affiliated with, endorsed by, or sponsored by ISC2. Exam details on this site come from ISC2’s published exam outline. Always confirm current exam rules at <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a>.</p>
   </div>
 </footer>
-<script src="/assets/tabs.js" defer></script>
+<script src="/assets/tabs.js?v=2026-12-14" defer></script>
 </body>
 </html>

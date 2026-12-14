@@ -5,7 +5,7 @@ export default {
   description: 'Free CISSP master class lesson on Domain 1, Security and Risk Management: ethics, governance, risk math, BIA terms, practice questions and exam tips.',
   h1: 'CISSP Domain 1: Security and Risk Management',
   intro: `<p class="lead">Domain 1 is the largest part of the CISSP exam at 16% of your score under the ISC2 exam outline in effect for 2026. It covers the ISC2 Code of Ethics, security governance, law and compliance, policy, business continuity requirements, personnel security, risk management, threat modeling and supply chain risk.</p>
-<p>It’s also the domain that sets the mindset for the whole exam. Most Domain 1 questions ask what a security manager should do, not what an engineer would configure. If you keep that lens, a lot of tricky questions in the other seven domains get easier too.</p>`,
+<p>It’s also the domain that sets the mindset for the whole exam. Most Domain 1 questions ask what a security manager should do next, and the answer that configures something is often the distractor. If you keep that lens, a lot of tricky questions in the other seven domains get easier too.</p>`,
 
   tabs: [
     {
@@ -61,7 +61,7 @@ export default {
 <p>Confidentiality keeps information away from people who shouldn’t see it. Integrity makes sure data isn’t changed without authorization. Availability means systems and data are there when authorized users need them. The exam also adds authenticity (proof that something is genuine) and nonrepudiation (a sender can’t later deny an action, usually backed by digital signatures).</p>
 
 <h2>What does security governance mean on the CISSP?</h2>
-<p>Security governance is how senior leadership sets direction for security and holds people accountable for it. The exam wants security to support the business, so a security program exists to protect the organization’s mission, not the other way around.</p>
+<p>Security governance is how senior leadership sets direction for security and holds people accountable for it. On the exam, security serves the business. A security program exists to protect the organization’s mission, so its priorities follow business priorities.</p>
 <p>Know who does what. Senior management (the board and executives) owns the risk and is ultimately accountable. The chief information security officer (CISO) runs the program and advises leadership. Data owners decide classification and access for their data, and custodians carry out the day to day protection. A security steering committee is how business units and security agree on priorities.</p>
 <p>Governance also comes in layers of planning. A strategic plan covers roughly three to five years, a tactical plan about a year, and operational plans cover the next weeks or months. Control frameworks give the program structure. The ones worth recognizing are ISO/IEC 27001 and 27002, the NIST Cybersecurity Framework (CSF 2.0 added a sixth function, Govern), NIST SP 800-53, COBIT for IT governance and the CIS Critical Security Controls.</p>
 
@@ -129,7 +129,9 @@ export default {
 <p>The relationship to remember is RTO + WRT ≤ MTD.</p>
 
 <h2>What should you know about personnel security?</h2>
-<p>Expect questions on background checks before hire, nondisclosure agreements, job rotation and mandatory vacations (both help uncover fraud), separation of duties and least privilege. On termination, access should be removed at or before the moment the person is told, and an escort plus exit interview are standard for sensitive roles.</p><h2>What are the types of security controls?</h2>
+<p>Expect questions on background checks before hire, nondisclosure agreements, job rotation and mandatory vacations (both help uncover fraud), separation of duties and least privilege. On termination, access should be removed at or before the moment the person is told, and an escort plus exit interview are standard for sensitive roles.</p>
+
+<h2>What are the types of security controls?</h2>
 <p>The exam sorts controls two ways, and a single control usually fits both. By category, controls are administrative (policies, training, background checks), technical or logical (encryption, firewalls, access control lists) and physical (locks, fences, guards). By function, they’re grouped by what they do.</p>
 <table>
 <thead><tr><th>Function</th><th>What it does</th><th>Example</th></tr></thead>
@@ -158,7 +160,7 @@ export default {
 <h2>How do you run a risk assessment?</h2>
 <p>A risk assessment identifies assets, the threats to them and the vulnerabilities those threats could exploit, then estimates likelihood and impact. Risk is often described as threat × vulnerability × impact. If any one of those is zero, there’s no meaningful risk.</p>
 <p>The usual order is to inventory and value assets, identify threats and vulnerabilities, assess existing controls, determine likelihood and impact, then recommend responses. NIST SP 800-30 is the standard reference for this process. Remember that a vulnerability with no matching threat, such as a flood risk for a data center on a hilltop far from water, may not need spending at all.</p>
-<p>Supply chain, cloud providers and third parties belong in the assessment too. Many real breaches start with a vendor’s weakness rather than the organization’s own.</p>
+<p>Supply chain, cloud providers and third parties belong in the assessment too. A managed IT provider with remote access to your servers, for example, brings its own weaknesses into your network, where your controls may never see them.</p>
 
 <h2>What are the four ways to respond to risk?</h2>
 <ul>
@@ -187,10 +189,10 @@ export default {
 
 <h2>What is supply chain risk management?</h2>
 <p>Supply chain risk management (SCRM) is managing the risk that comes in through vendors, hardware, software and service providers. Your security is only as strong as the weakest supplier with access to your systems or data. The SolarWinds Orion compromise in 2020 is the case everyone cites, where attackers slipped malicious code into a trusted software update.</p>
-<p>Exam level controls include assessing suppliers before you sign, writing security requirements and audit rights into contracts, asking for third party assessments such as SOC 2 reports, minimum security requirements for vendors, and service level requirements. For hardware and firmware, watch for tampering and counterfeits, and know that a software bill of materials (SBOM) lists the components inside a product so you can track vulnerabilities in them.</p>
+<p>Exam level controls include assessing suppliers before you sign, writing security requirements and audit rights into contracts, asking for third party assessments such as SOC 2 reports, setting minimum security requirements for vendors and defining service level requirements. For hardware and firmware, watch for tampering and counterfeits, and know that a software bill of materials (SBOM) lists the components inside a product so you can track vulnerabilities in them.</p>
 
 <h2>How do security awareness, training and education differ?</h2>
-<p>Awareness changes behavior across everyone, with things like posters, phishing simulations and short reminders. Training teaches specific skills to people who need them for their job, such as secure coding for developers. Education builds deeper understanding over a longer time, like a degree or a certification such as the CISSP. Programs should be refreshed at least once a year and whenever things change, and the exam likes you to measure them, for example by tracking phishing simulation click rates over time. Methods worth knowing include social engineering exercises, gamification and security champions inside business units.</p>
+<p>Awareness changes behavior across everyone, with things like posters, phishing simulations and short reminders. Training teaches specific skills to people who need them for their job, such as secure coding for developers. Education builds deeper understanding over a longer time, like a degree or a certification such as the CISSP. Programs should be refreshed at least once a year and whenever things change, and the exam expects them to be measured, for example by tracking phishing simulation click rates over time. Methods worth knowing include social engineering exercises, gamification and security champions inside business units.</p>
 `,
     },
     {

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, DOMAINS, GUIDES, SOURCES, OUTLINE } from './site.mjs';
 import { layout, esc } from './layout.mjs';
-import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody } from './pages.mjs';
+import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody, privacyBody, contactBody } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (rel, html) => {
@@ -226,6 +226,20 @@ out('about/index.html', layout({
   description: 'Who CISSP Master is for, how the free CISSP masterclass is written and kept current, how the site is funded, and its independence from ISC2.',
   path: '/about/', sidebar: false, body: aboutBody(),
   schema: [{ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/apple-touch-icon.png', description: 'A free, independent CISSP masterclass.' }],
+}));
+
+// Privacy and contact
+pages.push('/privacy/');
+out('privacy/index.html', layout({
+  title: 'Privacy Policy | CISSP Master Free CISSP Course',
+  description: 'What CISSP Master collects, why, and who sees it. Reading the free course needs nothing, and training requests go only to the providers you choose.',
+  path: '/privacy/', sidebar: false, body: privacyBody(),
+}));
+pages.push('/contact/');
+out('contact/index.html', layout({
+  title: 'Contact CISSP Master | Free CISSP Masterclass',
+  description: 'Send CISSP Master a question, report a mistake in a CISSP lesson or practice question, or ask to see or delete personal details you sent us.',
+  path: '/contact/', sidebar: false, body: contactBody(),
 }));
 
 // 404

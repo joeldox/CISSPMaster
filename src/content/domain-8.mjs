@@ -114,7 +114,7 @@ export default {
 <tr><td>Software composition analysis (SCA)</td><td>Third-party and open source components the application includes</td><td>No</td><td>Finds known vulnerable versions and license obligations, and can produce an SBOM</td><td>Says nothing about flaws in your own custom code</td></tr>
 </tbody>
 </table>
-<p>Fuzzing feeds malformed or random input to a program to make it crash, which is good at finding input handling bugs. Runtime application self-protection (RASP) isn’t testing at all. It’s an agent in production that blocks attacks as they happen. Manual peer review is still the best way to find business logic flaws.</p>
+<p>Fuzzing feeds malformed or random input to a program to make it crash, which is good at finding input-handling bugs. Runtime application self-protection (RASP) is a protective control rather than a test, an agent in production that blocks attacks as they happen. Manual peer review is still the best way to find business logic flaws.</p>
 
 <h2>Which source-code weaknesses show up most on the CISSP?</h2>
 <p>Know what each one is and the single fix ISC2 treats as primary. Firewalls and web application firewalls help, but they’re compensating controls, not the fix.</p>
@@ -138,7 +138,7 @@ export default {
 <p>Because a parameterized query separates code from data, so input can never be read as part of the SQL command. The query structure goes to the database with placeholders, and user values are bound afterward as pure data. Filtering tries to remove dangerous characters, and attackers have a long history of finding encodings and edge cases that slip past filters.</p>
 <p>Input validation still matters as a second layer. The rules ISC2 expects you to know:</p>
 <ul>
-<li>Validate on the server. Client-side checks in the browser improve usability but an attacker can bypass them with a proxy in seconds.</li>
+<li>Validate on the server. Client-side checks in the browser improve usability, but an attacker can bypass them with a proxy in seconds.</li>
 <li>Prefer allow lists (accept only known good values, such as a five-digit ZIP code) over block lists (reject known bad values).</li>
 <li>Check type, length, format and range, and reject bad input rather than repair it.</li>
 <li>Fail securely, with generic errors to users and details only in protected logs.</li>
@@ -154,7 +154,7 @@ export default {
 <li>Commercial off-the-shelf (COTS) software usually comes without source code. Review the vendor’s development practices, patch history, certifications such as Common Criteria and support terms, then harden it before deployment.</li>
 <li>Open source gives you the code but no vendor obligation. Check how active the project is and what license it uses.</li>
 <li>Third-party and outsourced code needs contract terms for secure coding standards, right to audit, testing and ownership of the code.</li>
-<li>Managed services, such as enterprise applications run by a provider, move operation to that provider, so your controls become contractual and configuration based.</li>
+<li>Managed services, such as enterprise applications run by a provider, move operation to that provider, so your controls become contractual and configuration-based.</li>
 <li>Cloud services (SaaS, PaaS and IaaS) split security duties between you and the provider. The split depends on the service model, as the table below shows.</li>
 </ul>
 <p>Source code escrow protects you when you depend on a COTS vendor. A neutral third party holds a copy of the source code, and it’s released to you under conditions in the agreement, such as the vendor going out of business or ending support. It’s the classic answer to “what if the vendor disappears?”</p>
@@ -347,7 +347,7 @@ export default {
 <tr><th>SCA</th><td>Third-party components, known vulnerabilities, licenses, SBOM</td></tr>
 <tr><th>Code flaw fixes</th><td>SQLi parameterized queries, XSS output encoding, CSRF tokens, overflow bounds checking, TOCTOU atomic operations</td></tr>
 <tr><th>XSS types</th><td>Stored, reflected, DOM-based</td></tr>
-<tr><th>Input validation</th><td>Server side, allow list over block list</td></tr>
+<tr><th>Input validation</th><td>Server-side, allow list over block list</td></tr>
 <tr><th>ACID</th><td>Atomicity, consistency, isolation, durability</td></tr>
 <tr><th>Aggregation vs inference</th><td>Combined data more sensitive vs deducing what you can’t see</td></tr>
 <tr><th>Polyinstantiation</th><td>Same key at different levels, prevents inference</td></tr>

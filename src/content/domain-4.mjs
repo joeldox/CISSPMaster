@@ -24,7 +24,7 @@ export default {
 </table>
 
 <h2>How hard is Domain 4?</h2>
-<p>It’s the most technical domain on the exam, and for many people it’s the one with the most to memorize. The good news is that the questions rarely go deeper than a solid networking fundamentals course. You won’t subnet a /19 under time pressure or read packet captures. You will need to place protocols and devices on the right OSI layer, recall common ports, tell AH from ESP and pick the more secure design between two options. If you come from a non-network background, budget extra time here. If you’re a network engineer, your risk is the opposite. You’ll know so much that you argue with the question instead of answering it.</p>
+<p>It’s the most technical domain on the exam, and for many people it’s the one with the most to memorize. Still, the questions rarely go deeper than a solid networking fundamentals course. You won’t subnet a /19 under time pressure or read packet captures. You will need to place protocols and devices on the right OSI layer, recall common ports, tell AH from ESP and pick the more secure design between two options. If you come from a non-network background, budget extra time here. If you’re a network engineer, your risk is the opposite. You’ll know so much that you argue with the question instead of answering it.</p>
 
 <h2>How should you study this domain?</h2>
 <ol>
@@ -137,8 +137,7 @@ export default {
 <p>Placement matters as much as type. A screened subnet (DMZ) puts public servers between an outer and inner firewall, or on a third interface of one firewall. A bastion host is a hardened system exposed to untrusted networks. Firewall rules should end with an implicit or explicit deny all.</p>
 
 <h2>What are the data, control and management planes?</h2>
-<p>Network devices do three jobs, and separating them is a design principle the exam now tests directly. The data plane forwards traffic. The control plane decides where traffic should go by running routing protocols like OSPF and BGP and building tables. The management plane is how administrators configure and monitor the device through SSH, SNMP, APIs or a console.</p>
-<p>Protecting the management plane is the priority, because anyone who controls it controls everything else.</p>
+<p>Network devices do three jobs, and separating them is a design principle the exam now tests directly. The data plane forwards traffic. The control plane decides where traffic should go by running routing protocols like OSPF and BGP and building tables. The management plane is how administrators configure and monitor the device through SSH, SNMP, APIs or a console. Protect the management plane first, because anyone who controls it controls everything else.</p>
 <p>Software-defined networking (SDN) pulls the control plane out of each device into a central controller. The controller talks down to switches through a southbound interface such as OpenFlow and up to applications through northbound APIs. That makes the controller a very high-value target. SD-WAN applies the same idea to branch connectivity, building encrypted overlays across broadband, MPLS and cellular links and steering traffic by policy. A virtual private cloud (VPC) is a logically isolated network inside a public cloud, with its own subnets, route tables and security groups.</p>
 <p>Switching methods also appear. Store-and-forward receives the whole frame and checks its frame check sequence before forwarding, so it drops corrupted frames at the cost of latency. Cut-through forwards as soon as it reads the destination MAC address, which is faster but passes bad frames along. Fragment-free sits between them by reading the first 64 bytes.</p>
 <p>For topology, know bus, ring, star and mesh. A full mesh gives the most redundancy, and a star is simple but its central device is a single point of failure.</p>
@@ -217,7 +216,7 @@ export default {
 <tr><td>DNS amplification</td><td>Small spoofed queries produce large responses aimed at the victim</td><td>Disable open resolvers, BCP 38 filtering</td></tr>
 </tbody>
 </table>
-<p>The common thread is that encryption and strong authentication defeat most interception attacks, while redundancy and upstream filtering handle most availability attacks.</p>`,
+<p>When you can’t remember a specific fix, sort the attack first. Interception attacks such as ARP poisoning usually fall to encryption and strong authentication, and availability attacks such as floods usually fall to redundancy and upstream filtering.</p>`,
     },
     {
       id: 'exam-tips',
@@ -235,7 +234,7 @@ export default {
 </ul>
 
 <h2>How does ISC2 frame network security questions?</h2>
-<p>Domain 4 questions are technical on the surface but still about choosing the best design. When two answers both work, ISC2 usually prefers the one that removes a risk entirely over one that adds monitoring, and the one that uses an open standard over a proprietary trick. Replacing Telnet with SSH beats logging Telnet sessions. Segmenting a network beats adding another IDS sensor. Encrypting traffic beats hoping nobody taps the cable.</p>
+<p>Domain 4 questions are technical on the surface but still about choosing the best design. When two answers both work, ISC2 usually prefers the one that removes a risk entirely over one that adds monitoring, and the one that uses an open standard over a proprietary trick. Replacing Telnet with SSH beats logging Telnet sessions, and segmenting a network usually beats adding another IDS sensor to watch it.</p>
 <p>Watch for layer clues. If a question says “frame,” think layer 2 and switches. If it says “packet,” think layer 3 and routers. If it mentions a specific URL or SQL string, the control has to work at layer 7. Also read for scope. A question about protecting the management plane wants out-of-band management, MFA and SSH, not a bigger firewall at the edge.</p>
 <p>Finally, don’t overthink vendor features. The exam is vendor neutral. If you catch yourself thinking “on my platform that works differently,” go back to the textbook answer.</p>
 
@@ -262,13 +261,13 @@ export default {
 <div class="question">
 <p><strong>1.</strong> A company is connecting two offices across the internet and wants to encrypt all traffic between them and hide the internal IP addresses of each site. Which IPsec configuration fits best?</p>
 <ol type="A"><li>AH in transport mode</li><li>AH in tunnel mode</li><li>ESP in tunnel mode</li><li>ESP in transport mode</li></ol>
-<details><summary>Show answer</summary><p>C. ESP provides encryption, and tunnel mode wraps the whole original packet in a new header, which hides internal addresses between gateways. ESP in transport mode is the tempting choice, but it keeps the original IP header and is meant for host-to-host links.</p></details>
+<details><summary>Show answer</summary><p>C. ESP provides encryption, and tunnel mode wraps the whole original packet in a new header, which hides internal addresses between gateways. ESP in transport mode also encrypts, but it keeps the original IP header and is meant for host-to-host links.</p></details>
 </div>
 
 <div class="question">
 <p><strong>2.</strong> Users complain that VoIP calls sound choppy even though the link has plenty of spare bandwidth. Which metric should the network team investigate FIRST?</p>
 <ol type="A"><li>Jitter</li><li>Bandwidth</li><li>Signal-to-noise ratio on the copper links</li><li>Throughput of file transfers</li></ol>
-<details><summary>Show answer</summary><p>A. Jitter, the variation in packet delay, is what breaks up real-time voice. Bandwidth is tempting, but the question already says capacity isn’t the issue.</p></details>
+<details><summary>Show answer</summary><p>A. Jitter, the variation in packet delay, is what breaks up real-time voice. The question already rules out bandwidth by saying the link has spare capacity.</p></details>
 </div>
 
 <div class="question">
@@ -280,7 +279,7 @@ export default {
 <div class="question">
 <p><strong>4.</strong> A penetration tester reaches a restricted VLAN by sending frames with two 802.1Q tags. What is the BEST way to prevent this?</p>
 <ol type="A"><li>Enable port security to limit MAC addresses per port</li><li>Deploy Dynamic ARP Inspection</li><li>Add an IDS sensor to the restricted VLAN</li><li>Set trunk native VLANs to an unused VLAN ID and disable automatic trunk negotiation</li></ol>
-<details><summary>Show answer</summary><p>D. Double tagging works because the outer tag matches the native VLAN, so moving the native VLAN to an unused ID and turning off auto trunking blocks VLAN hopping. Port security is tempting but it stops MAC flooding, not tag manipulation.</p></details>
+<details><summary>Show answer</summary><p>D. Double tagging works because the outer tag matches the native VLAN, so moving the native VLAN to an unused ID and turning off auto trunking blocks VLAN hopping. Port security is a real switch defense, but it targets MAC flooding, not tag manipulation.</p></details>
 </div>
 
 <div class="question">
@@ -292,7 +291,7 @@ export default {
 <div class="question">
 <p><strong>6.</strong> At which OSI layer does a switch forward frames based on MAC addresses?</p>
 <ol type="A"><li>Layer 1</li><li>Layer 3</li><li>Layer 2</li><li>Layer 4</li></ol>
-<details><summary>Show answer</summary><p>C. Frames and MAC addresses belong to the Data Link layer. Layer 3 is tempting because layer 3 switches exist, but those route packets by IP address, not frames by MAC.</p></details>
+<details><summary>Show answer</summary><p>C. Frames and MAC addresses belong to the Data Link layer. Layer 3 switches do exist, but they route packets by IP address, not frames by MAC.</p></details>
 </div>
 
 <div class="question">
@@ -304,19 +303,19 @@ export default {
 <div class="question">
 <p><strong>8.</strong> A web server is overwhelmed by half-open TCP connections from thousands of spoofed addresses. Which countermeasure directly addresses this attack?</p>
 <ol type="A"><li>DNSSEC</li><li>Port security on access switches</li><li>Disabling directed broadcasts</li><li>SYN cookies</li></ol>
-<details><summary>Show answer</summary><p>D. This is a SYN flood, and SYN cookies let the server avoid storing state until the handshake completes. Disabling directed broadcasts is the tempting wrong answer because it’s a DoS defense, but it stops smurf and fraggle attacks.</p></details>
+<details><summary>Show answer</summary><p>D. This is a SYN flood, and SYN cookies let the server avoid storing state until the handshake completes. Disabling directed broadcasts is also a DoS defense, but it stops smurf and fraggle attacks.</p></details>
 </div>
 
 <div class="question">
 <p><strong>9.</strong> An attacker who compromised one virtual machine moved laterally to other VMs on the same hypervisor without passing through the perimeter firewall. What is the BEST control to add?</p>
 <ol type="A"><li>A larger perimeter firewall with more throughput</li><li>An additional internet service provider</li><li>Micro-segmentation with a distributed firewall enforcing policy per workload</li><li>A content distribution network</li></ol>
-<details><summary>Show answer</summary><p>C. The attack moved east-west, which a perimeter device never sees, so policy needs to sit next to each workload. Upgrading the perimeter firewall is tempting but it only inspects north-south traffic.</p></details>
+<details><summary>Show answer</summary><p>C. The attack moved east-west, which a perimeter device never sees, so policy needs to sit next to each workload. A bigger perimeter firewall still inspects only north-south traffic.</p></details>
 </div>
 
 <div class="question">
 <p><strong>10.</strong> Why does IPsec Authentication Header (AH) fail when traffic passes through a NAT device?</p>
 <ol type="A"><li>NAT changes IP header fields that AH includes in its integrity check</li><li>AH encrypts the IP header, so NAT can’t read it</li><li>AH runs only over TCP, and NAT rewrites TCP ports</li><li>NAT devices block IP protocol 50</li></ol>
-<details><summary>Show answer</summary><p>A. AH authenticates most of the outer IP header, so when NAT rewrites the address the integrity check fails. Option B is tempting but AH doesn’t encrypt anything, and protocol 50 in option D is ESP, not AH.</p></details>
+<details><summary>Show answer</summary><p>A. AH authenticates most of the outer IP header, so when NAT rewrites the address the integrity check fails. Option B fails because AH doesn’t encrypt anything, and protocol 50 in option D is ESP, not AH.</p></details>
 </div>
 
 <div class="question">
@@ -334,7 +333,7 @@ export default {
 <div class="question">
 <p><strong>13.</strong> An audit finds that administrators manage core routers using Telnet over the production network. What is the BEST recommendation?</p>
 <ol type="A"><li>Log all Telnet sessions to a central syslog server</li><li>Move Telnet to a nonstandard port</li><li>Replace Telnet with SSH and move device management to an out-of-band network</li><li>Add an IDS signature for Telnet password guessing</li></ol>
-<details><summary>Show answer</summary><p>C. SSH removes the cleartext credential risk and out-of-band management isolates the management plane. Logging sessions is tempting because it adds visibility, but the passwords still cross the network in cleartext.</p></details>
+<details><summary>Show answer</summary><p>C. SSH removes the cleartext credential risk and out-of-band management isolates the management plane. Logging sessions adds visibility, but the passwords still cross the network in cleartext.</p></details>
 </div>
 
 <div class="question">

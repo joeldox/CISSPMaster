@@ -36,7 +36,7 @@ export default {
 </table>
 
 <h2>How hard is Domain 7?</h2>
-<p>It’s wide more than it’s deep. None of the individual topics are hard, but there are a lot of them, and the exam likes to test exact sequences and exact distinctions. Which backup type clears the archive bit. Which RAID level survives two failed drives. Which DR test can cause a real outage. People with operations experience tend to answer from habit (“I’d just reboot it” or “we patch on Tuesday”), and that’s where the domain bites. The ISC2 answer follows the documented process, protects evidence and puts people first.</p>
+<p>It’s wide more than it’s deep. None of the individual topics are hard, but there are a lot of them, and the exam likes to test exact sequences and exact distinctions, such as which backup type clears the archive bit or which RAID level survives two failed drives. People with operations experience tend to answer from habit (“I’d just reboot it” or “we patch on Tuesday”), and that’s where the domain bites. The ISC2 answer follows the documented process, protects evidence and puts people first.</p>
 
 <h2>How should you study this domain?</h2>
 <ol>
@@ -52,7 +52,7 @@ export default {
       html: `
 <h2>How should you collect and handle digital evidence?</h2>
 <p>Collect the most volatile evidence first, work only on verified copies and document every hand that touches it in a chain of custody. Those three habits answer most evidence questions on the exam.</p>
-<p>The chain of custody records who collected each item, when, where, how it was stored and every transfer after that. A gap in the record lets the other side argue the evidence was altered, and a judge may throw it out. Each item gets labeled, sealed in tamper evident packaging and logged.</p>
+<p>The chain of custody records who collected each item, when, where, how it was stored and every transfer after that. A gap in the record lets the other side argue the evidence was altered, and a judge may throw it out. Each item gets labeled, sealed in tamper-evident packaging and logged.</p>
 <p>Order of volatility, based on IETF RFC 3227, tells you what disappears fastest. Grab it in this order.</p>
 <table>
 <thead><tr><th>Order</th><th>Source</th><th>Why it’s at risk</th></tr></thead>
@@ -66,7 +66,7 @@ export default {
 </tbody>
 </table>
 <p>That’s why the exam usually rejects “pull the plug” as a first step on a live compromised machine. You lose memory, and memory often holds the running malware, encryption keys and network connections. Capture RAM first, then image the disk.</p>
-<p>For disks, forensic analysts make a bit-for-bit image through a hardware write blocker, hash the original and the copy (SHA-256 is the usual choice today), and confirm the hashes match. All analysis happens on the copy. Tools like dd on Linux can create raw images, and dedicated forensic suites add indexing and timeline views. The exam won’t test brand names. It tests that you never analyze the original.</p>
+<p>For disks, forensic analysts make a bit-for-bit image through a hardware write blocker, hash the original and the copy (SHA-256 is the usual choice today), and confirm the hashes match. All analysis happens on the copy. Tools like dd on Linux can create raw images, and dedicated forensic suites add indexing and timeline views. The exam doesn’t test brand names, only the rule that you never analyze the original.</p>
 <p>Artifacts fall into four groups in the outline. Data artifacts are files, metadata, deleted file fragments and slack space. Computer artifacts are registry entries, browser history, prefetch files, event logs and memory dumps. Network artifacts are packet captures, NetFlow records, firewall logs, DNS logs and proxy logs. Mobile device artifacts are call logs, text messages, app data, location history and device backups.</p>
 <p>Investigative techniques include interviews (with an interrogation only done by trained staff or law enforcement), reviewing logs, building a timeline and reconstructing the attack. Locard’s exchange principle says every contact leaves a trace, so criminals leave something behind and take something with them. When building a case, investigators look at motive, opportunity and means (MOM).</p>
 
@@ -100,7 +100,7 @@ export default {
 <tr><td>SOAR</td><td>Central, tied to the SIEM and other tools</td><td>Run playbooks to triage and contain automatically</td><td>Bad playbooks automate bad decisions</td></tr>
 </tbody>
 </table>
-<p>Detection methods come in two flavors. Signature based (also called knowledge based) detection matches known patterns, so it’s accurate on known attacks and blind to new ones. Anomaly based (behavior based) detection learns a baseline and flags deviations, so it can catch zero-day activity but produces more false positives. A false positive is an alert on harmless activity. A false negative is a real attack that goes unnoticed, and it’s the more dangerous of the two.</p>
+<p>Detection methods come in two flavors. Signature-based (also called knowledge-based) detection matches known patterns, so it’s accurate on known attacks and blind to new ones. Anomaly-based (behavior-based) detection learns a baseline and flags deviations, so it can catch zero-day activity but produces more false positives. A false positive is an alert on harmless activity. A false negative is a real attack that goes unnoticed, and it’s the more dangerous of the two.</p>
 <p>Continuous monitoring and tuning means adjusting rules so analysts aren’t drowning in noise. Alert fatigue is a real failure mode. Log management covers collection, time synchronization with Network Time Protocol (NTP) so events line up across systems, protecting logs from tampering (send them to a separate server the admins being logged can’t edit), and retention that matches legal requirements. Clipping levels set a threshold, such as five failed logins, below which events aren’t flagged.</p>
 <p>Egress monitoring watches what leaves the network. Data loss prevention (DLP) tools inspect outbound email, web uploads and removable media for sensitive content. Watch for steganography, where data is hidden inside images or other files, and use watermarking to tag documents so leaks can be traced.</p>
 <p>Threat intelligence feeds deliver indicators of compromise such as malicious IP addresses, domains and file hashes. Structured Threat Information Expression (STIX) is a format for describing threats and Trusted Automated Exchange of Intelligence Information (TAXII) is the protocol for sharing it. Threat hunting is proactive. Hunters assume an attacker is already inside and go looking, often starting from a hypothesis built on a framework such as MITRE ATT&CK. User and entity behavior analytics (UEBA) builds a baseline for each user, host and service account, then flags odd behavior like a payroll clerk downloading engineering files at 3 a.m.</p>
@@ -113,7 +113,7 @@ export default {
 <h2>Which foundational security operations concepts does ISC2 expect you to know?</h2>
 <p>Need to know, least privilege, separation of duties, privileged account management, job rotation and service level agreements all limit what one person or one failure can do.</p>
 <ul>
-<li>Need to know limits access to specific information required for a task, even for people with the right clearance. A Secret cleared analyst still can’t read every Secret file.</li>
+<li>Need to know limits access to specific information required for a task, even for people with the right clearance. A Secret-cleared analyst still can’t read every Secret file.</li>
 <li>Least privilege gives users and processes only the rights they need, for only as long as they need them.</li>
 <li>Separation of duties splits a sensitive task so no single person can complete it alone, such as one person creating a vendor and another approving payments. Beating it requires collusion. Two-person control (dual control) requires two people present at the same time, as with opening a vault. Split knowledge gives each person only part of a secret.</li>
 <li>Privileged account management covers admin and service accounts. Use separate admin accounts, just-in-time elevation, password vaulting, session recording and frequent reviews of who holds privileged access.</li>
@@ -127,7 +127,7 @@ export default {
 <thead><tr><th>Level</th><th>What it does</th><th>Typical use</th></tr></thead>
 <tbody>
 <tr><td>Clear</td><td>Overwrites data so normal tools can’t recover it</td><td>Reuse inside the organization at the same classification</td></tr>
-<tr><td>Purge</td><td>Defeats lab grade recovery, using degaussing, block erase or cryptographic erase</td><td>Media leaving your control or moving to a lower classification</td></tr>
+<tr><td>Purge</td><td>Defeats lab-grade recovery, using degaussing, block erase or cryptographic erase</td><td>Media leaving your control or moving to a lower classification</td></tr>
 <tr><td>Destroy</td><td>Shredding, disintegrating, pulverizing or incinerating</td><td>Highest sensitivity, or when other methods can’t be trusted</td></tr>
 </tbody>
 </table>
@@ -157,16 +157,16 @@ export default {
 <thead><tr><th>Firewall type</th><th>OSI layer</th><th>How it decides</th></tr></thead>
 <tbody>
 <tr><td>Static packet filter</td><td>3 (network)</td><td>Source and destination address, port and protocol, one packet at a time</td></tr>
-<tr><td>Circuit level gateway</td><td>5 (session)</td><td>Validates the session setup, not the content</td></tr>
+<tr><td>Circuit-level gateway</td><td>5 (session)</td><td>Validates the session setup, not the content</td></tr>
 <tr><td>Stateful inspection</td><td>3 and 4</td><td>Tracks connection state so replies are allowed only for sessions started inside</td></tr>
-<tr><td>Application level proxy</td><td>7 (application)</td><td>Terminates and inspects each connection for one protocol</td></tr>
+<tr><td>Application-level proxy</td><td>7 (application)</td><td>Terminates and inspects each connection for one protocol</td></tr>
 <tr><td>Next generation firewall (NGFW)</td><td>3 to 7</td><td>Adds application awareness, user identity and built-in IPS</td></tr>
 <tr><td>Web application firewall (WAF)</td><td>7</td><td>Filters HTTP traffic for attacks like SQL injection and cross-site scripting</td></tr>
 </tbody>
 </table>
 <p>An allow list (whitelist) permits only named items and denies everything else. A deny list (blacklist) blocks named bad items and allows the rest. Allow lists are stronger and harder to maintain. Firewalls should end with an implicit deny rule.</p>
 <p>Sandboxing runs suspicious files in an isolated environment to watch what they do before they reach users. Honeypots are decoy systems and a honeynet is a network of them. Their legal line is enticement versus entrapment. Leaving a vulnerable decoy where an attacker already looking will find it is enticement and generally acceptable. Actively inducing someone to commit a crime they weren’t planning, such as advertising the target on a forum, is entrapment. A padded cell is a related idea where an IDS moves a detected attacker into a simulated environment.</p>
-<p>Anti-malware should run on endpoints, mail gateways and file servers, with centralized management and automatic signature updates. Endpoint detection and response (EDR) adds behavior monitoring and response actions. Third-party provided services include managed security service providers (MSSPs) and managed detection and response (MDR). You can outsource the work, but not the accountability, so the contract and SLA need clear reporting duties. Machine learning and AI based tools spot patterns humans miss, but they need good training data, tuning and human review, and attackers can try to poison or evade them.</p>
+<p>Anti-malware should run on endpoints, mail gateways and file servers, with centralized management and automatic signature updates. Endpoint detection and response (EDR) adds behavior monitoring and response actions. Third-party provided services include managed security service providers (MSSPs) and managed detection and response (MDR). You can outsource the work, but not the accountability, so the contract and SLA need clear reporting duties. Machine learning and AI-based tools spot patterns humans miss, but they need good training data, tuning and human review, and attackers can try to poison or evade them.</p>
 
 <h2>How do patch, vulnerability and change management work together?</h2>
 <p>Vulnerability management finds the weaknesses, patch management fixes many of them, and change management controls how every fix reaches production. On the exam, a patch is still a change.</p>
@@ -198,7 +198,7 @@ export default {
 <li>With differentials, you restore Sunday’s full, then Wednesday’s differential. That’s two sets, because Wednesday’s differential already holds everything changed since Sunday.</li>
 </ul>
 <p>Either way, anything changed Thursday morning is lost. That gap is your recovery point, which is why the RPO from Domain 1 decides backup frequency. Never mix incrementals and differentials in the same cycle on the exam.</p>
-<p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite. Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite frequently, often hourly, rather than in bulk. Shadowing or mirroring keeps a live copy updated in real time. Test restores regularly, because an untested backup isn’t really a backup.</p>
+<p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite. Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite frequently, often hourly, rather than in bulk. Shadowing or mirroring keeps a live copy updated in real time. Test restores on a schedule, for example by restoring a sample server to an isolated network, because a backup nobody has restored may fail when you need it.</p>
 
 <h2>Which recovery site should you choose?</h2>
 <p>Pick the cheapest site that still meets the recovery time objective (RTO). Faster recovery always costs more.</p>
@@ -212,7 +212,7 @@ export default {
 <tr><td>Mobile</td><td>Trailers or containers with equipment that can be moved</td><td>Varies with setup, often days</td><td>Medium to high</td></tr>
 </tbody>
 </table>
-<p>Other options include reciprocal agreements, where two organizations promise to host each other, and cloud based recovery. Reciprocal agreements are cheap but hard to enforce and rarely tested, so the exam usually treats them as weak. Resource capacity agreements, often with a vendor or a service bureau, reserve capacity you’ll draw on during a disaster. Check whether the provider has oversold that capacity to many customers in the same region. Multiple processing sites spread live work across locations so one disaster doesn’t stop everything. Keep the alternate site far enough away that the same flood, storm or power grid failure won’t hit both.</p>
+<p>Other options include reciprocal agreements, where two organizations promise to host each other, and cloud-based recovery. Reciprocal agreements are cheap but hard to enforce and rarely tested, so the exam usually treats them as weak. Resource capacity agreements, often with a vendor or a service bureau, reserve capacity you’ll draw on during a disaster. Check whether the provider has oversold that capacity to many customers in the same region. Multiple processing sites spread live work across locations so one disaster doesn’t stop everything. Keep the alternate site far enough away that the same flood, storm or power grid failure won’t hit both.</p>
 
 <h2>How do RAID levels differ in fault tolerance?</h2>
 <p>RAID 0 has no fault tolerance, RAID 1 and RAID 5 survive one failed disk, RAID 6 survives any two, and RAID 10 survives one per mirrored pair.</p>
@@ -220,14 +220,14 @@ export default {
 <thead><tr><th>Level</th><th>Method</th><th>Minimum disks</th><th>Fault tolerance</th></tr></thead>
 <tbody>
 <tr><td>RAID 0</td><td>Striping, no redundancy</td><td>2</td><td>None. Lose one disk and you lose the array.</td></tr>
-<tr><td>RAID 1</td><td>Mirroring</td><td>2</td><td>Survives the loss of one disk in a two disk mirror</td></tr>
+<tr><td>RAID 1</td><td>Mirroring</td><td>2</td><td>Survives the loss of one disk in a two-disk mirror</td></tr>
 <tr><td>RAID 5</td><td>Striping with distributed parity</td><td>3</td><td>Survives one failed disk</td></tr>
 <tr><td>RAID 6</td><td>Striping with double distributed parity</td><td>4</td><td>Survives any two failed disks</td></tr>
 <tr><td>RAID 10 (1+0)</td><td>Mirrored pairs, then striped</td><td>4</td><td>Survives one disk per mirrored pair. It’s guaranteed to survive one failure, and survives more only if no pair loses both disks.</td></tr>
 </tbody>
 </table>
 <p>RAID protects availability against disk failure. It isn’t a backup, because deletion, corruption and ransomware are copied to every disk instantly.</p>
-<p>The outline also asks about system resilience more broadly. High availability uses clustering, load balancing and failover so a service keeps running when a component fails. Fault tolerance means the system keeps working through a failure without interruption, as with redundant power supplies, dual network links and RAID. Quality of service (QoS) gives priority to time sensitive traffic such as voice over IP so it isn’t starved during congestion. For power, an uninterruptible power supply (UPS) covers short outages and gives time for a generator to start.</p>
+<p>The outline also asks about system resilience more broadly. High availability uses clustering, load balancing and failover so a service keeps running when a component fails. Fault tolerance means the system keeps working through a failure without interruption, as with redundant power supplies, dual network links and RAID. Quality of service (QoS) gives priority to time-sensitive traffic such as voice over IP so it isn’t starved during congestion. For power, an uninterruptible power supply (UPS) covers short outages and gives time for a generator to start.</p>
 
 <h2>How do you run disaster recovery and test the plan?</h2>
 <p>A disaster recovery plan (DRP) gets IT systems back after a disruption, while the business continuity plan (BCP) keeps the business functions running. The outline lists the DR process as response, personnel, communications, assessment, restoration, training and awareness, and lessons learned.</p>
@@ -251,7 +251,7 @@ export default {
 <p>Crime Prevention Through Environmental Design (CPTED) uses natural access control, natural surveillance and territorial reinforcement so the layout itself discourages crime. Common fence guidance is 3 to 4 feet to deter casual trespassers, 6 to 7 feet to be too hard to climb easily, and 8 feet with three strands of barbed wire to deter determined intruders. Lighting, bollards, gates, guards, dogs and CCTV round out the perimeter. Guards can use judgment, which cameras can’t.</p>
 <p>Inside, use badge readers, locks, access control vestibules (mantraps) to stop tailgating, visitor logs and escorts, and a separate secured area for wiring closets and data centers. Doors can fail safe (unlock on power loss, used where people must be able to escape) or fail secure (stay locked, used to protect assets). Life safety rules push exits toward fail safe.</p>
 <p>Fire classes in the United States are A for ordinary combustibles, B for flammable liquids, C for electrical equipment, D for combustible metals and K for cooking oils. For data centers, the preferred water system is preaction, which fills its pipes only after a detector triggers and releases water only when a sprinkler head also opens, so a broken head alone won’t flood the room. Wet pipe systems are always full, dry pipe systems hold air until triggered, and deluge systems open every head at once. Clean agent gas systems are also common for equipment rooms. Keep humidity roughly in the 40% to 60% range to avoid static at the low end and corrosion at the high end.</p>
-<p>Personnel safety covers travel, training, emergency management and duress. Travelers to high risk countries should carry loaner laptops and phones with minimal data, use a VPN and assume devices may be inspected at the border. Security awareness training should be ongoing and include social engineering, tailgating and reporting. Emergency management means evacuation plans, assigned floor wardens, meeting points and drills. A duress code or silent alarm lets a person under threat signal for help without alerting the attacker, for example a special PIN that opens the door and quietly notifies security.</p>`,
+<p>Personnel safety covers travel, training, emergency management and duress. Travelers to high-risk countries should carry loaner laptops and phones with minimal data, use a VPN and assume devices may be inspected at the border. Security awareness training should be ongoing and include social engineering, tailgating and reporting. Emergency management means evacuation plans, assigned floor wardens, meeting points and drills. A duress code or silent alarm lets a person under threat signal for help without alerting the attacker, for example a special PIN that opens the door and quietly notifies security.</p>`,
     },
     {
       id: 'exam-tips',
@@ -351,8 +351,8 @@ export default {
 
 <div class="question">
 <p><strong>9.</strong> An accounts payable clerk who normally works 9 to 5 starts downloading engineering drawings late at night in small amounts. Which tool is BEST suited to catch this?</p>
-<ol type="A"><li>Signature based network IDS</li><li>Stateful firewall</li><li>User and entity behavior analytics</li><li>Credentialed vulnerability scanner</li></ol>
-<details><summary>Show answer</summary><p>C. UEBA baselines each user’s normal behavior and flags deviations in time, volume and data accessed. A signature based IDS (A) looks for known attack patterns, and a legitimate user downloading files doesn’t match any signature.</p></details>
+<ol type="A"><li>Signature-based network IDS</li><li>Stateful firewall</li><li>User and entity behavior analytics</li><li>Credentialed vulnerability scanner</li></ol>
+<details><summary>Show answer</summary><p>C. UEBA baselines each user’s normal behavior and flags deviations in time, volume and data accessed. A signature-based IDS (A) looks for known attack patterns, and a legitimate user downloading files doesn’t match any signature.</p></details>
 </div>
 
 <div class="question">
@@ -380,7 +380,7 @@ export default {
 </div>
 
 <div class="question">
-<p><strong>14.</strong> Which water based fire suppression system is generally preferred for a data center?</p>
+<p><strong>14.</strong> Which water-based fire suppression system is generally preferred for a data center?</p>
 <ol type="A"><li>Wet pipe</li><li>Preaction</li><li>Deluge</li><li>Dry pipe</li></ol>
 <details><summary>Show answer</summary><p>B. Preaction pipes fill only after a detector triggers, and water flows only when a head also opens, which limits accidental discharge. Wet pipe (A) is simple and reliable, but a damaged head floods equipment immediately.</p></details>
 </div>

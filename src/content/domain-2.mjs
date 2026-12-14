@@ -5,7 +5,7 @@ export default {
   description: 'Free CISSP master class lesson on Domain 2, Asset Security: classification, data roles, media sanitization, data states, DLP and CASB, plus practice questions.',
   h1: 'CISSP Domain 2: Asset Security',
   intro: `<p class="lead">Domain 2, Asset Security, is 10% of the CISSP exam under the ISC2 exam outline in effect for 2026. It covers how you classify information and assets, who owns and looks after them, how data moves through its lifecycle, how media gets sanitized at the end, and which controls protect data at rest, in transit and in use.</p>
-<p>It’s one of the smaller domains, and that tempts people to skim it. Don’t. Domain 2 vocabulary shows up all over the exam, and the questions here are very precise about roles and methods. Most lost points come from mixing up two similar terms: owner and custodian, clearing and purging, scoping and tailoring, pseudonymized and anonymized.</p>`,
+<p>It’s one of the smaller domains, which tempts people to skim it, but Domain 2 vocabulary shows up all over the exam, and the questions here are very precise about roles and methods. Most lost points come from mixing up two similar terms: owner and custodian, clearing and purging, scoping and tailoring, pseudonymized and anonymized.</p>`,
 
   tabs: [
     {
@@ -71,7 +71,7 @@ export default {
 <h2>What is the difference between marking, labeling and handling?</h2>
 <p>Marking is the human readable classification you can see, such as a banner at the top and bottom of a document or a sticker on a backup tape. Labeling, in the stricter NIST sense, is the classification attached to data in a form systems can read, such as a metadata tag or the security label a mandatory access control system checks. Many organizations use the two words loosely, so read the question for clues about whether a person or a system consumes it.</p>
 <p>Handling requirements are the rules that follow from the level. They spell out who may access the asset, how it’s stored (locked cabinet, encrypted volume, safe), how it’s transported (sealed courier, encrypted channel), whether it may be printed or emailed, and how it’s destroyed.</p>
-<p>Two rules come up often. First, media holding mixed data is marked and handled at the highest classification on it. Second, unmarked media should be treated as sensitive until someone identifies what’s on it. The worst handling failures usually aren’t clever attacks. They’re a backup tape shipped by regular post or a spreadsheet emailed to a personal account.</p>
+<p>Two rules come up often. First, media holding mixed data is marked and handled at the highest classification on it. Second, unmarked media should be treated as sensitive until someone identifies what’s on it. The worst handling failures tend to be mundane, like a backup tape shipped by regular post or a spreadsheet emailed to a personal account.</p>
 
 <h2>How do asset inventory and asset management work?</h2>
 <p>You can’t protect what you don’t know you have, so the asset inventory comes before almost every other control. An inventory lists each asset, its owner, its location, its classification and its value.</p>
@@ -128,7 +128,7 @@ export default {
 <thead><tr><th>Category</th><th>What it protects against</th><th>Example methods</th><th>Media reusable?</th></tr></thead>
 <tbody>
 <tr><td>Clear</td><td>Simple recovery with standard tools and file recovery software</td><td>Overwriting user addressable storage, factory reset on simple devices</td><td>Yes</td></tr>
-<tr><td>Purge</td><td>Recovery even with state of the art laboratory techniques</td><td>Degaussing magnetic media, firmware sanitize or secure erase commands, cryptographic erase</td><td>Usually yes, though degaussing usually ruins a hard drive, and many degaussers can’t handle modern high-density drives, so verify the result</td></tr>
+<tr><td>Purge</td><td>Recovery even with state of the art laboratory techniques</td><td>Degaussing magnetic media, firmware sanitize or secure erase commands, cryptographic erase</td><td>Usually yes, though degaussing generally ruins a hard drive, and many degaussers can’t handle modern high-density drives, so verify the result</td></tr>
 <tr><td>Destroy</td><td>All recovery, because the media no longer exists in usable form</td><td>Shredding, disintegrating, pulverizing, melting, incinerating</td><td>No</td></tr>
 </tbody>
 </table>

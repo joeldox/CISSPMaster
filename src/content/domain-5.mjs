@@ -27,7 +27,7 @@ export default {
 </table>
 
 <h2>How hard is Domain 5?</h2>
-<p>It’s moderate, and more memorization heavy than Domains 1 or 7. You need exact recall on biometric error types, the steps of Kerberos, protocol ports and the rules behind each access control model. The scenario questions aren’t usually deep, but the answer choices are built to punish anyone who mixes up similar terms. If you can explain why OAuth isn’t an authentication protocol and why rule-based isn’t the same as role-based, you’re ahead of most candidates.</p>
+<p>It’s moderate, and more memorization-heavy than Domains 1 or 7. You need exact recall on biometric error types, the steps of Kerberos, protocol ports and the rules behind each access control model. The scenario questions aren’t usually deep, but the answer choices are built to punish anyone who mixes up similar terms. If you can explain why OAuth isn’t an authentication protocol and why rule-based isn’t the same as role-based, you’re ahead of most candidates.</p>
 
 <h2>How should you study this domain?</h2>
 <ol>
@@ -44,7 +44,7 @@ export default {
       html: `
 <h2>What is the difference between identification, authentication, authorization and accounting?</h2>
 <p>Identification is claiming an identity, authentication is proving it, authorization is deciding what that identity may do, and accounting is recording what it actually did. Typing a username is identification. Entering the password is authentication. The file server checking an access control list is authorization. The log entry showing you opened the payroll file at 9:14 is accounting.</p>
-<p>The outline calls this AAA (authentication, authorization and accounting). You’ll also see accountability used in place of accounting. It needs unique identities. Shared accounts like a team login called “admin” break it, because the logs can’t tell you which person did what. That’s why ISC2 answers almost always favor individual accounts over shared ones, even for administrators.</p>
+<p>The outline calls this AAA (authentication, authorization and accounting). You’ll also see accountability used in place of accounting. Accountability needs unique identities. Shared accounts like a team login called “admin” break it, because the logs can’t tell you which person did what. That’s why ISC2 answers almost always favor individual accounts over shared ones, even for administrators.</p>
 <p>Groups and roles sit on top of identities. A group is a collection of users that receives the same permissions. A role is defined by a job function, such as accounts payable clerk, and carries the permissions that job needs. Assigning rights to groups or roles instead of individuals makes reviews and changes far easier.</p>
 
 <h2>What are the authentication factor types?</h2>
@@ -101,7 +101,7 @@ export default {
 <p>Single sign-on (SSO) lets a user authenticate once and reach many systems inside one organization. Federated identity management (FIM) extends that trust across organizational boundaries, so a user authenticated by one organization can use services run by another.</p>
 <p>In a federation, the identity provider (IdP) authenticates the user and vouches for them. The service provider, also called the relying party, trusts the IdP’s assertion instead of keeping its own password for that user. The trust is set up ahead of time through exchanged metadata and signing certificates.</p>
 <p>Objective 5.3 asks about deployment models. An on-premises federation uses an IdP the organization runs itself, often tied to its own directory. A cloud model uses identity as a service (IDaaS) from a third party. A hybrid model keeps the authoritative directory on premises and synchronizes identities to a cloud IdP, which is how many companies connect an internal directory to software as a service apps. With a third-party IdP, due diligence on the provider matters, because its outage or breach affects every connected app.</p>
-<p>The weakness of SSO and federation is the same as its strength. One stolen credential opens everything, so MFA at the IdP is close to mandatory. Just-in-time (JIT) provisioning is a related idea in federation: the service provider creates a local account automatically the first time a federated user signs in, using attributes from the assertion.</p>
+<p>The convenience of SSO and federation is also their weakness. One stolen credential opens every connected app, so MFA at the IdP is close to mandatory. Just-in-time (JIT) provisioning is a related idea in federation: the service provider creates a local account automatically the first time a federated user signs in, using attributes from the assertion.</p>
 
 <h2>What is the difference between SAML, OAuth and OpenID Connect?</h2>
 <p>Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) handle authentication. Open Authorization (OAuth) handles authorization. That single sentence answers a large share of the exam questions on this topic.</p>
@@ -184,7 +184,7 @@ export default {
 
 <h2>How does ISC2 frame identity and access questions?</h2>
 <p>Many Domain 5 questions describe a business need and ask which model, protocol or control fits. Look for the clue word. “Labels” or “clearance” means MAC. “Owner decides” means DAC. “Job function” means RBAC. “Time of day, location and device” points to ABAC or risk-based control. “Third-party app needs access to user data” means OAuth. “Enterprise web SSO with XML” means SAML.</p>
-<p>Lifecycle questions lean on management judgment. When a user changes jobs, the best answer removes old access as part of the transfer, not months later. When an employee is fired, access goes away before or at the moment they’re told. When an auditor finds excess access, the best long-term answer is a regular review process owned by managers or data owners. Deleting the accounts the auditor found only fixes today’s list. And when a question asks what makes accountability possible, unique user IDs come before logging, because logs are useless if you can’t tie them to a person.</p>
+<p>Lifecycle questions lean on management judgment. When a user changes jobs, the best answer removes old access as part of the transfer, not months later. Access for a fired employee goes away before or at the moment they’re told. If an auditor finds excess access, the best long-term answer is a regular review process owned by managers or data owners. Deleting the accounts the auditor found only fixes today’s list. For a question about what makes accountability possible, unique user IDs come before logging, because logs are useless if you can’t tie them to a person.</p>
 
 <h2>Which Domain 5 facts need exact memorization?</h2>
 <ul>

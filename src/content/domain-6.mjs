@@ -30,7 +30,7 @@ export default {
 
 <h2>How should you study this domain?</h2>
 <ol>
-<li>Build a one page comparison of every test type in the Key Concepts tab: what it finds, who runs it and when you’d pick it.</li>
+<li>Build a one-page comparison of every test type in the Key Concepts tab: what it finds, who runs it and when you’d pick it.</li>
 <li>Memorize the SOC 1, SOC 2 and SOC 3 table and the Type I versus Type II split.</li>
 <li>Learn the pen test phases and the rule that written authorization comes before anything else.</li>
 <li>Work the 15 practice questions and read every explanation.</li>
@@ -163,7 +163,7 @@ export default {
 </tbody>
 </table>
 <p>The difference between a key performance indicator (KPI) and a key risk indicator (KRI) is direction. A KPI looks back and measures how well a process is performing against its goal, such as 97% of critical patches applied within 14 days. A KRI looks forward and warns that risk is rising toward the organization’s risk appetite, such as a growing count of internet-facing systems with known critical vulnerabilities.</p>
-<p>For backups, a successful job log isn’t proof. The only real verification is restoring data and checking that it’s complete and usable.</p>
+<p>For backups, a job log that says “completed” only shows the copy ran. Verification means restoring data, for example a sample of files or a whole database to a test server, and checking that it’s complete and usable.</p>
 
 <h2>What happens after testing finds a problem?</h2>
 <p>Findings go into a report, the report drives remediation and anything that can’t be fixed goes through a formal exception process. A good report has an executive summary in business language for leadership and a technical section with evidence, affected systems, severity and specific fixes for the people doing the work. Keep reports confidential, since a pen test report is a map of how to break in.</p>
@@ -178,10 +178,10 @@ export default {
 <tbody>
 <tr><td>SOC 1</td><td>Controls relevant to customers’ financial reporting</td><td>Customers and their financial auditors</td><td>Detailed, restricted use</td></tr>
 <tr><td>SOC 2</td><td>Trust Services Criteria: security, availability, processing integrity, confidentiality and privacy</td><td>Customers, prospects and regulators, usually under NDA</td><td>Detailed, includes tests and results, restricted use</td></tr>
-<tr><td>SOC 3</td><td>The same Trust Services Criteria as SOC 2</td><td>Anyone, it’s for general use</td><td>Short summary with the auditor’s opinion, no detailed test results</td></tr>
+<tr><td>SOC 3</td><td>The same Trust Services Criteria as SOC 2</td><td>Anyone (general use)</td><td>Short summary with the auditor’s opinion, no detailed test results</td></tr>
 </tbody>
 </table>
-<p>SOC 1 and SOC 2 each come in two types. A Type I report gives an opinion on the design of controls at a single point in time. A Type II report covers both design and operating effectiveness over a period, commonly 6 to 12 months, and includes the auditor’s tests of whether controls actually ran. If a question asks how a customer can confirm a cloud provider’s security controls have worked over time, the answer is a SOC 2 Type II. Security only, not finance, so it isn’t SOC 1. Detailed, so it isn’t SOC 3. Over time, so it isn’t Type I.</p>
+<p>SOC 1 and SOC 2 each come in two types. A Type I report gives an opinion on the design of controls at a single point in time. A Type II report covers both design and operating effectiveness over a period, commonly 6 to 12 months, and includes the auditor’s tests of whether controls actually ran. If a question asks how a customer can confirm a cloud provider’s security controls have worked over time, the answer is a SOC 2 Type II. The question is about security rather than financial reporting, which rules out SOC 1, it wants detail, which rules out SOC 3, and it asks about a period of time, which rules out Type I.</p>
 
 <h2>Who does what in a security audit, and why must auditors be independent?</h2>
 <p>Auditors must be independent because an audit is only worth something if the person giving the opinion has no stake in the outcome. An auditor who reports to the manager whose controls are being reviewed, or who designed those controls, can’t give an objective opinion, and outsiders won’t trust it.</p>

@@ -24,7 +24,7 @@ export default {
 <h2>What are the red flags in a CISSP course?</h2>
 <p>Some warning signs show up again and again. Any one of them is a reason to look elsewhere or at least ask questions before you commit.</p>
 <ul>
-<li>The course still refers to an older exam outline, or doesn’t say which outline it follows at all. Domain names and weights changed in the 2024 update, and old material can teach you topics in the wrong proportions.</li>
+<li>The course still refers to an older exam outline, or doesn’t say which outline it follows at all. Domain weights shifted in the 2024 update and change again in April 2027, and old material can teach you topics in the wrong proportions.</li>
 <li>There are no practice questions, or only a handful with no explanations.</li>
 <li>It promises you’ll pass. Nobody can guarantee that. Some paid providers offer a retake policy or a second class if you fail, which is a different and reasonable thing. A flat promise that you will pass is marketing, not teaching.</li>
 <li>It claims to have “real exam questions” or leaked content. Using that material breaks the ISC2 candidate agreement and can cost you the certification. Walk away.</li>

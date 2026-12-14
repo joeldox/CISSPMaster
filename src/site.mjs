@@ -4,21 +4,30 @@ export const SITE = {
   url: 'https://cisspmaster.com',
   // Keep true until the site is ready to launch. Flips robots meta and robots.txt.
   noindex: true,
-  updated: '2026-12-11',
+  updated: '2026-12-14',
   updatedLabel: 'December 2026',
 };
 
-// Domain names and weights from the ISC2 CISSP exam outline effective April 15, 2024.
-// Verify against isc2.org before launch.
+// Domain names and weights from the ISC2 CISSP exam outline effective April 15, 2024
+// (checked on isc2.org, December 2026). w2027 and name2027 are from the outline that
+// takes effect April 15, 2027, as published by ISC2 on November 24, 2026.
+export const OUTLINE = {
+  current: 'April 15, 2024',
+  next: 'April 15, 2027',
+  lastDay: 'April 14, 2027',
+  url: 'https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline',
+  news: 'https://www.isc2.org/insights/2026/11/cissp-exam-outline-update',
+};
+
 export const DOMAINS = [
-  { n: 1, weight: 16, slug: 'domain-1-security-and-risk-management', name: 'Security and Risk Management', short: 'Security & Risk Management', ready: true },
-  { n: 2, weight: 10, slug: 'domain-2-asset-security', name: 'Asset Security', short: 'Asset Security', ready: false },
-  { n: 3, weight: 13, slug: 'domain-3-security-architecture-and-engineering', name: 'Security Architecture and Engineering', short: 'Architecture & Engineering', ready: false },
-  { n: 4, weight: 13, slug: 'domain-4-communication-and-network-security', name: 'Communication and Network Security', short: 'Network Security', ready: false },
-  { n: 5, weight: 13, slug: 'domain-5-identity-and-access-management', name: 'Identity and Access Management (IAM)', short: 'Identity & Access', ready: false },
-  { n: 6, weight: 12, slug: 'domain-6-security-assessment-and-testing', name: 'Security Assessment and Testing', short: 'Assessment & Testing', ready: false },
-  { n: 7, weight: 13, slug: 'domain-7-security-operations', name: 'Security Operations', short: 'Security Operations', ready: false },
-  { n: 8, weight: 10, slug: 'domain-8-software-development-security', name: 'Software Development Security', short: 'Software Dev Security', ready: false },
+  { n: 1, weight: 16, w2027: 13.6, name2027: 'Security Governance and Risk Management', slug: 'domain-1-security-and-risk-management', name: 'Security and Risk Management', short: 'Security & Risk Management', ready: true },
+  { n: 2, weight: 10, w2027: 12, slug: 'domain-2-asset-security', name: 'Asset Security', short: 'Asset Security', ready: false },
+  { n: 3, weight: 13, w2027: 12.8, slug: 'domain-3-security-architecture-and-engineering', name: 'Security Architecture and Engineering', short: 'Architecture & Engineering', ready: false },
+  { n: 4, weight: 13, w2027: 12.8, slug: 'domain-4-communication-and-network-security', name: 'Communication and Network Security', short: 'Network Security', ready: false },
+  { n: 5, weight: 13, w2027: 13.6, slug: 'domain-5-identity-and-access-management', name: 'Identity and Access Management (IAM)', short: 'Identity & Access', ready: false },
+  { n: 6, weight: 12, w2027: 11.2, slug: 'domain-6-security-assessment-and-testing', name: 'Security Assessment and Testing', short: 'Assessment & Testing', ready: false },
+  { n: 7, weight: 13, w2027: 12.8, slug: 'domain-7-security-operations', name: 'Security Operations', short: 'Security Operations', ready: false },
+  { n: 8, weight: 10, w2027: 11.2, slug: 'domain-8-software-development-security', name: 'Software Development Security', short: 'Software Dev Security', ready: false },
 ];
 
 // Training providers a visitor can choose to share their details with on the request form.
@@ -47,7 +56,7 @@ export const SOURCES = {
     ['EU General Data Protection Regulation (official text)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
   ],
   2: [
-    ['NIST SP 800-88, Guidelines for Media Sanitization', 'https://csrc.nist.gov/pubs/sp/800/88/r1/final'],
+    ['NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization', 'https://csrc.nist.gov/pubs/sp/800/88/r2/final'],
     ['FIPS 199, Security Categorization', 'https://csrc.nist.gov/pubs/fips/199/final'],
     ['EU General Data Protection Regulation (official text)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
   ],
@@ -64,7 +73,7 @@ export const SOURCES = {
     ['NIST SP 800-207, Zero Trust Architecture', 'https://csrc.nist.gov/pubs/sp/800/207/final'],
   ],
   5: [
-    ['NIST SP 800-63, Digital Identity Guidelines', 'https://pages.nist.gov/800-63-3/'],
+    ['NIST SP 800-63-4, Digital Identity Guidelines', 'https://pages.nist.gov/800-63-4/'],
     ['RFC 6749, OAuth 2.0', 'https://www.rfc-editor.org/rfc/rfc6749'],
     ['OpenID Connect Core 1.0', 'https://openid.net/specs/openid-connect-core-1_0.html'],
     ['RFC 4120, Kerberos V5', 'https://www.rfc-editor.org/rfc/rfc4120'],

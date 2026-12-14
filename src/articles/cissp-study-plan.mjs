@@ -26,6 +26,7 @@ export default {
 <tr><td>8. Software Development Security</td><td>10%</td><td>1</td></tr>
 </tbody>
 </table>
+<p>Those weights apply to exams taken through April 14, 2027. If you’re booking for April 15, 2027 or later, ISC2’s new outline evens them out: Domain 1 drops to 13.6%, Domain 2 rises to 12% and Domain 8 to 11.2%. The plan still works, but give Asset Security and Software Development Security a little more time. The full comparison is on the <a href="/#outline-2027">course home page</a>.</p>
 <p>Domain 3 gets two weeks even though it’s weighted the same as Domains 4, 5 and 7. It packs in security models, design principles, cryptography and physical security, and cryptography alone trips up a lot of people.</p>
 
 <h2>What does a 12 week CISSP study plan look like?</h2>
@@ -92,7 +93,7 @@ export default {
 </ol>
 
 <h2>What are the best exam day tips?</h2>
-<p>The English exam is computerized adaptive testing with 100 to 150 questions over three hours, and you need 700 out of 1000 to pass. Because it’s adaptive, you answer one question at a time and can’t go back to change earlier answers. Read each question once carefully, pick the best answer and move on.</p>
+<p>Every CISSP exam is computerized adaptive testing with 100 to 150 questions over three hours, and you need 700 out of 1000 to pass. Because it’s adaptive, you answer one question at a time and can’t go back to change earlier answers. Read each question once carefully, pick the best answer and move on.</p>
 <ul>
 <li>Look for qualifiers like first, best, most and least. They usually decide the answer.</li>
 <li>When two answers both look right, choose the one a security manager would do, which often means assessing risk or following policy before taking a technical action.</li>

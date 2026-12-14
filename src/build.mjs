@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, DOMAINS, GUIDES, SOURCES } from './site.mjs';
+import { SITE, DOMAINS, GUIDES, SOURCES, OUTLINE } from './site.mjs';
 import { layout, esc } from './layout.mjs';
 import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody } from './pages.mjs';
 
@@ -110,7 +110,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
     <h2>Domain ${d.n} FAQ</h2>
     ${faqHtml(c.faq)}
   </section>
-  <p class="updated">Last updated ${SITE.updatedLabel}. Based on the ISC2 CISSP exam outline effective April 15, 2024. ${c.tabs[3].html.match(/class="question"/g)?.length || 0} practice questions on this page.</p>
+  <p class="updated">Last updated ${SITE.updatedLabel}. Based on the ISC2 CISSP exam outline effective April 15, 2024, in use through April 14, 2027. Under the <a href="${OUTLINE.news}" target="_blank" rel="noopener">new outline starting April 15, 2027</a>, ${d.name2027 ? `this domain is renamed ${esc(d.name2027)} and` : 'this domain'} weighs ${d.w2027}%. ${c.tabs[3].html.match(/class="question"/g)?.length || 0} practice questions on this page.</p>
   ${pager}
 </article>`;
 
@@ -247,10 +247,10 @@ out('robots.txt', SITE.noindex
 
 out('llms.txt', `# ${SITE.name}
 
-> A free, independent CISSP master class. Plain language lessons, practice questions and cheat sheets for all eight domains of the ISC2 CISSP exam outline effective April 15, 2024. Not affiliated with ISC2.
+> A free, independent CISSP master class. Plain language lessons, practice questions and cheat sheets for all eight domains of the ISC2 CISSP exam outline effective April 15, 2024, which ISC2 uses through April 14, 2027. A new outline with updated domain weights takes effect April 15, 2027. Not affiliated with ISC2.
 
 ## Course
-${DOMAINS.filter((d) => d.ready).map((d) => `- [Domain ${d.n}: ${d.name}](${SITE.url}/${d.slug}/): ${d.weight}% of the CISSP exam`).join('\n')}
+${DOMAINS.filter((d) => d.ready).map((d) => `- [Domain ${d.n}: ${d.name}](${SITE.url}/${d.slug}/): ${d.weight}% of the CISSP exam (${d.w2027}% from April 15, 2027)`).join('\n')}
 
 ## Guides
 ${articles.map((a) => `- [${a.h1}](${SITE.url}/${a.slug}/): ${a.description}`).join('\n')}

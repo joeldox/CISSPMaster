@@ -1,20 +1,21 @@
 // Home page and the request-training page.
-import { SITE, DOMAINS, VENDORS, GUIDES } from './site.mjs';
+import { SITE, DOMAINS, VENDORS, GUIDES, OUTLINE } from './site.mjs';
 import { esc } from './layout.mjs';
 
 export const homeFaq = [
   { q: 'What is a CISSP masterclass?', a: 'A CISSP masterclass is a structured course that teaches all eight domains of the ISC2 CISSP exam, usually with practice questions and exam strategy. This one is free and text based, so you read the lessons at your own pace instead of watching videos.' },
   { q: 'Is this CISSP masterclass really free?', a: 'Yes. Every lesson, practice question and cheat sheet on CISSP Master is free to read, with no signup or login. If you want live instruction, you can ask for training options, but you never need to.' },
   { q: 'How long does it take to study for the CISSP?', a: 'Most self study candidates spend two to four months, often 10 to 15 hours a week. People with broad security experience across several domains tend to need less time than specialists.' },
-  { q: 'How many questions are on the CISSP exam?', a: 'The English CISSP exam is computerized adaptive testing (CAT) with 100 to 150 questions over three hours. You need a scaled score of 700 out of 1000 to pass.' },
-  { q: 'How much does the CISSP exam cost?', a: 'ISC2 lists the CISSP exam at $749 in the United States as of 2026. Prices differ by region, so confirm the current fee on isc2.org before you book.' },
-  { q: 'Do I need work experience to take the CISSP?', a: 'You can sit the exam without it, but to become certified you need five years of cumulative paid work in two or more of the eight domains. A four year degree or an approved credential can count for one year. Passing without the experience makes you an Associate of ISC2 while you earn it.' },
+  { q: 'How many questions are on the CISSP exam?', a: 'The CISSP exam uses computerized adaptive testing (CAT) in every language, with 100 to 150 questions over three hours. You need a scaled score of 700 out of 1000 to pass.' },
+  { q: 'How much does the CISSP exam cost?', a: 'The US price for a single CISSP exam attempt has been $749. Prices differ by region and ISC2 can change them, so confirm the fee in the ISC2 checkout before you book.' },
+  { q: 'Do I need work experience to take the CISSP?', a: 'You can sit the exam without it, but to become certified you need five years of cumulative full-time work in two or more of the eight domains. A relevant bachelor’s or master’s degree, or a credential on the ISC2 approved list, can count for one year. Passing without the experience makes you an Associate of ISC2 while you earn it.' },
+  { q: 'Is the CISSP exam outline changing in 2027?', a: 'Yes. A new ISC2 CISSP exam outline takes effect on April 15, 2027. It keeps eight domains but changes the weights and renames Domain 1 to Security Governance and Risk Management. Study the current outline if you test before April 15, 2027.' },
   { q: 'Is CISSP Master affiliated with ISC2?', a: 'No. CISSP Master is an independent study resource. It isn’t affiliated with or endorsed by ISC2 or any training company.' },
 ];
 
 export function homeBody() {
   const cards = DOMAINS.map((d) => {
-    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam</span>${d.ready ? '<span class="card-go"><span>Start lesson</span></span>' : '<span class="card-soon">Coming soon</span>'}`;
+    const inner = `<span class="card-num">Domain ${d.n}</span><span class="card-title">${esc(d.name)}</span><span class="card-weight">${d.weight}% of the exam<br><small>${d.w2027}% from April 2027</small></span>${d.ready ? '<span class="card-go"><span>Start lesson</span></span>' : '<span class="card-soon">Coming soon</span>'}`;
     return d.ready ? `<a class="card" href="/${d.slug}/">${inner}</a>` : `<div class="card is-soon">${inner}</div>`;
   }).join('');
 
@@ -41,7 +42,7 @@ export function homeBody() {
   <div class="section-head">
   <p class="eyebrow">The course</p>
   <h2>What does the CISSP masterclass cover?</h2>
-  <p>The course follows the eight domains in the ISC2 CISSP exam outline effective April 15, 2024. The percentage on each card is that domain’s share of the exam, so you can see where the points are.</p>
+  <p>The course follows the eight domains in the ISC2 CISSP exam outline effective April 15, 2024, which ISC2 uses for every exam through April 14, 2027. The percentage on each card is that domain’s share of the exam, so you can see where the points are. The smaller figure is its weight under the new outline that starts April 15, 2027.</p>
   </div>
   <div class="cards">${cards}</div>
 </section>
@@ -84,15 +85,29 @@ export function homeBody() {
   <p>The Certified Information Systems Security Professional (CISSP) exam from ISC2 is a three hour adaptive test. Here are the basics.</p>
   <table>
     <tbody>
-      <tr><th>Format</th><td>Computerized adaptive testing (CAT) in English</td></tr>
+      <tr><th>Format</th><td>Computerized adaptive testing (CAT) in every language</td></tr>
+      <tr><th>Question types</th><td>Multiple choice and advanced item types</td></tr>
       <tr><th>Questions</th><td>100 to 150</td></tr>
       <tr><th>Time</th><td>3 hours</td></tr>
       <tr><th>Passing score</th><td>700 out of 1000</td></tr>
-      <tr><th>Exam fee (US)</th><td>$749</td></tr>
-      <tr><th>Experience to certify</th><td>5 years paid work in 2 or more domains (1 year can be waived)</td></tr>
+      <tr><th>Exam fee (US)</th><td>$749 (confirm at checkout)</td></tr>
+      <tr><th>Experience to certify</th><td>5 years full-time work in 2 or more domains (1 year can be waived)</td></tr>
+      <tr><th>Outline in use</th><td>April 15, 2024 version until April 14, 2027</td></tr>
     </tbody>
   </table>
   <p>Source: <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">ISC2 CISSP certification page</a>. ISC2 updates the exam every few years, so check there before you book.</p>
+</section>
+
+<section id="outline-2027">
+  <h2>Is the CISSP exam changing in 2027?</h2>
+  <p>Yes. ISC2 <a href="${OUTLINE.news}" target="_blank" rel="noopener">announced on November 24, 2026</a> that a new CISSP exam outline takes effect on April 15, 2027. There are still eight domains. Domain 1 is renamed Security Governance and Risk Management and drops in weight, while Asset Security and Software Development Security grow. If you sit the exam before April 15, 2027, study the current outline. If you sit it on or after that date, use the new one.</p>
+  <table>
+    <thead><tr><th>Domain</th><th>Until April 14, 2027</th><th>From April 15, 2027</th></tr></thead>
+    <tbody>
+${DOMAINS.map((d) => `      <tr><td>${d.n}. ${esc(d.name)}${d.name2027 ? `<br><small>Renamed ${esc(d.name2027)}</small>` : ''}</td><td>${d.weight}%</td><td>${d.w2027}%</td></tr>`).join('\n')}
+    </tbody>
+  </table>
+  <p>ISC2 says the update mostly refines wording and adds named technologies to topics the exam already covers. Examples include AI ethics and adversarial AI, post-quantum cryptography, operational technology, cloud-native application protection platforms (CNAPP), SOAR, EDR and XDR, immutable backups, the NIST Secure Software Development Framework and memory-safe languages. The security principles behind them don’t change, and that’s what this course teaches. We’ll add the new named topics to each domain before the switch.</p>
 </section>
 
 <section id="guides">

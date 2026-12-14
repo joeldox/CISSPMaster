@@ -14,7 +14,7 @@ export default {
 <h2>What should a CISSP masterclass cover?</h2>
 <p>A good course covers three things, and it should be obvious within a few minutes of looking at it.</p>
 <h3>All eight domains of the current outline</h3>
-<p>The exam outline in effect for 2026 took effect on April 15, 2024. It has eight domains with different weights, from Security and Risk Management at 16% down to Asset Security and Software Development Security at 10% each. A course should cover all eight and give heavier domains more space. Skipping or skimming a domain because it’s “dry” is a real problem, since every domain shows up on your exam.</p>
+<p>The exam outline in effect for 2026 took effect on April 15, 2024. It has eight domains with different weights, from Security and Risk Management at 16% down to Asset Security and Software Development Security at 10% each. ISC2 uses that outline through April 14, 2027. A new outline starts on April 15, 2027, with the same eight domains, new weights and a new name for Domain 1, so a good course should tell you which one it teaches and how it handles the switch. A course should cover all eight and give heavier domains more space. Skipping or skimming a domain because it’s “dry” is a real problem, since every domain shows up on your exam.</p>
 <h3>The manager mindset</h3>
 <p>The CISSP isn’t a technical configuration exam. Most questions describe a business situation and ask what a security leader should do first or what matters most. A course that only teaches facts will leave you knowing the material and still picking wrong answers. Look for lessons that explain why management would choose one option over another, especially around risk, governance and business continuity. Our <a href="/domain-1-security-and-risk-management/">Domain 1 lesson</a> is built around this idea because Domain 1 sets the tone for the whole exam.</p>
 <h3>Practice questions with explanations</h3>
@@ -43,7 +43,7 @@ export default {
 <table>
 <thead><tr><th>Question to ask</th><th>Good sign</th><th>Warning sign</th></tr></thead>
 <tbody>
-<tr><td>Which exam outline does it follow?</td><td>Names the outline effective April 15, 2024</td><td>Doesn’t say, or cites an older version</td></tr>
+<tr><td>Which exam outline does it follow?</td><td>Names the outline that matches your exam date (April 2024, or April 2027 if you test after the switch)</td><td>Doesn’t say, or cites an older version</td></tr>
 <tr><td>Does it cover all eight domains?</td><td>Every domain has its own lessons, scaled to its weight</td><td>Some domains are missing or squeezed into a page</td></tr>
 <tr><td>Does it teach the manager mindset?</td><td>Explains why a leader would choose one answer over another</td><td>Lists facts and acronyms with no context</td></tr>
 <tr><td>Are there practice questions?</td><td>Lots of scenario questions with full explanations</td><td>Few questions, or answers with no reasoning</td></tr>
@@ -67,7 +67,7 @@ export default {
     { q: 'Is a CISSP masterclass worth the money?', a: 'It’s worth it if it covers all eight domains of the current outline, teaches the manager mindset and includes lots of practice questions with explanations. If it misses those, the price doesn’t matter. Start with a free course and pay only for gaps you can name.' },
     { q: 'Can a CISSP course guarantee I’ll pass?', a: 'No. Nobody can promise you’ll pass the exam. Some providers offer a retake class or support if you fail, which is fine, but a flat pass guarantee is a red flag.' },
     { q: 'Are free CISSP courses any good?', a: 'Some are very good. The exam content is public, so a free course written against the current ISC2 outline can teach it well. Check it against the same checklist you’d use for a paid course.' },
-    { q: 'How do I know if a CISSP course is up to date?', a: 'It should name the exam outline that took effect on April 15, 2024 and show a recent update date. If it uses old domain names or weights, the material is out of date.' },
+    { q: 'How do I know if a CISSP course is up to date?', a: 'It should name the exam outline it follows and show a recent update date. The April 15, 2024 outline applies through April 14, 2027, and a new one starts April 15, 2027. If it uses old domain names or weights, the material is out of date.' },
     { q: 'Is CISSP Master an official ISC2 course?', a: 'No. CISSP Master is an independent free course and isn’t affiliated with or endorsed by ISC2. Always confirm exam details on isc2.org.' },
   ],
   related: ['cissp-masterclass-vs-bootcamp', 'cissp-study-plan', 'cissp-exam-cost-and-requirements'],

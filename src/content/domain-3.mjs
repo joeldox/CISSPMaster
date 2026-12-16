@@ -20,7 +20,7 @@ export default {
 <tr><td>3.1 Secure design principles</td><td>Threat modeling, least privilege, defense in depth, secure defaults, fail securely, segregation of duties, keep it simple and small, zero trust, privacy by design, shared responsibility and secure access service edge (SASE)</td></tr>
 <tr><td>3.2 Security models</td><td>Bell-LaPadula, Biba, the star properties, Clark-Wilson, Brewer-Nash and the abstract models behind them</td></tr>
 <tr><td>3.3 Controls from system requirements</td><td>Choosing and evaluating controls, including Common Criteria and evaluation assurance levels</td></tr>
-<tr><td>3.4 Security capabilities of systems</td><td>Memory protection, the Trusted Platform Module (TPM), hardware security modules (HSM) and built-in encryption</td></tr>
+<tr><td>3.4 Security capabilities of systems</td><td>Memory protection, the Trusted Platform Module (TPM) and encryption and decryption. Hardware security modules (HSM) are added in the 2027 outline.</td></tr>
 <tr><td>3.5 Vulnerabilities of architectures</td><td>Weak points in clients, servers, databases, crypto systems, industrial control systems, cloud, IoT, containers, serverless, embedded, edge and virtualized systems</td></tr>
 <tr><td>3.6 Cryptographic solutions</td><td>Symmetric, asymmetric, elliptic curve and quantum methods, PKI, key management, digital signatures, certificates and hashing</td></tr>
 <tr><td>3.7 Cryptanalytic attacks</td><td>Brute force, known and chosen plaintext or ciphertext, side-channel, fault injection, timing, man in the middle, pass the hash, Kerberos attacks and ransomware</td></tr>
@@ -62,7 +62,7 @@ export default {
 </ul>
 
 <h2>How do Bell-LaPadula, Biba and the other security models work?</h2>
-<p>Security models are formal rule sets that describe how a system should control access. Bell-LaPadula protects confidentiality and Biba protects integrity, and most exam questions come down to knowing which is which and what each rule blocks. The outline’s “Star Model” refers to the star (*) properties in these models.</p>
+<p>Security models are formal rule sets that describe how a system should control access. Bell-LaPadula protects confidentiality and Biba protects integrity, and most exam questions come down to knowing which is which and what each rule blocks. ISC2 doesn’t define the outline’s “Star Model,” but it most likely refers to the star (*) properties in these models.</p>
 <table>
 <thead><tr><th>Model</th><th>Goal</th><th>Key rules</th></tr></thead>
 <tbody>

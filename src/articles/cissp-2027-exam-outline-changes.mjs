@@ -32,7 +32,7 @@ export default {
 <tr><td>8. Software Development Security</td><td>10%</td><td>11.2%</td><td>Up 1.2 points</td></tr>
 </tbody>
 </table>
-<p>The big story is flattening. Under the current outline the spread runs from 10% to 16%. Under the new one it runs from 11.2% to 13.6%, and Domain 1 now shares the top spot with Identity and Access Management. Asset Security and Software Development Security, which used to be the easy domains to skim, now carry more weight than Security Assessment and Testing did before.</p>
+<p>The big story is flattening. Under the current outline the spread runs from 10% to 16%. Under the new one it runs from 11.2% to 13.6%, and Domain 1 now shares the top spot with Identity and Access Management. Asset Security and Software Development Security, which used to be the easy domains to skim, now match or come close to the 12% that Security Assessment and Testing carried before, and Security Assessment and Testing itself drops to 11.2%.</p>
 <p>Don’t over-read small moves. A 0.2 point drop in Domain 3 won’t change how you study it. The 2 point jump in Domain 2 and the 2.4 point drop in Domain 1 are the ones worth adjusting for.</p>
 
 <h2>Why was Domain 1 renamed Security Governance and Risk Management?</h2>
@@ -40,7 +40,7 @@ export default {
 <p>ISC2 also says the updated Domain 1 covers measuring the effectiveness of security awareness, education and training programs, including stakeholder engagement. It names AI ethics, privacy regulations, supply chain reputational risk and risk mitigation strategies as contemporary considerations. The lower weight doesn’t make Domain 1 less important to your pass. Its management mindset shows up in questions across every other domain.</p>
 
 <h2>What does ISC2 say is new in each domain?</h2>
-<p>This is a summary of ISC2’s own announcement. ISC2 is clear that the technologies it names illustrate the breadth of each domain and aren’t an exhaustive list of what you could see. Read the full outline once ISC2’s 2027 PDF is in front of you, because the objective level detail matters more than any summary.</p>
+<p>This is a summary of ISC2’s own announcement. ISC2 is clear that the technologies it names illustrate the breadth of each domain and aren’t an exhaustive list of what you could see. ISC2 has already published the full 2027 outline as a PDF, linked from its <a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener">exam outline page</a>. Read it before you book a date after the switch, because the objective level detail matters more than any summary.</p>
 <table>
 <thead><tr><th>Domain</th><th>What ISC2 says the updated outline adds or clarifies</th></tr></thead>
 <tbody>
@@ -89,7 +89,7 @@ export default {
 <p>That last point is ours, not ISC2’s, but the announcement backs it up. ISC2 tells candidates to focus on the security principles behind the named technologies and how they apply in practice. You don’t need to know how to configure an XDR platform. You need to know when an organization should want one, what risk it treats and who signs off on it. Our guide on <a href="/how-to-think-like-a-manager-cissp/">how to think like a manager for the CISSP</a> walks through that habit.</p>
 
 <h2>How will this CISSP masterclass handle the new outline?</h2>
-<p>The lessons follow the current outline today and show both weights on every domain page. Before the switch we’ll add the newly named topics to the relevant domains, so a single CISSP master class covers you on either side of April 15, 2027. If you’d rather prepare with an instructor led course timed to your exam date, you can <a href="/request-training/">ask CISSP training providers to contact you</a>. For most people, though, a free CISSP masterclass plus honest practice is enough to adjust to a refresh this size.</p>`,
+<p>The lessons follow the current outline today and show both weights on every domain page. Each domain page also ends with a section that teaches the newly named 2027 topics, so a single CISSP master class covers you on either side of April 15, 2027. If you’d rather prepare with an instructor led course timed to your exam date, you can <a href="/request-training/">ask CISSP training providers to contact you</a>. For most people, though, a free CISSP masterclass plus honest practice is enough to adjust to a refresh this size.</p>`,
   faq: [
     { q: 'When does the new CISSP exam outline start?', a: 'The new CISSP exam outline takes effect on April 15, 2027. Exams taken through April 14, 2027 still use the current outline that started on April 15, 2024.' },
     { q: 'What are the new CISSP domain weights for 2027?', a: 'Domain 1 is 13.6%, Domain 2 is 12%, Domain 3 is 12.8%, Domain 4 is 12.8%, Domain 5 is 13.6%, Domain 6 is 11.2%, Domain 7 is 12.8% and Domain 8 is 11.2%. Domain 1 drops the most, and Asset Security and Software Development Security gain the most.' },

@@ -36,7 +36,7 @@ export default {
   5: `<p>Identity and Access Management rises from 13% to 13.6% on April 15, 2027. ISC2 says the update clarifies who is responsible for access across the whole lifecycle (provisioning, controlling, reviewing and revoking access), reinforces the link between authentication and authorization, and reflects contemporary approaches to identity management.</p>
 <p>Nothing here is new to this lesson, but the emphasis tells you where questions will go. Expect scenarios about access that was granted correctly and never removed, reviews that nobody acted on, and systems that authenticate a user well but then grant far more than the role needs. Contemporary approaches include passwordless and phishing-resistant authentication, federation across cloud services, just-in-time privileged access and the identity-centered checks behind zero trust.</p>`,
 
-  6: `<p>Security Assessment and Testing moves from 12% to 11.2% on April 15, 2027. ISC2 says the update mainly refines terminology for the assessment, testing and reporting duties this domain already covers, so no new topics need studying. Keep the outline’s location wording in mind, on premises, cloud and hybrid, since it shapes what an assessor can reach.</p>`,
+  6: `<p>Security Assessment and Testing moves from 12% to 11.2% on April 15, 2027. ISC2 says the update mainly refines terminology for the assessment, testing and reporting duties this domain already covers, so expect few if any new topics. Keep the outline’s location wording in mind, on premises, cloud and hybrid, since it shapes what an assessor can reach.</p>`,
 
   7: `<p>Security Operations moves from 13% to 12.8% on April 15, 2027, and ISC2 names several current tools and recovery practices.</p>
 <table>

@@ -56,6 +56,7 @@ export default {
 <li>Advance and protect the profession.</li>
 </ol>
 <p>So if serving your employer (canon 3) would harm the public (canon 1), canon 1 wins.</p>
+<p>The outline also mentions your organizational code of ethics. Most employers publish their own code of conduct, and security staff should follow it, help write the security parts and report violations through the channels it sets up. Where it conflicts with the ISC2 Code, you’re still bound by the ISC2 canons as a certified member.</p>
 
 <h2>What is the CIA triad?</h2>
 <p>Confidentiality keeps information away from people who shouldn’t see it. Integrity makes sure data isn’t changed without authorization. Availability means systems and data are there when authorized users need them. The exam also adds authenticity (proof that something is genuine) and nonrepudiation (a sender can’t later deny an action, usually backed by digital signatures).</p>
@@ -63,7 +64,7 @@ export default {
 <h2>What does security governance mean on the CISSP?</h2>
 <p>Security governance is how senior leadership sets direction for security and holds people accountable for it. On the exam, security serves the business. A security program exists to protect the organization’s mission, so its priorities follow business priorities.</p>
 <p>Know who does what. Senior management (the board and executives) owns the risk and is ultimately accountable. The chief information security officer (CISO) runs the program and advises leadership. Data owners decide classification and access for their data, and custodians carry out the day to day protection. A security steering committee is how business units and security agree on priorities.</p>
-<p>Governance also comes in layers of planning. A strategic plan covers roughly three to five years, a tactical plan about a year, and operational plans cover the next weeks or months. Control frameworks give the program structure. The ones worth recognizing are ISO/IEC 27001 and 27002, the NIST Cybersecurity Framework (CSF 2.0 added a sixth function, Govern), NIST SP 800-53, COBIT for IT governance and the CIS Critical Security Controls.</p>
+<p>Governance also comes in layers of planning. A strategic plan covers roughly three to five years, a tactical plan about a year, and operational plans cover the next weeks or months. Control frameworks give the program structure. The ones worth recognizing are ISO/IEC 27001 and 27002, the NIST Cybersecurity Framework (CSF 2.0 added a sixth function, Govern), NIST SP 800-53, COBIT for IT governance, SABSA for business-driven security architecture, FedRAMP for authorizing cloud services used by US federal agencies, PCI DSS for card data and the CIS Critical Security Controls.</p>
 
 <h2>What is the difference between due care and due diligence?</h2>
 <p>Due diligence is the research and planning: knowing your risks, assessing vendors, understanding what the law requires. Due care is acting on it: actually putting reasonable controls in place and keeping them running. A common memory trick is “diligence is doing your homework, care is doing the right thing.” Failing at due care is what usually gets an organization found negligent.</p>
@@ -179,7 +180,7 @@ export default {
 <ol>
 <li>Prepare the organization and the system, including roles and risk tolerance.</li>
 <li>Categorize the system by the impact of losing confidentiality, integrity or availability, using FIPS 199.</li>
-<li>Select a baseline of controls from NIST SP 800-53 and tailor it.</li>
+<li>Select a baseline of controls from NIST SP 800-53, using the baselines in SP 800-53B, and tailor it.</li>
 <li>Implement the controls and document how.</li>
 <li>Assess whether the controls work as intended.</li>
 <li>Authorize the system. A senior official accepts the remaining risk and grants an authorization to operate (ATO).</li>

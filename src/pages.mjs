@@ -8,9 +8,9 @@ export const homeFaq = [
   { q: 'How long does it take to study for the CISSP?', a: 'Most self study candidates spend two to four months, often 10 to 15 hours a week. People with broad security experience across several domains tend to need less time than specialists.' },
   { q: 'How many questions are on the CISSP exam?', a: 'The CISSP exam uses computerized adaptive testing (CAT) in every language, with 100 to 150 questions over three hours. You need a scaled score of 700 out of 1000 to pass.' },
   { q: 'How much does the CISSP exam cost?', a: 'The US price for a single CISSP exam attempt has been $749. Prices differ by region and ISC2 can change them, so confirm the fee in the ISC2 checkout before you book.' },
-  { q: 'Do I need work experience to take the CISSP?', a: 'You can sit the exam without it, but to become certified you need five years of cumulative full-time work in two or more of the eight domains. A relevant bachelor’s or master’s degree, or a credential on the ISC2 approved list, can count for one year. Passing without the experience makes you an Associate of ISC2 while you earn it.' },
+  { q: 'Do I need work experience to take the CISSP?', a: 'You can sit the exam without it, but to become certified you need five years of cumulative full-time work in two or more of the eight domains. A relevant bachelor’s or master’s degree, or a credential on the ISC2 approved list, can count for one year. Passing without the experience lets you become an Associate of ISC2 while you earn it.' },
   { q: 'Is the CISSP exam outline changing in 2027?', a: 'Yes. A new ISC2 CISSP exam outline takes effect on April 15, 2027. It keeps eight domains but changes the weights and renames Domain 1 to Security Governance and Risk Management. Study the current outline if you test before April 15, 2027.' },
-  { q: 'Is CISSP Master affiliated with ISC2?', a: 'No. CISSP Master is an independent study resource. It isn’t affiliated with or endorsed by ISC2 or any training company.' },
+  { q: 'Is CISSP Master affiliated with ISC2?', a: 'No. CISSP Master is an independent study resource. It isn’t affiliated with or endorsed by ISC2, and no training company owns it. It may receive a referral fee when you choose to contact a training provider through the site.' },
 ];
 
 export function homeBody() {
@@ -107,7 +107,7 @@ export function homeBody() {
 ${DOMAINS.map((d) => `      <tr><td>${d.n}. ${esc(d.name)}${d.name2027 ? `<br><small>Renamed ${esc(d.name2027)}</small>` : ''}</td><td>${d.weight}%</td><td>${d.w2027}%</td></tr>`).join('\n')}
     </tbody>
   </table>
-  <p>ISC2 says the update mostly refines wording and adds named technologies to topics the exam already covers. Examples include AI ethics and adversarial AI, post-quantum cryptography, operational technology, cloud-native application protection platforms (CNAPP), SOAR, EDR and XDR, immutable backups, the NIST Secure Software Development Framework and memory-safe languages. The security principles behind them don’t change, and that’s what this course teaches. We’ll add the new named topics to each domain before the switch. For a domain by domain breakdown and advice on which outline to study, read our <a href="/cissp-2027-exam-outline-changes/">CISSP 2027 outline changes guide</a>.</p>
+  <p>ISC2 says the update mostly refines wording and adds named technologies to topics the exam already covers. Examples include AI ethics and adversarial AI, post-quantum cryptography, operational technology, cloud-native application protection platforms (CNAPP), SOAR, EDR and XDR, immutable backups, the NIST Secure Software Development Framework and memory-safe languages. The security principles behind them don’t change, and that’s what this course teaches. Each domain page now ends with a short lesson on its newly named topics. For a domain by domain breakdown and advice on which outline to study, read our <a href="/cissp-2027-exam-outline-changes/">CISSP 2027 outline changes guide</a>.</p>
 </section>
 
 <section id="guides">
@@ -230,7 +230,7 @@ export function privacyBody() {
   <p class="updated">Last updated ${SITE.updatedLabel}.</p>
 
   <h2>Who runs this site?</h2>
-  <p>CISSP Master (cisspmaster.com) is an independent, free CISSP study site. It isn’t affiliated with ISC2 or with any training provider. If you have a question about this policy, use the <a href="/contact/">contact form</a>.</p>
+  <p>CISSP Master (cisspmaster.com) is an independent, free CISSP study site. It isn’t affiliated with ISC2, and no training provider owns it, though it may receive a referral fee from providers you choose to contact. If you have a question about this policy, use the <a href="/contact/">contact form</a>.</p>
 
   <h2>What do we collect when you just read the course?</h2>
   <p>Nothing that identifies you. There are no accounts, no analytics tools, no advertising and no tracking cookies, and the site doesn’t set cookies at all. Like any web server, our hosting server keeps standard access logs (IP address, browser type, the page requested and the time) for security and troubleshooting.</p>

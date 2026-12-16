@@ -107,7 +107,7 @@ export default {
 </tbody>
 </table>
 <p>The two modes matter just as much. Transport mode protects the payload and keeps the original IP header, so it’s used host to host. Tunnel mode encrypts the entire original packet and wraps it in a new IP header, so it’s used gateway to gateway in site-to-site VPNs and hides internal addresses. Keys and parameters are negotiated by Internet Key Exchange (IKE) on UDP 500. Each security association (SA) is one-way, so a two-way conversation needs two, and each is identified by a Security Parameter Index (SPI).</p>
-<p>The other secure protocols in 4.1 are simpler. SSH on port 22 replaced Telnet, rlogin and FTP for remote administration and file transfer. SSL is fully deprecated, and TLS 1.0 and 1.1 are deprecated too. TLS 1.3 dropped static RSA key exchange, so every session uses ephemeral Diffie-Hellman and gets forward secrecy.</p>
+<p>The other secure protocols in 4.1 are simpler. SSH on port 22 replaced Telnet, rlogin and FTP for remote administration and file transfer. SSL is fully deprecated, and TLS 1.0 and 1.1 are deprecated too. TLS 1.3 dropped static RSA key exchange, so every full handshake uses ephemeral Diffie-Hellman and gets forward secrecy.</p>
 
 <h2>What are multilayer and converged protocols?</h2>
 <p>A multilayer protocol is one that spans or tunnels across several layers, and a converged protocol carries a specialty traffic type over standard IP or Ethernet networks. The benefit is cost. The risk is that encapsulation can hide traffic from filters and create covert channels.</p>

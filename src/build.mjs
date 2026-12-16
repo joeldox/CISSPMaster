@@ -15,6 +15,7 @@ const out = (rel, html) => {
 };
 
 const SRC = dirname(fileURLToPath(import.meta.url));
+const NEXT = (await import(join(SRC, 'content', 'outline-2027.mjs'))).default;
 
 // Load every domain lesson that exists. A domain is "ready" when its content file is present.
 const content = {};
@@ -69,6 +70,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   // Key Concepts: add ids to each H2, a jump-to-topic list at the top and primary sources at the end.
   const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   for (const t of c.tabs.filter((x) => x.id === 'concepts')) {
+    if (NEXT[d.n]) t.html += `\n<h2>What changes in Domain ${d.n} for the April 2027 outline?</h2>\n${NEXT[d.n]}\n<p>Source: <a href="${OUTLINE.news}" target="_blank" rel="noopener">ISC2’s 2027 CISSP exam outline announcement</a>. If you test before April 15, 2027, this section is background reading. See our <a href="/cissp-2027-exam-outline-changes/">2027 outline guide</a> for the full comparison.</p>`;
     const toc = [];
     const used = new Set();
     let html = t.html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {

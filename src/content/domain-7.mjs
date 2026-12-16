@@ -194,12 +194,12 @@ export default {
 </table>
 <p>Worked example: a company runs a full backup every Sunday night and a backup every other weeknight. The server fails Thursday at noon, before Thursday night’s job.</p>
 <ul>
-<li>With incrementals, you restore Sunday’s full, then Monday, Tuesday and Wednesday incrementals in order. That’s four backup sets, and if Tuesday’s is bad, Wednesday’s data is at risk.</li>
+<li>With incrementals, you restore Sunday’s full, then Monday, Tuesday and Wednesday incrementals in order. That’s four backup sets, and if Tuesday’s set is bad, Tuesday’s changes are lost and the restore may be left inconsistent.</li>
 <li>With differentials, you restore Sunday’s full, then Wednesday’s differential. That’s two sets, because Wednesday’s differential already holds everything changed since Sunday.</li>
 </ul>
 <p>Either way, anything changed Thursday morning is lost. That gap is your recovery point, which is why the RPO from Domain 1 decides backup frequency. Never mix incrementals and differentials in the same cycle on the exam.</p>
 <p>Storage strategy matters as much as type. Keep copies offsite or in the cloud so a site disaster doesn’t take the backups with it, keep at least one copy offline or immutable against ransomware, and send long-term archive copies to cheaper storage. The common 3-2-1 rule is three copies, on two types of media, with one offsite.</p>
-<p>Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite frequently, often hourly, rather than in bulk. Shadowing or mirroring keeps a live copy updated in real time. Test restores on a schedule, for example by restoring a sample server to an isolated network, because a backup nobody has restored may fail when you need it.</p>
+<p>Electronic vaulting sends bulk backups to an offsite location in batches. Remote journaling sends transaction logs offsite more often than vaulting does, usually hourly or more, and the logs are applied only when they’re needed for recovery. Shadowing or mirroring keeps a live copy updated in real time. Test restores on a schedule, for example by restoring a sample server to an isolated network, because a backup nobody has restored may fail when you need it.</p>
 
 <h2>Which recovery site should you choose?</h2>
 <p>Pick the cheapest site that still meets the recovery time objective (RTO). Faster recovery always costs more.</p>
@@ -245,6 +245,7 @@ export default {
 <tr><td>Full interruption</td><td>The primary site is shut down and operations really move to the alternate site</td><td>Highest</td></tr>
 </tbody>
 </table>
+<p>Study guides often call the structured walkthrough a tabletop exercise. The ISC2 outline words it slightly differently, pairing read-through with tabletop and listing walkthrough on its own, so recognize both names.</p>
 <p>A full interruption test can cause the very outage it’s meant to prepare for. It needs senior management approval, careful scheduling and a backout plan, and many organizations never run one. On the exam, if the question asks for the most realistic test that doesn’t risk production, the answer is parallel.</p>
 <p>Test communications cover stakeholders (who needs to know a test is happening), test status (results, pass or fail against RTO and RPO, and issues found) and regulators, who may require proof of testing in industries like banking and healthcare. Update the plan after every test. Business continuity exercises under 7.13 follow the same pattern for business processes, and security staff take part to make sure controls aren’t dropped in the rush to recover.</p>
 

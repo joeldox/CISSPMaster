@@ -154,8 +154,8 @@ export default {
 <dt id="iaas">Infrastructure as a service (IaaS)</dt><dd>The cloud model where the provider runs hardware, network and hypervisor, and the customer manages the operating system, apps, data and access. ${D(3)}</dd>
 <dt id="iast">Interactive application security testing (IAST)</dt><dd>Testing a running application through an agent inside it during functional tests. The agent is what separates it from DAST. ${D(8)}</dd>
 <dt id="ids">Intrusion detection and prevention systems (IDS and IPS)</dt><dd>An IDS watches traffic or a host and alerts. An IPS sits inline and blocks, so its false positives can stop real business traffic. ${D(7)}</dd>
-<dt id="ipsec">IPsec</dt><dd>A suite that secures traffic at layer 3 with AH and ESP. Transport mode is host to host, tunnel mode is gateway to gateway. ${D(4)}</dd>
-<dt id="code-of-ethics">ISC2 Code of Ethics</dt><dd>Four canons in priority order: protect society, act honorably, serve principals and advance the profession. The earlier canon wins a conflict. ${D(1)}</dd>
+<dt id="ipsec">IPsec</dt><dd>A suite that secures traffic at layer 3 with AH and ESP. Transport mode protects host to host traffic, and tunnel mode wraps the whole packet and is typically used for gateway and remote access VPNs. ${D(4)}</dd>
+<dt id="code-of-ethics">ISC2 Code of Ethics</dt><dd>Four canons, listed in order: protect society, act honorably, serve principals and advance the profession. Exam questions treat the earlier canon as taking precedence in a conflict. ${D(1)}</dd>
 </dl>
 
 <h2 id="j">J</h2>

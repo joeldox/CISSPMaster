@@ -357,180 +357,210 @@
 <p><strong>1.</strong> <span class="q-level q-hard">Hard</span> A first responder finds a running file server that is actively communicating with a known malicious IP address. Management has decided to preserve evidence for possible prosecution and accepts the short-term risk of leaving the server as it is for a few more minutes. No one is in physical danger. What should the responder do FIRST?</p>
 <ol type="A"><li>Unplug the network cable so the outbound traffic stops before more data leaves</li><li>Capture the contents of memory with trusted tools run from external media</li><li>Shut the server down gracefully so the file system is consistent for imaging</li><li>Copy the local event logs to a separate evidence server</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Memory is the most volatile source on the server and holds the running processes, open network connections and possibly encryption keys tied to the attack. Management has already accepted the short delay, so the responder’s job now is to grab the evidence most likely to disappear, using trusted tools so the suspect system’s own binaries can’t lie.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Cutting the network drops the live connections that are themselves evidence, and management has already decided preservation comes first.</li><li><strong>C.</strong> Any shutdown, graceful or not, wipes RAM and loses the most volatile evidence before it is captured.</li><li><strong>D.</strong> Event logs on disk are far less volatile than memory, so collecting them first risks losing what disappears fastest.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the order of volatility from RFC 3227 and whether you can resist the instinct to stop the attack when the stem has already settled that question. ISC2 likes evidence questions where the technically urgent action destroys the case, because a security professional has to know when preservation outranks cleanup.</p>
 <p class="q-more">Topic: Order of volatility. <a href="#how-should-you-collect-and-handle-digital-evidence">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>2.</strong> <span class="q-level q-hard">Hard</span> A company takes a full backup every Sunday night and a differential backup every other night. The database server fails on Thursday afternoon. During the restore, the team discovers that Wednesday night’s differential set is unreadable. Which sets give the MOST current restore possible?</p>
 <ol type="A"><li>Sunday’s full only, because one failed differential breaks the chain</li><li>Sunday’s full plus the Monday and Tuesday differentials, applied in order</li><li>Sunday’s full plus Tuesday’s differential</li><li>Tuesday’s differential alone, since it holds every change made since Sunday</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Each differential holds every change since the last full backup, so Tuesday’s differential already contains Monday’s changes and stands on its own next to the full. Losing Wednesday’s set costs Wednesday’s changes, but nothing earlier depends on it.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Differentials don’t form a chain the way incrementals do, so one bad differential doesn’t make the others useless.</li><li><strong>B.</strong> Applying Monday’s differential adds nothing because Tuesday’s already includes those changes, and this is the incremental restore pattern.</li><li><strong>D.</strong> A differential holds only the changes since the full, so it can’t rebuild the server without the full backup underneath it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you really understand what a differential contains rather than having memorized the normal two-set restore. ISC2 adds a twist like a damaged set because candidates who only memorized the pattern fall back on incremental logic and miss it.</p>
 <p class="q-more">Topic: Differential restore. <a href="#what-is-the-difference-between-full-incremental-and-differen">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>3.</strong> <span class="q-level q-hard">Hard</span> An incident response team has contained a ransomware outbreak by isolating the affected network segment and disabling the account the attacker used. Clean backups are available and the business is pressing to get the servers back. According to the ISC2 incident management steps, what should happen NEXT?</p>
 <ol type="A"><li>Restore the affected servers from the clean backups</li><li>Patch the flaw that let the ransomware in</li><li>Hold a post-incident review with everyone involved</li><li>Notify management and any required outside parties of the incident’s scope</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Isolating the segment and disabling the account is mitigation, and in the ISC2 list reporting comes right after mitigation. Management, and where required regulators, law enforcement or customers, need an accurate picture before recovery decisions are made, even though reporting continues through the rest of the incident.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Recovery is the step after reporting, so restoring now jumps ahead of the sequence despite the business pressure.</li><li><strong>B.</strong> Fixing the root cause is remediation, which ISC2 places after recovery.</li><li><strong>C.</strong> Lessons learned is the last step and needs a finished incident to review.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the exact ISC2 order of detection, response, mitigation, reporting, recovery, remediation and lessons learned. The exam asks what comes NEXT in a scenario with business pressure because people answer from habit or urgency rather than from the defined process.</p>
 <p class="q-more">Topic: Incident step order. <a href="#what-are-the-incident-management-steps-in-isc2-order">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>4.</strong> <span class="q-level q-hard">Hard</span> A storage team is rebuilding a six-disk array for a file server. The requirement is that the array must keep running if any two disks fail at the same time, while giving as much usable capacity as possible. Which configuration BEST meets the requirement?</p>
 <ol type="A"><li>RAID 6</li><li>RAID 10 across three mirrored pairs</li><li>RAID 5 with a hot spare disk</li><li>Three separate two-disk RAID 1 mirrors</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> RAID 6 uses double distributed parity, so it survives any two simultaneous disk failures, and with six disks it gives the capacity of four. That meets the “any two” requirement with the most usable space of the options.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> RAID 10 survives two failures only when they land in different mirrored pairs, so it can’t guarantee survival of any two, and it gives only three disks of capacity.</li><li><strong>C.</strong> A hot spare helps RAID 5 rebuild after one failure, but two disks failing at the same time still destroys the array.</li><li><strong>D.</strong> Separate mirrors survive two failures only if they’re in different mirrors, and losing both disks of one mirror loses that data.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between surviving two failures sometimes and surviving any two failures, which is where RAID 10 and RAID 6 are confused. ISC2 includes RAID because availability design is a core operations decision, and the exam checks whether you read the exact wording of a requirement.</p>
 <p class="q-more">Topic: RAID fault tolerance. <a href="#how-do-raid-levels-differ-in-fault-tolerance">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>5.</strong> <span class="q-level q-medium">Medium</span> The board wants proof that the alternate site can actually process real transactions within the recovery time objective. The regulator and the CFO have both said that production processing must not be interrupted or put at risk by the test. Which test should the security manager recommend?</p>
 <ol type="A"><li>Full interruption test</li><li>Parallel test</li><li>Simulation test</li><li>Structured walkthrough</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> A parallel test brings systems up at the alternate site and processes real data while the primary site keeps running untouched. It is the most realistic test that still leaves production alone, which is exactly the constraint in the stem.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A full interruption test is more realistic, but it shuts the primary site down and could cause the very outage the regulator forbids.</li><li><strong>C.</strong> A simulation stops short of moving operations, so it can’t show the alternate site processing real transactions.</li><li><strong>D.</strong> A walkthrough is a discussion of the plan and proves nothing about whether the alternate site can process work.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the five DR test types and the trade-off between realism and disruption. ISC2 asks for the BEST test under a stated constraint because a manager has to pick the least disruptive option that still meets the requirement, not the most impressive one.</p>
 <p class="q-more">Topic: DR test selection. <a href="#how-do-you-run-disaster-recovery-and-test-the-plan">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>6.</strong> <span class="q-level q-medium">Medium</span> In a fraud case, the prosecution offers a printout of an email. The original electronic message is still on the company’s mail server and could be produced. Opposing counsel objects to the printout. Which rule is the objection MOST likely based on?</p>
 <ol type="A"><li>Hearsay rule</li><li>Parol evidence rule</li><li>Best evidence rule</li><li>Business records exception</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> The best evidence rule prefers the original over a copy when the original is available. A printout is a copy, and since the original message still exists, the other side can insist on it or demand proof the copy is accurate.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Hearsay concerns secondhand statements offered for their truth, not whether a document is an original or a duplicate.</li><li><strong>B.</strong> The parol evidence rule says a written agreement is the whole agreement and oral side deals don’t change it, which has nothing to do with copies.</li><li><strong>D.</strong> The business records exception is a way around a hearsay objection, so it would be a response to an objection, not the basis of this one.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests telling apart look-alike legal rules that all sound like “evidence rules.” ISC2 puts these on the exam because a security professional who collects evidence has to know why originals, hashes and documentation matter in court.</p>
 <p class="q-more">Topic: Evidence rules. <a href="#what-types-of-evidence-does-the-cissp-exam-test">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>7.</strong> <span class="q-level q-hard">Hard</span> During a production outage that is stopping all customer orders, an administrator identifies a configuration change that will restore service. The next change advisory board meeting is in three days. What is the BEST course of action?</p>
 <ol type="A"><li>Follow the emergency change procedure and submit the change for retroactive review</li><li>Wait for the change advisory board, since every change needs its approval first</li><li>Make the change now and add it to the change log once service is restored</li><li>Test the change in the lab for several days before touching production</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> Emergency change procedures exist for cases where waiting would do more harm than acting. They give a fast, authorized approval path, and the change is still documented and reviewed afterward, so the process is followed without leaving the business down.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Waiting three days follows the normal path but leaves customer orders stopped far longer than the process requires.</li><li><strong>C.</strong> Logging after the fact without the emergency authorization step means the change was still made outside the process, which makes it unauthorized even if it works.</li><li><strong>D.</strong> Testing matters, but days of lab work during a full outage ignores the business impact that the emergency process is designed to handle.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests that change management bends for emergencies but never disappears. ISC2 likes this one because two options look nearly the same, and the difference is whether the action went through an authorized process or only got written down later.</p>
 <p class="q-more">Topic: Emergency changes. <a href="#how-do-patch-vulnerability-and-change-management-work-togeth">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>8.</strong> <span class="q-level q-hard">Hard</span> The security team is deploying a honeypot to study attacks against the company. Legal counsel asks which planned activity carries the MOST legal risk. Which should the security manager flag?</p>
 <ol type="A"><li>Placing the honeypot in the DMZ with fake files named after real projects</li><li>Recording every command an intruder runs on the honeypot</li><li>Running the honeypot on a segment with no route to production</li><li>Posting a link on a hacker forum offering easy access to the system</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Advertising the system to people who weren’t already targeting the company actively induces a crime, which is entrapment. Entrapment can make evidence unusable and expose the organization to legal trouble, while passive lures are generally acceptable.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Making a decoy look attractive to someone already probing the network is enticement, which is how honeypots normally work and is generally acceptable.</li><li><strong>B.</strong> Recording intruder activity on a decoy system is the main purpose of a honeypot and doesn’t induce anyone to act.</li><li><strong>C.</strong> Isolating the honeypot from production is a safeguard that reduces risk, not a source of it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the line between enticement and entrapment. ISC2 asks this because a security manager has to spot when a technical idea creates legal exposure and bring it to counsel before acting.</p>
 <p class="q-more">Topic: Honeypot legal limits. <a href="#which-detective-and-preventive-tools-appear-in-domain-7">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>9.</strong> <span class="q-level q-hard">Hard</span> An accounts payable clerk who normally works 9 to 5 starts downloading engineering drawings from an internal file share late at night, a few files at a time. The clerk’s account has valid permissions to the share because of an old group membership. Which control is BEST suited to detect this activity?</p>
 <ol type="A"><li>A signature-based network IDS</li><li>Correlation rules in the SIEM for failed logins</li><li>User and entity behavior analytics</li><li>Data loss prevention on the email gateway</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> UEBA builds a baseline of each user’s normal hours, volume and data accessed, then flags deviations like an accounts clerk pulling engineering files at night. The activity uses valid credentials and permissions, so only a behavior-based view sees it as unusual.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A signature-based IDS looks for known attack patterns, and a legitimate account opening files on a share matches no signature.</li><li><strong>B.</strong> Failed login rules miss this entirely because every login succeeds.</li><li><strong>D.</strong> Email DLP watches content leaving by mail, but the files are only being downloaded internally so far.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests matching a described function to the right tool when the stem never names it. ISC2 writes questions this way because analysts need to know what each monitoring tool can and can’t see, especially with insiders who use valid access.</p>
 <p class="q-more">Topic: Behavior analytics. <a href="#what-is-the-difference-between-an-ids-an-ips-a-siem-and-soar">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>10.</strong> <span class="q-level q-hard">Hard</span> A company is sending laptops with solid state drives that held regulated health data to an outside recycler. The drives will never be reused and weren’t encrypted. Which method gives the MOST reliable assurance that the data can’t be recovered?</p>
 <ol type="A"><li>Degaussing with a high-strength degausser</li><li>Physical destruction such as shredding or disintegration</li><li>A full reformat followed by a check that the drives read as empty</li><li>Several overwrite passes with a certified wiping tool</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Destruction leaves nothing to recover and fits drives that will never be reused, especially when they hold regulated data leaving the company’s control. Flash storage defeats some of the other methods, so destruction removes the doubt.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Degaussing is a purge method for magnetic media and has no effect on flash memory, however strong the degausser.</li><li><strong>C.</strong> Formatting is never sanitization, and data remains recoverable even when the drive appears empty.</li><li><strong>D.</strong> Wear leveling on SSDs can leave blocks the overwrite never touches, so repeated passes still give weaker assurance than destruction.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests NIST SP 800-88 sanitization choices and the specific weakness of SSDs. ISC2 includes this because methods that work on magnetic disks, like degaussing and overwriting, are a common and costly mistake with flash media.</p>
 <p class="q-more">Topic: SSD sanitization. <a href="#how-do-you-protect-and-sanitize-media">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>11.</strong> <span class="q-level q-medium">Medium</span> The business impact analysis gives the payment processing system a recovery time objective of one hour. Management asks for the lowest cost recovery option that still meets the requirement. Which should the security manager recommend?</p>
 <ol type="A"><li>Hot site</li><li>Redundant mirrored site</li><li>Warm site</li><li>Reciprocal agreement with a partner firm</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> A hot site has hardware, software, network and near current data ready, so it can recover in minutes to hours and meet a one hour target. It costs less than a mirrored site, so it is the cheapest option that still meets the RTO.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> A mirrored site meets the RTO easily, but it costs the most, and management asked for the lowest cost option that works.</li><li><strong>C.</strong> A warm site is cheaper, but restoring data and finishing setup typically takes hours to days, which misses a one hour target.</li><li><strong>D.</strong> Reciprocal agreements are cheap but hard to enforce and rarely tested, so they can’t be relied on for a one hour recovery.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the rule of choosing the cheapest site that still meets the RTO. ISC2 frames site selection around cost because a manager must balance recovery speed against budget, and both the overbuilt and the underbuilt answer are traps.</p>
 <p class="q-more">Topic: Recovery site cost. <a href="#which-recovery-site-should-you-choose">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>12.</strong> <span class="q-level q-medium">Medium</span> A vendor releases a critical security patch for the company’s ERP system. The asset inventory confirms the patch applies to the version running in production. What should the team do FIRST?</p>
 <ol type="A"><li>Deploy it to every production ERP server tonight</li><li>Hold it for the next quarterly maintenance window</li><li>Run a credentialed scan to see whether the servers are exploitable</li><li>Test it in a nonproduction environment that mirrors production</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Once the patch is known to apply, testing in a nonproduction environment comes before approval and deployment. That catches a patch that breaks a critical business system before it can cause an outage of its own.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Deploying untested patches to a critical system can cause a self-inflicted outage, even when the flaw is serious.</li><li><strong>B.</strong> Waiting a quarter for a critical flaw leaves known exposure open far longer than the process requires.</li><li><strong>C.</strong> Applicability is already confirmed, and the patch fixes a known flaw, so proving exploitability adds delay without changing the next step.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the patch management sequence of inventory, evaluate, test, approve, deploy and verify. ISC2 asks for the FIRST step because candidates with operations habits either rush to deploy or wait for a routine window, and the process sits between those.</p>
 <p class="q-more">Topic: Patch process. <a href="#how-do-patch-vulnerability-and-change-management-work-togeth">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>13.</strong> <span class="q-level q-medium">Medium</span> An audit finds that a long-time accounts payable employee can both create new vendors in the system and approve payments to them. The company already enforces two-week mandatory vacations for this role. Which control BEST addresses the finding?</p>
 <ol type="A"><li>Job rotation through other finance roles</li><li>More frequent management review of payment logs</li><li>Separation of duties between vendor setup and payment approval</li><li>Longer mandatory vacations for the employee</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Splitting vendor creation and payment approval between two people means no one can create a fake vendor and pay it alone. That prevents the fraud rather than hoping to notice it later, and beating it would take collusion.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Job rotation helps uncover fraud after the fact, but whoever holds the role still has both rights.</li><li><strong>B.</strong> Log review is a detective control that catches fraud after money has left, while the finding is about a preventable conflict.</li><li><strong>D.</strong> Mandatory vacations are already in place and, like rotation, only help detect fraud rather than stop it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between preventive and detective personnel controls. ISC2 lists several valid fraud controls together so you have to pick the one that removes the conflict instead of the one that only helps find it.</p>
 <p class="q-more">Topic: Separation of duties. <a href="#which-foundational-security-operations-concepts-does-isc2-ex">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>14.</strong> <span class="q-level q-medium">Medium</span> A new data center must use a water-based sprinkler system to satisfy the local fire code. Management’s main concern is that a sprinkler head damaged during maintenance could flood the equipment. Which system BEST addresses that concern?</p>
 <ol type="A"><li>Wet pipe</li><li>Preaction</li><li>Deluge</li><li>Dry pipe</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> A preaction system fills its pipes only after a detector triggers, and water flows only when a head also opens. A damaged head on its own releases nothing, which is why preaction is the usual choice for data centers.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Wet pipe systems are always full of water, so a damaged head floods equipment immediately.</li><li><strong>C.</strong> Deluge systems open every head at once and suit high-hazard areas, not rooms full of electronics.</li><li><strong>D.</strong> Dry pipe systems hold pressurized air, so a damaged head lets the air escape and water follows without any fire detected.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests how the four water systems behave when something goes wrong, not just their names. ISC2 includes facility questions because a security manager must weigh life safety codes against protecting equipment.</p>
 <p class="q-more">Topic: Fire suppression. <a href="#what-physical-and-personnel-security-controls-show-up-on-the">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>15.</strong> <span class="q-level q-hard">Hard</span> An armed intruder forces an employee to open the secured door to the server room. The employee wants to get help without putting themselves at greater risk. Which action BEST fits ISC2 priorities?</p>
 <ol type="A"><li>Enter the duress PIN at the door keypad</li><li>Refuse to open the door and pull the nearest fire alarm</li><li>Open the door normally and report the event after the intruder leaves</li><li>Trigger the vestibule lockdown to trap the intruder inside</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> A duress PIN opens the door as normal while silently alerting security. The employee complies, which keeps them safe, and help is on the way without the intruder knowing.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Refusing an armed intruder puts the employee in direct danger, and people safety always outranks protecting the server room.</li><li><strong>C.</strong> Complying is right, but waiting until afterward loses the chance to summon help while the intrusion is happening.</li><li><strong>D.</strong> Trapping an armed person in a vestibule with or near the employee could escalate the threat to the employee’s life.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the people-first priority and the specific purpose of duress controls. ISC2 puts safety scenarios on the exam because protecting assets at the cost of a person is always wrong, even when the option sounds brave or clever.</p>
 <p class="q-more">Topic: Duress. <a href="#what-physical-and-personnel-security-controls-show-up-on-the">Read the lesson section</a>.</p>
+</div>
 </details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">

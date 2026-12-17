@@ -23,12 +23,14 @@ export function questionHtml(q, num, lessonHref) {
 ${stem}
 <ol type="A">${q.options.map((o) => `<li>${o}</li>`).join('')}</ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: ${L[q.answer]}.</strong> ${q.why}</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong">${q.wrong.map((w, k) => (w ? `<li><strong>${L[k]}.</strong> ${w}</li>` : '')).join('')}</ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>${q.tests}</p>
 <p class="q-more">Topic: ${q.topic}. <a href="${lessonHref}">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>`;
 }

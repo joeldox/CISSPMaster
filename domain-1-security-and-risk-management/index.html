@@ -287,180 +287,210 @@
 <p><strong>1.</strong> <span class="q-level q-medium">Medium</span> A warehouse valued at $400,000 has a fire exposure factor of 50%. Fire engineers expect a serious fire once every 25 years. An insurer has quoted an annual premium of $9,500 for full fire coverage. What is the annualized loss expectancy (ALE) for fire at this warehouse?</p>
 <ol type="A"><li>$200,000</li><li>$9,500</li><li>$8,000</li><li>$16,000</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> SLE is asset value × exposure factor, so $400,000 × 0.5 = $200,000. ARO for once every 25 years is 1 ÷ 25 = 0.04. ALE is SLE × ARO, so $200,000 × 0.04 = $8,000 a year.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> $200,000 is the single loss expectancy, the cost of one fire, not the yearly expectation.</li><li><strong>B.</strong> The premium is the price of transferring the risk, which you compare against the ALE, not the ALE itself.</li><li><strong>D.</strong> $16,000 multiplies the full asset value by the ARO and skips the 50% exposure factor.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can run the SLE and ALE formulas in the right order and keep extra numbers out of them. ISC2 includes a few calculation questions because quantitative analysis is how a manager justifies spending, and the distractors are built from the most common slips: stopping at SLE, dropping the exposure factor, or grabbing a number from the stem.</p>
 <p class="q-more">Topic: Annualized loss expectancy. <a href="#how-do-you-calculate-risk-on-the-cissp-exam">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>2.</strong> <span class="q-level q-hard">Hard</span> You lead security at a medical device maker. You find a firmware flaw that lets anyone nearby change an insulin pump’s dose over a wireless link. Your vice president orders you to keep it confidential until a funding round closes in three months, citing your duty of loyalty to the company. Which ISC2 canon should take precedence in your decision?</p>
 <ol type="A"><li>Provide diligent and competent service to principals</li><li>Protect society, the common good, necessary public trust and confidence, and the infrastructure</li><li>Act honorably, honestly, justly, responsibly, and legally</li><li>Advance and protect the profession</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> The canons apply in order, and the first one, protecting society, wins whenever it conflicts with a later one. A flaw that could change insulin doses puts patients’ lives at risk, so the duty to the public outranks loyalty to the employer.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Service to principals is the third canon, and it’s exactly the one the vice president is invoking, but it gives way to the first.</li><li><strong>C.</strong> Acting honestly and legally is the second canon and does point the same way, but the question asks which takes precedence, and canon one comes before it.</li><li><strong>D.</strong> Protecting the profession is the fourth and lowest canon, so it can’t override the others here.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the order of the four canons and how to use that order when two duties pull in different directions. ISC2 asks this because a CISSP will face pressure from employers, and the exam wants proof you know public safety outranks the organization’s interests.</p>
 <p class="q-more">Topic: Ethics canon order. <a href="#what-is-the-isc2-code-of-ethics">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>3.</strong> <span class="q-level q-hard">Hard</span> After the company buys a cyber insurance policy that covers breach response costs, the CFO tells the board that data breach risk is now “off the company’s books.” How should the CISO BEST respond?</p>
 <ol type="A"><li>Agree, because transference moves both the risk and its ownership to the insurer</li><li>Suggest recording the response as avoidance, since the company no longer bears any breach loss</li><li>Recommend retiring breach controls that the policy now makes redundant</li><li>Explain that insurance shares the financial impact but the company still owns the risk to its data and reputation</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Insurance is risk transference, and it only shifts part of the financial loss. The company is still accountable for protecting its data, still faces reputational harm and regulatory scrutiny, and the insurer will expect it to keep exercising due care.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Ownership and accountability never move to the insurer, only some of the cost does.</li><li><strong>B.</strong> Avoidance means stopping the activity that creates the risk, and the company still holds customer data.</li><li><strong>C.</strong> Dropping controls would breach due care and could even void the policy, which usually assumes reasonable security.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests what transference really does and doesn’t do. ISC2 writes this kind of question because executives often treat insurance as a way to make risk disappear, and a security leader has to correct that view without dismissing insurance as a valid response.</p>
 <p class="q-more">Topic: Risk transference. <a href="#what-are-the-four-ways-to-respond-to-risk">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>4.</strong> <span class="q-level q-hard">Hard</span> A business impact analysis sets the maximum tolerable downtime (MTD) for order processing at 8 hours and the recovery point objective (RPO) at 1 hour. The recovery plan restores the order server in 5 hours, data verification takes another 2 hours, and the order database is backed up once a night at midnight. Which statement is MOST accurate?</p>
 <ol type="A"><li>The plan meets the MTD but not the RPO, since a late day failure could lose most of a day’s orders</li><li>The plan fails the MTD, because the RTO by itself has to equal the 8 hour MTD</li><li>The plan meets every target, because 5 + 2 hours stays inside the 8 hour MTD</li><li>The RPO is really 7 hours, because that’s how long the business waits for usable data</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> RTO (5 hours) plus WRT (2 hours) is 7 hours, which fits inside the 8 hour MTD. RPO measures tolerable data loss, and nightly backups mean up to 24 hours of orders could be lost, far beyond the 1 hour RPO.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> RTO doesn’t have to equal MTD. RTO plus WRT has to be less than or equal to it.</li><li><strong>C.</strong> The timing math is right, but it says nothing about data loss, and the backup schedule fails the RPO.</li><li><strong>D.</strong> RPO is about how much data can be lost, measured back from the failure, not how long recovery takes.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can keep the recovery time terms apart from the data loss term and apply RTO + WRT ≤ MTD. ISC2 likes questions where the time math checks out and a second requirement quietly fails, because a plan that restores quickly with yesterday’s data still lets the business down.</p>
 <p class="q-more">Topic: MTD, RTO, WRT, RPO. <a href="#what-do-rto-rpo-and-mtd-mean">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>5.</strong> <span class="q-level q-medium">Medium</span> An auditor notices that a development team builds passphrases its own way instead of following the tips the security team published, and the team never filed an exception. The auditor decides this is not a finding. Which type of document MOST likely holds the passphrase tips?</p>
 <ol type="A"><li>A technical standard</li><li>A baseline</li><li>A guideline</li><li>A procedure</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Guidelines are recommendations where flexibility is allowed, so departing from one isn’t a violation and needs no exception. Policies, standards, baselines and procedures are all mandatory, so ignoring any of them without an approved exception would be a finding.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A standard is mandatory, so not following it without an exception would be a finding.</li><li><strong>B.</strong> A baseline is a required minimum configuration, and deviating from it without approval is a finding.</li><li><strong>D.</strong> Procedures are mandatory step by step instructions, so skipping them would be a finding.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the one document type in the policy family that isn’t mandatory. ISC2 asks this in scenario form because in practice you have to judge whether a deviation is a violation, and that depends entirely on what kind of document it departs from.</p>
 <p class="q-more">Topic: Guidelines. <a href="#how-do-policies-standards-procedures-and-guidelines-differ">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>6.</strong> <span class="q-level q-hard">Hard</span> A newly hired CISO learns the company has no approved information security policy. A recent external scan found dozens of critical vulnerabilities, and the CIO wants them fixed this month. What should the CISO do FIRST?</p>
 <ol type="A"><li>Direct the IT team to remediate the critical vulnerabilities ahead of everything else</li><li>Adopt the NIST SP 800-53 catalog as the company’s required set of controls</li><li>Write detailed security procedures for the help desk and server teams</li><li>Gain senior management support to create and approve a security policy</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> A policy approved by senior management sets direction, authority and priorities for the whole program, and every standard, procedure and remediation effort hangs off it. The CIO’s team can keep patching, but the CISO’s first job is to get the governance foundation in place with leadership behind it.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Fixing vulnerabilities is due care, but without a policy there’s no agreed basis for priorities, ownership or exceptions.</li><li><strong>B.</strong> Picking a control catalog is a later step, and choosing one without policy or management approval skips governance.</li><li><strong>C.</strong> Procedures support standards and policy, so writing them first builds the program upside down.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the order of a security program: management support and policy before technical work. ISC2 adds pressure in the stem, here the scan results and the CIO, to see whether you hold the manager’s order or get pulled into the urgent technical task.</p>
 <p class="q-more">Topic: Policy first. <a href="#what-does-security-governance-mean-on-the-cissp">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>7.</strong> <span class="q-level q-hard">Hard</span> On Monday morning, the security team of an EU retailer confirms that an attacker accessed a customer database holding names, addresses and order histories. The investigation will take at least two more weeks to establish how many records were taken. Under GDPR, what is the retailer’s obligation to the supervisory authority?</p>
 <ol type="A"><li>Notify within 72 hours of becoming aware, adding details in phases as they’re confirmed</li><li>Wait until the investigation confirms the number of records, so the regulator receives an accurate report</li><li>Notify within 24 hours, then file a final report within 30 days</li><li>Notify only the affected customers, since the authority acts on their complaints</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> GDPR requires notifying the supervisory authority within 72 hours of becoming aware of a breach where feasible. It expects that not every fact will be known by then and lets the controller provide information in phases, so an unfinished investigation is no reason to wait.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Waiting two weeks for precision would miss the 72 hour deadline, which runs from awareness, not from the end of the investigation.</li><li><strong>C.</strong> 24 hours is a common guess, but it isn’t the GDPR rule.</li><li><strong>D.</strong> Notifying individuals is a separate duty for high risk breaches and doesn’t replace notifying the authority.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests one of the few hard numbers in Domain 1 and how it applies when facts are incomplete. ISC2 frames it this way because the instinct to wait for a full picture is natural and wrong, and a security leader has to know when the legal clock starts.</p>
 <p class="q-more">Topic: GDPR breach notice. <a href="#which-laws-and-regulations-come-up-in-domain-1">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>8.</strong> <span class="q-level q-hard">Hard</span> A beverage company owns a flavor formula that competitors can’t work out by analyzing the finished drink. It expects the formula to earn revenue for 50 years or more. Legal counsel asks which form of protection BEST fits.</p>
 <ol type="A"><li>Patent, because it grants the strongest exclusive legal right</li><li>Copyright, because the written formula is a form of expression</li><li>Trademark, because the formula is tied to the product’s brand</li><li>Trade secret, backed by nondisclosure agreements and tight access limits</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> A trade secret lasts as long as the secret is kept, with no expiry date and no public disclosure. Since the formula can’t be reverse engineered and is meant to earn for decades, keeping it secret with NDAs and access controls protects it longer than any registration would.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A patent lasts about 20 years and requires publishing the formula, after which anyone can use it.</li><li><strong>B.</strong> Copyright protects the written expression, not the underlying recipe, so a competitor could use the formula freely.</li><li><strong>C.</strong> A trademark protects the brand name and logo, not the formula behind the product.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the trade offs between the four kinds of intellectual property, not just their definitions. ISC2 uses business scenarios here because a security leader advises on how to protect valuable information, and the patent answer looks strongest until you weigh duration and disclosure.</p>
 <p class="q-more">Topic: Intellectual property. <a href="#which-laws-and-regulations-come-up-in-domain-1">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>9.</strong> <span class="q-level q-hard">Hard</span> An accounts payable clerk hasn’t taken a day off in four years and insists on personally handling every invoice from one supplier. Internal audit suspects fraud that is already under way. Which control is MOST likely to bring it to light?</p>
 <ol type="A"><li>Separation of duties between invoice entry and payment approval</li><li>Mandatory vacation, with another employee covering the clerk’s work</li><li>A new background check on the clerk</li><li>Cutting the clerk’s system rights to least privilege</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> When someone else has to do the clerk’s work for a block of time, irregular invoices and odd supplier arrangements tend to surface. Mandatory vacation is a detective control aimed at exactly this pattern of someone who never lets anyone else see their work.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Separation of duties is the right preventive fix going forward, but it stops future fraud rather than uncovering what’s already happening.</li><li><strong>C.</strong> A background check looks at the past and won’t show what the clerk is doing with invoices today.</li><li><strong>D.</strong> Least privilege limits future actions but won’t expose fraud the clerk is already committing within their normal job.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between controls that prevent fraud and controls that detect it. ISC2 likes to put separation of duties next to mandatory vacation because both are textbook fraud controls, and the word “already” in the stem is what decides between them.</p>
 <p class="q-more">Topic: Fraud detection controls. <a href="#what-should-you-know-about-personnel-security">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>10.</strong> <span class="q-level q-medium">Medium</span> In a threat modeling session, the team describes an attacker on the internal network who first impersonates the checkout service to open a connection, then intercepts calls to the payment service and changes the payment amount before it arrives. Which STRIDE category BEST describes the change to the payment amount?</p>
 <ol type="A"><li>Spoofing</li><li>Elevation of privilege</li><li>Repudiation</li><li>Tampering</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Tampering is unauthorized modification of data, in storage or in transit, and changing the payment amount is exactly that. The question asks about the change itself, not how the attacker got into position to make it.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Spoofing describes the impersonation that came first, not the alteration of the payment amount.</li><li><strong>B.</strong> Nothing in the scenario gives the attacker higher rights on a system, so elevation of privilege doesn’t fit.</li><li><strong>C.</strong> Repudiation is about someone denying an action they took, which isn’t what happens to the payment data.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can map a described attack to the right STRIDE category when two categories appear in the same story. ISC2 often chains steps together and asks about one of them, so reading which step the question points at matters as much as knowing the six categories.</p>
 <p class="q-more">Topic: STRIDE tampering. <a href="#which-threat-modeling-methods-should-you-know">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>11.</strong> <span class="q-level q-medium">Medium</span> A company sues a former IT vendor for breach of contract after a data leak. In a separate case, prosecutors charge one of the vendor’s employees under the Computer Fraud and Abuse Act for the same leak. Which standard of proof must the company meet in its own lawsuit?</p>
 <ol type="A"><li>Beyond a reasonable doubt, since a criminal case covers the same facts</li><li>Preponderance of the evidence</li><li>Whatever standard the company’s own investigation policy sets</li><li>The standard set by the industry body that oversees the vendor</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> A lawsuit between two parties is a civil case, and civil cases are decided on the preponderance of the evidence, meaning more likely than not. A parallel criminal case has its own higher standard and doesn’t change the one that applies to the civil suit.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Beyond a reasonable doubt applies to the criminal case against the employee, not to the company’s civil claim.</li><li><strong>C.</strong> An internal policy sets the bar for administrative investigations, not for a court deciding a lawsuit.</li><li><strong>D.</strong> Industry bodies set rules for their own standards investigations, not for contract lawsuits in court.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the matching of investigation types to standards of proof when two cases run side by side. ISC2 puts the criminal case in the stem on purpose so the higher standard looks relevant, which checks whether you classify by who brings the case.</p>
 <p class="q-more">Topic: Standards of proof. <a href="#what-are-the-types-of-investigations">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>12.</strong> <span class="q-level q-hard">Hard</span> An IT manager decides that a low risk on the HR department’s internal wiki isn’t worth the $30,000 control that would fix it. He marks the item “accepted” and deletes it from the risk register to keep the register short. What is the MAIN problem with this?</p>
 <ol type="A"><li>Low risks like this one should be transferred to an insurer instead</li><li>The control cost should have been compared to the SLE rather than the ALE</li><li>Accepted risks have to be mitigated within one year of acceptance</li><li>He lacks the authority to accept HR’s risk, and deleting the entry ends future review</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Valid acceptance is a documented decision by someone with authority over the risk, here the HR owner of the wiki, and the risk stays on the register so it can be reviewed as things change. Deleting the entry turns acceptance into ignoring the risk.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Transference is one option, but nothing requires it for a low risk, and acceptance can be the right call.</li><li><strong>B.</strong> Controls are weighed against the annual loss (ALE), so this would make the analysis worse, not better.</li><li><strong>C.</strong> There’s no rule that accepted risks must be mitigated by a deadline. They must be reviewed periodically.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests what makes acceptance a real risk response rather than neglect: authority, documentation and continued tracking. ISC2 returns to this often because acceptance is the response most easily abused, and the exam wants you to spot when it’s been done by the wrong person or in the wrong way.</p>
 <p class="q-more">Topic: Risk acceptance. <a href="#what-are-the-four-ways-to-respond-to-risk">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>13.</strong> <span class="q-level q-medium">Medium</span> A company is about to outsource payroll processing to a cloud provider. Which activity is the BEST example of due diligence?</p>
 <ol type="A"><li>Encrypting each payroll file before it’s sent to the provider</li><li>Revoking provider staff access promptly when the contract ends</li><li>Reviewing the provider’s SOC 2 report and breach history before signing</li><li>Applying the provider’s recommended security settings to the company tenant</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Due diligence is the research and investigation done to understand risk before acting, and examining a provider’s audit report and track record before signing is a textbook case. The other options are all reasonable protective actions, which makes them due care.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Encrypting files is an ongoing protective action, which is due care.</li><li><strong>B.</strong> Removing access at contract end is acting on a known risk, so it’s due care.</li><li><strong>D.</strong> Applying security settings is carrying out protection, which is due care rather than research.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between knowing (diligence) and doing (care) when every option involves the same vendor. ISC2 asks this because the two terms are easy to swap, and in a negligence case the distinction decides what the organization can show it did.</p>
 <p class="q-more">Topic: Due diligence. <a href="#what-is-the-difference-between-due-care-and-due-diligence">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>14.</strong> <span class="q-level q-medium">Medium</span> A routine inspection finds that a hardware supplier shipped network switches with altered firmware. The switches were installed months ago at three sites. Beyond dealing with these devices, the CISO wants to reduce this kind of risk across all suppliers. Which approach is BEST?</p>
 <ol type="A"><li>Train staff at every site to recognize tampered hardware during installation</li><li>Manage suppliers through a supply chain risk management program</li><li>Add a switch outage scenario to the business impact analysis and set its RTO</li><li>Threat model every internal application with STRIDE to find tampering paths</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Supply chain risk management is the program built for risk that enters through vendors, covering supplier assessment before purchase, security requirements in contracts and verification of what gets delivered. It addresses the cause across all suppliers, not one symptom at one site.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Awareness helps, but staff can’t see altered firmware by looking at a switch, and training doesn’t manage the suppliers.</li><li><strong>C.</strong> A BIA measures the impact of an outage, not how to control the integrity of what suppliers send.</li><li><strong>D.</strong> Threat modeling internal applications looks at your own software, not at hardware coming in from suppliers.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can match a risk to the program that owns it. ISC2 asks program level questions like this to check that you think beyond fixing the incident in front of you to the process that stops it recurring.</p>
 <p class="q-more">Topic: Supply chain risk. <a href="#what-is-supply-chain-risk-management">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>15.</strong> <span class="q-level q-hard">Hard</span> The board asks whether the phishing awareness program launched last year is working. Which measure gives the MOST meaningful answer?</p>
 <ol type="A"><li>The trend in simulated phishing click rates and report rates since launch</li><li>The 98% completion rate for the annual awareness module</li><li>The share of employees who signed the acceptable use policy</li><li>The number of phishing emails the mail gateway blocked this year</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> Awareness exists to change behavior, so the best evidence is behavior over time: fewer people clicking and more people reporting. A falling click rate and rising report rate show the program is doing its job.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Completion shows people sat through the module, not that they behave differently afterward.</li><li><strong>C.</strong> A signature proves acknowledgment of a policy, not changed behavior.</li><li><strong>D.</strong> Gateway blocks measure a technical control, not whether people respond better to the phishing that gets through.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between measuring activity and measuring outcomes. ISC2 includes this because boards and auditors ask for proof that programs work, and completion rates are the tempting but weak answer a manager should see past.</p>
 <p class="q-more">Topic: Measuring awareness. <a href="#how-do-security-awareness-training-and-education-differ">Read the lesson section</a>.</p>
+</div>
 </details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">

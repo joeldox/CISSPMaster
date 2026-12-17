@@ -76,96 +76,112 @@
 <p><strong>Domain 1.</strong> <span class="q-level q-medium">Medium</span> A warehouse valued at $400,000 has a fire exposure factor of 50%. Fire engineers expect a serious fire once every 25 years. An insurer has quoted an annual premium of $9,500 for full fire coverage. What is the annualized loss expectancy (ALE) for fire at this warehouse?</p>
 <ol type="A"><li>$200,000</li><li>$9,500</li><li>$8,000</li><li>$16,000</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> SLE is asset value × exposure factor, so $400,000 × 0.5 = $200,000. ARO for once every 25 years is 1 ÷ 25 = 0.04. ALE is SLE × ARO, so $200,000 × 0.04 = $8,000 a year.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> $200,000 is the single loss expectancy, the cost of one fire, not the yearly expectation.</li><li><strong>B.</strong> The premium is the price of transferring the risk, which you compare against the ALE, not the ALE itself.</li><li><strong>D.</strong> $16,000 multiplies the full asset value by the ARO and skips the 50% exposure factor.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can run the SLE and ALE formulas in the right order and keep extra numbers out of them. ISC2 includes a few calculation questions because quantitative analysis is how a manager justifies spending, and the distractors are built from the most common slips: stopping at SLE, dropping the exposure factor, or grabbing a number from the stem.</p>
 <p class="q-more">Topic: Annualized loss expectancy. <a href="/domain-1-security-and-risk-management/#how-do-you-calculate-risk-on-the-cissp-exam">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 2.</strong> <span class="q-level q-hard">Hard</span> A bank is moving its customer account database to a new platform. The database administrator proposes the label Internal, the CISO argues for Confidential, and the IT operations manager who will host the platform wants the level settled before cutover. Who should make the final classification decision?</p>
 <ol type="A"><li>The CISO, because the security team owns the classification policy</li><li>The database administrator, who knows exactly which fields the database holds</li><li>The senior manager accountable for the customer accounts business</li><li>The IT operations manager, as custodian of the platform hosting the data</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> The data owner, the senior business manager accountable for the data, decides its classification. The CISO writes the policy and advises which level the criteria point to, and the administrator and operations team supply facts about the data, but none of them carry accountability for the business asset.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Security writes the classification policy and advises, but owning the policy isn’t the same as owning the data being classified.</li><li><strong>B.</strong> The administrator’s knowledge of the fields is useful input, but administrators grant access as the owner directs and don’t set classification.</li><li><strong>D.</strong> The operations manager is acting as custodian, who protects the data once it’s classified but doesn’t decide its level.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the owner versus custodian split under pressure from several people who all sound qualified. ISC2 writes these with a technical expert and a security leader in the stem because the exam rewards placing the decision with the accountable business owner, not with whoever knows the most or shouts the loudest.</p>
 <p class="q-more">Topic: Who classifies data. <a href="/domain-2-asset-security/#what-is-data-classification-and-who-decides-it">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 3.</strong> <span class="q-level q-hard">Hard</span> A project team of 30 people uses symmetric encryption so that every member can talk privately with every other member. The program grows to 40 people, and every pair still needs its own key. How many ADDITIONAL keys must the key management team generate and distribute?</p>
 <ol type="A"><li>20</li><li>345</li><li>690</li><li>780</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Symmetric pairwise keys follow n(n − 1)/2. At 30 people that’s 30 × 29 ÷ 2 = 435 keys, and at 40 people it’s 40 × 39 ÷ 2 = 780 keys, so 345 new keys are needed. The jump shows why symmetric key distribution scales poorly and why real systems use asymmetric methods to agree on session keys.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> 20 is the growth in asymmetric keys, with 2n going from 60 to 80, which is the wrong formula for shared secret keys.</li><li><strong>C.</strong> 690 is what you get if you forget to divide by 2, which counts every pair twice.</li><li><strong>D.</strong> 780 is the total for 40 people, not the number of new keys the question asks for.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the symmetric key count formula applied in two steps rather than recalled once. ISC2 uses this formula because it shows whether you understand why symmetric encryption struggles with key distribution, and the distractors are the exact slips candidates make under time pressure.</p>
 <p class="q-more">Topic: Symmetric key count. <a href="/domain-3-security-architecture-and-engineering/#what-is-the-difference-between-symmetric-and-asymmetric-encr">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 4.</strong> <span class="q-level q-hard">Hard</span> A company links its two offices over the internet with a pair of VPN gateways. The requirements are to encrypt all traffic between the sites and to keep each site’s internal IP addressing hidden from anyone watching the internet path. Which IPsec configuration BEST meets both requirements?</p>
 <ol type="A"><li>AH in tunnel mode</li><li>ESP in transport mode</li><li>ESP in tunnel mode</li><li>AH and ESP together in transport mode</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> ESP is the IPsec protocol that provides confidentiality, and tunnel mode encrypts the entire original packet, including the internal source and destination addresses, then wraps it in a new header carrying the gateways’ public addresses. Gateway to gateway links are exactly what tunnel mode is for.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> AH provides integrity and authentication with no encryption, so the traffic stays readable even though tunnel mode adds a new outer header.</li><li><strong>B.</strong> Transport mode encrypts the payload but keeps the original IP header, so internal addresses stay visible, and it’s meant for host to host links.</li><li><strong>D.</strong> Adding AH brings integrity over the header but no extra confidentiality, and transport mode still exposes the original addresses.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests two separate choices at once, protocol and mode, which is how ISC2 likes to probe IPsec. Many candidates know ESP encrypts but forget that transport mode leaves the original header in place, so the question checks whether you can map each requirement to the right setting.</p>
 <p class="q-more">Topic: IPsec protocol and mode. <a href="/domain-4-communication-and-network-security/#how-does-ipsec-work-and-what-is-the-difference-between-ah-an">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 5.</strong> <span class="q-level q-medium">Medium</span> After a tailgating incident, the security team raises the sensitivity of the fingerprint readers on the data center doors. Within a week, the help desk is fielding complaints from operations staff. Which outcome is the team MOST likely seeing?</p>
 <ol type="A"><li>The crossover error rate has fallen, so both error types are now lower</li><li>Type II errors have risen because the readers now match on fewer data points</li><li>Type I errors have risen as more authorized staff are rejected at the door</li><li>Enrollment has slowed because every employee must now register a second finger</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Raising sensitivity pushes the false acceptance rate (Type II) down and the false rejection rate (Type I) up, because the two rates move in opposite directions. Staff complaints are the visible symptom of more legitimate users being turned away, which is a Type I error.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> The CER is a property of the device at the point where the curves meet, and changing the setting moves you along the curves rather than lowering both.</li><li><strong>B.</strong> This reverses the effect, since higher sensitivity was chosen precisely to cut false acceptances.</li><li><strong>D.</strong> Sensitivity is a matching threshold and has nothing to do with how many fingers are enrolled.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests whether you can link a sensitivity change to the right error type and name it correctly. ISC2 asks this because candidates often memorize “Type I and Type II” without knowing which way each moves when an administrator turns the dial.</p>
 <p class="q-more">Topic: Biometric error types. <a href="/domain-5-identity-and-access-management/#how-do-biometric-error-rates-work">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 6.</strong> <span class="q-level q-hard">Hard</span> An outside firm is scheduled to start a penetration test of your company’s customer-facing web applications on Monday. On Friday you discover that the only approval is an email from the IT director, and the signed contract covers price and dates but not scope, testing windows or emergency contacts. What should you do FIRST?</p>
 <ol type="A"><li>Let the test begin, since the IT director runs the systems that are in scope</li><li>Limit the first week to passive reconnaissance while approvals are finalized</li><li>Get signed authorization from senior management and agree the rules of engagement</li><li>Give the security operations center the testers’ IP addresses so it doesn’t block them</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> A penetration test without formal written authorization from someone with the authority to accept the risk is an unauthorized intrusion. The missing scope, testing windows and emergency contacts are exactly what the rules of engagement define. Both have to be in place before any testing activity starts, so this comes FIRST.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> An email from one director isn’t formal authorization from someone who can accept the business risk of the test, and it leaves scope and emergency contacts undefined.</li><li><strong>B.</strong> Reconnaissance is already part of the engagement, so starting it before approval still puts the technical work ahead of the authorization.</li><li><strong>D.</strong> Whether to tell the SOC is itself a rules of engagement decision, so doing it now is the right kind of task at the wrong time.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests process order, the most common Domain 6 pattern. ISC2 writes scenarios where the technical work is ready to go and an informal approval seems good enough, because the exam wants you to insist on authorization and rules of engagement before the first packet.</p>
 <p class="q-more">Topic: Pen test authorization. <a href="/domain-6-security-assessment-and-testing/#what-are-the-phases-of-a-penetration-test">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 7.</strong> <span class="q-level q-hard">Hard</span> A first responder finds a running file server that is actively communicating with a known malicious IP address. Management has decided to preserve evidence for possible prosecution and accepts the short-term risk of leaving the server as it is for a few more minutes. No one is in physical danger. What should the responder do FIRST?</p>
 <ol type="A"><li>Unplug the network cable so the outbound traffic stops before more data leaves</li><li>Capture the contents of memory with trusted tools run from external media</li><li>Shut the server down gracefully so the file system is consistent for imaging</li><li>Copy the local event logs to a separate evidence server</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Memory is the most volatile source on the server and holds the running processes, open network connections and possibly encryption keys tied to the attack. Management has already accepted the short delay, so the responder’s job now is to grab the evidence most likely to disappear, using trusted tools so the suspect system’s own binaries can’t lie.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Cutting the network drops the live connections that are themselves evidence, and management has already decided preservation comes first.</li><li><strong>C.</strong> Any shutdown, graceful or not, wipes RAM and loses the most volatile evidence before it is captured.</li><li><strong>D.</strong> Event logs on disk are far less volatile than memory, so collecting them first risks losing what disappears fastest.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the order of volatility from RFC 3227 and whether you can resist the instinct to stop the attack when the stem has already settled that question. ISC2 likes evidence questions where the technically urgent action destroys the case, because a security professional has to know when preservation outranks cleanup.</p>
 <p class="q-more">Topic: Order of volatility. <a href="/domain-7-security-operations/#how-should-you-collect-and-handle-digital-evidence">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>Domain 8.</strong> <span class="q-level q-hard">Hard</span> Your company is starting a project to build a customer portal that will store payment card data. The project sponsor tells you security can review the system once developers have a working build, so the design work isn’t slowed down. The project is still in initiation. As the security manager, what should you do FIRST?</p>
 <ol type="A"><li>Agree, and schedule SAST and a full manual code review for the first working build</li><li>Join the project now to define security and compliance requirements with the business owner</li><li>Commission a penetration test before go-live to validate the controls</li><li>Ask the developers to follow the OWASP Top 10 and secure coding standards while they write the code</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Security requirements belong at initiation and in the requirements phase, because a flaw gets more expensive to fix with every phase it survives. A portal that stores card data also has compliance obligations that shape the design, so they need to be written down before design starts. Later reviews and tests then verify requirements that already exist.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> SAST and code review are good controls, but starting there means security first looks at the system after the design is locked.</li><li><strong>C.</strong> A penetration test before go-live is valuable verification, but it is the most expensive point to discover a design flaw.</li><li><strong>D.</strong> The OWASP Top 10 is an awareness document, not a set of project requirements, and it skips the business and compliance requirements entirely.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the “shift left” principle, the single idea most Domain 8 questions hang on. ISC2 adds pressure from a sponsor so the late options feel reasonable, and rewards the candidate who places security at the start of the life cycle.</p>
 <p class="q-more">Topic: Security in the SDLC. <a href="/domain-8-software-development-security/#why-should-security-be-built-into-requirements-and-design-in">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <p>Got most of these right? Move on to the full sets. Missed several? Read the Key Concepts tab for those domains first, then come back to the questions.</p>

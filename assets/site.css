@@ -325,3 +325,7 @@ details p { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; backgroun
 .q-hard { background: #fff1f2; color: #be123c; }
 .q-medium { background: #fff7ed; color: #c2410c; }
 .q-more { font-size: 0.9rem; }
+.q-answer { margin-top: 12px; padding: 16px 18px; border-radius: 12px; background: #eef3ff; border-left: 3px solid var(--blue); }
+.q-answer p { margin: 0 0 10px; padding: 0; background: none; border: 0; border-radius: 0; }
+.q-answer ul { margin: 0 0 10px; }
+.q-answer .q-more { margin: 4px 0 0; }

@@ -269,180 +269,210 @@
 <p><strong>1.</strong> <span class="q-level q-hard">Hard</span> A bank is moving its customer account database to a new platform. The database administrator proposes the label Internal, the CISO argues for Confidential, and the IT operations manager who will host the platform wants the level settled before cutover. Who should make the final classification decision?</p>
 <ol type="A"><li>The CISO, because the security team owns the classification policy</li><li>The database administrator, who knows exactly which fields the database holds</li><li>The senior manager accountable for the customer accounts business</li><li>The IT operations manager, as custodian of the platform hosting the data</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> The data owner, the senior business manager accountable for the data, decides its classification. The CISO writes the policy and advises which level the criteria point to, and the administrator and operations team supply facts about the data, but none of them carry accountability for the business asset.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Security writes the classification policy and advises, but owning the policy isn’t the same as owning the data being classified.</li><li><strong>B.</strong> The administrator’s knowledge of the fields is useful input, but administrators grant access as the owner directs and don’t set classification.</li><li><strong>D.</strong> The operations manager is acting as custodian, who protects the data once it’s classified but doesn’t decide its level.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the owner versus custodian split under pressure from several people who all sound qualified. ISC2 writes these with a technical expert and a security leader in the stem because the exam rewards placing the decision with the accountable business owner, not with whoever knows the most or shouts the loudest.</p>
 <p class="q-more">Topic: Who classifies data. <a href="#what-is-data-classification-and-who-decides-it">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>2.</strong> <span class="q-level q-hard">Hard</span> After a sales representative emailed a customer list to a personal account, leadership approved a budget for data loss prevention and shortlisted two vendors. They want it running this quarter. What should the security manager do FIRST?</p>
 <ol type="A"><li>Confirm the customer data is identified, located and classified</li><li>Select the vendor with the higher detection rate in testing</li><li>Deploy endpoint agents in monitor mode to collect a baseline</li><li>Block all email attachments to external domains until DLP is live</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> DLP can only enforce rules about data it can recognize, and it learns what sensitive looks like from classification and from knowing where that data lives. Without that groundwork every later step produces noise or misses the data that matters, so it comes first even with budget and vendors ready.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Detection rate means little until you know which data the tool must detect, so vendor selection is premature.</li><li><strong>C.</strong> Monitor mode is a reasonable rollout step, but the agents need classification rules to know what they’re watching for.</li><li><strong>D.</strong> A blanket block is a heavy technical reaction that disrupts the business and still doesn’t tell anyone where the sensitive data is.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the FIRST step in deploying a data protection tool. ISC2 asks this pattern often because candidates with tool experience jump to configuration, while the exam expects the management groundwork, classification, to come before any product.</p>
 <p class="q-more">Topic: DLP prerequisites. <a href="#how-do-drm-dlp-and-casb-protect-data">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>3.</strong> <span class="q-level q-hard">Hard</span> A company is reselling 400 laptops whose self-encrypting SSDs held internal business data. Finance wants the drives sold with the laptops to protect resale value, and the asset team needs a method that is fast and meets NIST SP 800-88 purge. Which method is BEST?</p>
 <ol type="A"><li>Degauss each drive with a high-strength degausser, then reimage it</li><li>Overwrite each drive three times with zeros and verify the pass</li><li>Disintegrate the drives and sell the laptops with new SSDs</li><li>Run the drive’s cryptographic erase to destroy its media encryption key</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Crypto erase destroys the media encryption key on a self-encrypting drive, leaving only unreadable ciphertext, and NIST counts a properly implemented crypto erase as purge. It takes seconds per drive and leaves the SSD usable, which matches every constraint in the stem.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> SSDs store data as electrical charge in flash cells, so a degausser has no effect on them at all.</li><li><strong>B.</strong> Wear leveling, over-provisioning and remapped blocks leave areas an overwrite never reaches, so the pass can report success while data remains.</li><li><strong>C.</strong> Disintegration is more secure, but it destroys the drives the business wants to sell, so it isn’t the best fit for this scenario.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests matching a sanitization method to both the media type and the business goal. ISC2 likes SSD questions because degaussing and overwriting are familiar answers from the hard drive era, and the exam checks whether you know why they fail on flash.</p>
 <p class="q-more">Topic: SSD sanitization. <a href="#why-doesnt-degaussing-work-on-ssds-and-what-is-crypto-erase">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>4.</strong> <span class="q-level q-medium">Medium</span> A retailer in the European Union hires a payroll company. The retailer decides which employees are paid and which data is sent. The payroll company calculates pay only as the retailer instructs and, with the retailer’s written authorization, stores the data with a hosting provider. Under GDPR, how is the payroll company BEST described?</p>
 <ol type="A"><li>A joint controller, because it performs the calculations itself</li><li>A processor acting under the retailer’s documented instructions</li><li>A controller, because it holds the employee records on its systems</li><li>A subprocessor, because it relies on an authorized hosting provider</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> A processor handles personal data on behalf of the controller and follows only its documented instructions, which is exactly what the payroll company does. The retailer decides why and how the data is processed, so it remains the controller.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Joint controllers decide purposes together, and doing the work isn’t the same as deciding why it’s done.</li><li><strong>C.</strong> Holding data on your systems doesn’t make you a controller, since the deciding role, not possession, defines a controller.</li><li><strong>D.</strong> The hosting provider is the subprocessor here, engaged by the payroll company with the retailer’s authorization.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the controller and processor definitions when the stem adds details that sound like control, such as doing the work or holding the data. ISC2 uses these to check whether you anchor on who decides purposes and means, the one fact that defines the role.</p>
 <p class="q-more">Topic: GDPR processor. <a href="#what-is-the-difference-between-a-gdpr-controller-and-a-proce">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>5.</strong> <span class="q-level q-medium">Medium</span> A classification authority reviews a report and judges that its unauthorized disclosure could reasonably be expected to cause serious damage to national security. A contractor on the team, used to her company’s commercial scheme, suggests Confidential because it’s “the top level.” Which level should the report receive?</p>
 <ol type="A"><li>Confidential</li><li>Top Secret</li><li>Secret</li><li>Controlled Unclassified Information</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> In the United States government scheme, Secret is the level tied to serious damage. Top Secret is tied to exceptionally grave damage and Confidential to damage, so the stated harm points straight to Secret.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Confidential is the lowest classified government level, tied to damage, even though many commercial schemes use the same word for their top level.</li><li><strong>B.</strong> Top Secret is reserved for exceptionally grave damage, which is more than the authority judged here.</li><li><strong>D.</strong> CUI covers sensitive information that isn’t classified, and this report meets the threshold for classification.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the exact damage wording of the government ladder plus the Confidential trap. ISC2 tests this as one of the few pure memorization items in the domain, and the commercial confusion in the stem is the reason people miss it.</p>
 <p class="q-more">Topic: Government classification. <a href="#what-are-the-government-and-commercial-classification-levels">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>6.</strong> <span class="q-level q-hard">Hard</span> An agency starts from the NIST SP 800-53B moderate baseline. In one review session the team removes the wireless access controls because the facility has no wireless networks, sets the account lockout threshold to 5 failed attempts, and adds network isolation for a legacy system that can’t support multifactor authentication. Which term BEST describes the removal of the wireless controls specifically?</p>
 <ol type="A"><li>Tailoring</li><li>Scoping</li><li>Compensating</li><li>Categorization</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Removing baseline controls that don’t apply to the environment is scoping. Setting the lockout value and adding isolation for the legacy system are tailoring activities, the second one through a compensating control.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> NIST treats scoping as one step inside tailoring, but the exam separates them, and adjusting controls that remain is what it calls tailoring.</li><li><strong>C.</strong> The isolation for the legacy system is the compensating control, not the removal of controls that never applied.</li><li><strong>D.</strong> Categorization with FIPS 199 happens before this, when the system is rated low, moderate or high to pick the baseline.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests telling apart look-alike terms when all of them happen in the same scenario. ISC2 puts several correct activities in one stem so that you must map each action to its precise name, which is how the exam separates real understanding from vague familiarity.</p>
 <p class="q-more">Topic: Scoping vs tailoring. <a href="#what-is-the-difference-between-scoping-and-tailoring">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>7.</strong> <span class="q-level q-hard">Hard</span> A records manager has a destruction vendor booked for next week to dispose of project records under a board-approved retention schedule. Legal then sends a hold notice covering those project records. What should the records manager do FIRST?</p>
 <ol type="A"><li>Proceed with destruction, since the board approved the schedule</li><li>Ask IT to copy the records to offsite backup before destruction</li><li>Ask the data owner to decide whether the hold should apply</li><li>Suspend destruction of the covered records and preserve them</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> A legal hold overrides the retention schedule, so the covered records must be preserved in their original form starting now. Destroying them after the hold could be treated as spoliation of evidence, whatever the schedule says.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Board approval of the schedule doesn’t outrank a legal duty to preserve evidence once litigation is reasonably expected.</li><li><strong>B.</strong> Extra copies don’t stop destruction of the originals and can create new discovery problems.</li><li><strong>C.</strong> The owner normally makes data decisions, but a legal hold isn’t optional, so there is no decision for the owner to make before preserving.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the priority of legal duty over internal policy. ISC2 includes the owner option on purpose, because the manager mindset usually sends decisions to the owner, and this question checks that you know legal obligations come ahead of governance choices.</p>
 <p class="q-more">Topic: Legal hold. <a href="#what-happens-at-each-stage-of-the-data-lifecycle">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>8.</strong> <span class="q-level q-hard">Hard</span> You’re the security manager. A server running a critical application reaches end of support next month, the vendor offers no extended support, and the replacement won’t be ready for nine months. What is the BEST course of action?</p>
 <ol type="A"><li>Get the owner’s documented risk acceptance and isolate the server</li><li>Keep running the server unchanged until the replacement arrives</li><li>Shut the server down on the end of support date to remove the risk</li><li>Remove the server from the asset inventory since it’s no longer supported</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> The owner must make an informed, documented decision to keep running an unsupported system, and security reduces exposure with compensating controls such as isolation, restricted access and closer monitoring. That keeps the business running while the risk is known, owned and reduced.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Running an unpatched system with no decision and no extra controls is the undocumented failure the exam wants you to spot.</li><li><strong>C.</strong> Shutting down a critical application is very secure but ignores the business need and isn’t the security manager’s call.</li><li><strong>D.</strong> Unsupported assets still need tracking, and dropping them from inventory hides the risk instead of managing it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests risk handling for end of support assets, which mixes asset retention with Domain 1 risk ownership. ISC2 puts a very secure but disruptive option next to the managed one to see whether you choose the appropriate answer over the most secure one.</p>
 <p class="q-more">Topic: End of support. <a href="#how-do-end-of-life-and-end-of-support-affect-asset-retention">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>9.</strong> <span class="q-level q-medium">Medium</span> An analytics team wants to share a customer dataset with a university. Legal says the shared copy must no longer be personal data under GDPR. Which technique could achieve that?</p>
 <ol type="A"><li>Pseudonymize the records and keep the relinking key in a separate vault</li><li>Tokenize direct identifiers through a secured token vault</li><li>Anonymize the data so nobody can reasonably re-identify a person</li><li>Encrypt the dataset with AES-256 and share the key securely</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Only properly anonymized data falls outside GDPR, because nobody can reasonably link it back to a person. Every other option keeps a way back to the individual, so the data stays personal data.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Pseudonymized data can be relinked with the separately held key, so GDPR still treats it as personal data.</li><li><strong>B.</strong> Tokenized data can be reversed through the vault, so it remains personal data for whoever can reach the vault.</li><li><strong>D.</strong> Encryption protects confidentiality, but the university can decrypt it, so the data is plainly still personal data.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the privacy technique that changes legal status, not just risk. ISC2 lists several protective techniques because they all sound privacy friendly, and the exam checks whether you know that reversibility is the deciding factor.</p>
 <p class="q-more">Topic: Anonymization. <a href="#what-is-the-difference-between-pseudonymization-anonymizatio">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>10.</strong> <span class="q-level q-hard">Hard</span> A hospital runs analytics on patient records in a public cloud. Data is encrypted at rest and in transit. The risk assessment flags that a privileged insider at the provider could read records from memory while analytics jobs run. Which control BEST addresses that gap?</p>
 <ol type="A"><li>Full disk encryption on the cloud storage volumes</li><li>A hardware trusted execution environment for the workloads</li><li>Moving the analytics traffic to TLS 1.3 with mutual authentication</li><li>Tokenizing patient identifiers before they reach storage</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> The gap is data in use, records sitting decrypted in memory while the CPU works on them. A trusted execution environment, the basis of confidential computing, protects code and data in memory from the host, which is exactly the insider threat described.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Disk encryption protects data at rest, which the hospital already has, and does nothing once data is loaded into memory.</li><li><strong>C.</strong> TLS protects data in transit, the other state already covered, and doesn’t touch data in memory.</li><li><strong>D.</strong> Tokenizing identifiers lowers what an insider learns, but the clinical data itself would still sit readable in memory during processing.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests matching a control to the data state described. ISC2 wraps this in a scenario where two states are already covered, so you must identify the remaining state and its control instead of picking the most familiar encryption answer.</p>
 <p class="q-more">Topic: Data in use. <a href="#how-do-you-protect-data-at-rest-in-transit-and-in-use">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>11.</strong> <span class="q-level q-medium">Medium</span> Staff are uploading company files to personal cloud storage and collaboration apps that IT never approved. Management wants to know which cloud services are in use and to enforce policy on them. Which tool is the BEST fit?</p>
 <ol type="A"><li>Digital rights management on sensitive documents</li><li>Network DLP at the email gateway</li><li>A network intrusion detection system</li><li>A cloud access security broker</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> A CASB sits between users and cloud services, discovers shadow IT and enforces policy on cloud apps, through a proxy or through the services’ APIs. Both needs in the stem, visibility and enforcement, are what it’s built for.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> DRM protects individual files wherever they go but doesn’t show which cloud services people use.</li><li><strong>B.</strong> Email gateway DLP watches one channel, email, and won’t see or govern uploads to cloud apps.</li><li><strong>C.</strong> An intrusion detection system looks for attacks, not for which sanctioned or unsanctioned cloud services staff use.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests telling apart three data protection tools that are easy to blur together. ISC2 asks for the BEST fit because several tools reduce data loss in some way, and only one is designed for cloud service visibility.</p>
 <p class="q-more">Topic: CASB. <a href="#how-do-drm-dlp-and-casb-protect-data">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>12.</strong> <span class="q-level q-hard">Hard</span> Hard drives that stored top secret data are being retired and will never be reused. An administrator argues that degaussing is enough because it already defeats laboratory recovery. Which NIST SP 800-88 category fits BEST?</p>
 <ol type="A"><li>Destroy, using a method that leaves no readable pieces</li><li>Purge, by degaussing each drive with an approved degausser</li><li>Clear, by overwriting all user addressable storage</li><li>Clear, then store the drives in a locked cabinet</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> For the most sensitive data with no plan to reuse the media, destruction gives the highest assurance and costs the business nothing it wanted to keep. Purge is the right category when media must stay usable, which isn’t a requirement here.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Degaussing is a purge method, but many degaussers can’t handle modern high-density drives, and there’s no reuse to justify accepting that leftover risk.</li><li><strong>C.</strong> Clearing only protects against simple recovery with standard tools, which is far too weak for top secret data.</li><li><strong>D.</strong> Locking cleared drives away adds physical protection but still leaves data recoverable in a laboratory.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests choosing a sanitization category from sensitivity and the media’s next destination. ISC2 includes a respectable purge option because the skill is weighing reuse against residual risk, not just knowing the three category names.</p>
 <p class="q-more">Topic: Choosing sanitization. <a href="#what-is-data-remanence-and-how-do-clearing-purging-and-destr">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>13.</strong> <span class="q-level q-medium">Medium</span> At a hospital, one staff member runs nightly backups, applies the access permissions the records director approved and keeps the database servers patched. A colleague maintains the data definitions and fixes record quality errors. Which role does the FIRST person hold?</p>
 <ol type="A"><li>Data steward</li><li>Data owner</li><li>Data custodian</li><li>System owner</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> The custodian carries out day to day protection to the owner’s requirements, which covers backups, access controls and patching. The records director is the owner who decided, and the colleague who manages definitions and quality is the steward.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> The steward is the colleague in the stem, focused on data quality, metadata and correct use rather than running technical controls.</li><li><strong>B.</strong> The owner is the records director, who approved the permissions, not the person who applied them.</li><li><strong>D.</strong> A system owner is the manager accountable for the system having proper controls, not the person performing the daily work.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests reading the verbs in a role description. ISC2 describes people by what they do, and the exam expects you to map performs and maintains to custodian and decides and approves to owner.</p>
 <p class="q-more">Topic: Data custodian. <a href="#what-is-the-difference-between-a-data-owner-and-a-data-custo">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>14.</strong> <span class="q-level q-hard">Hard</span> A backup tape is almost entirely public marketing material, plus one small folder of Secret engineering designs stored in an encrypted container. The operations lead suggests marking the tape by its majority content to keep shipping simple. How should the tape be marked?</p>
 <ol type="A"><li>Public, since nearly all of the contents are public</li><li>Secret, the highest classification of any data on the tape</li><li>Two labels, Public and Secret, so handlers see both</li><li>Secret on the folder only, and Public on the tape itself</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> Media holding mixed data is marked and handled at the highest classification it contains. The tape will be shipped, stored and eventually destroyed as a single object, so it has to be protected at the Secret level regardless of how much of it is public.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Majority content doesn’t set the level, and a Public marking would send Secret designs through public handling.</li><li><strong>C.</strong> Dual labels look thorough, but the handler still has to protect the whole tape at Secret, so they add confusion and no protection.</li><li><strong>D.</strong> Handlers see the outside of the tape, so a Public outer marking would drive the wrong storage, transport and destruction.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the high water mark rule for mixed media. ISC2 adds the encryption detail so the lower marking feels defensible, which checks whether you apply the handling rule instead of reasoning around it.</p>
 <p class="q-more">Topic: Mixed media marking. <a href="#what-is-the-difference-between-marking-labeling-and-handling">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>15.</strong> <span class="q-level q-hard">Hard</span> During an office move, staff find a box of unlabeled backup tapes in a storage room. Nobody remembers what’s on them, and the facilities manager wants the room empty by Friday. What should the security manager do FIRST?</p>
 <ol type="A"><li>Degauss the tapes, since nobody can say what they contain</li><li>Restore a tape on a test server to find out what it holds</li><li>Ship the tapes to offsite storage with the other backups</li><li>Secure them as sensitive and work to identify the owner and contents</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Unmarked media is treated as sensitive until someone identifies it, and the owner then decides classification, retention and disposal. Securing the tapes protects them now without destroying anything that might be under a retention requirement or legal hold.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Degaussing feels safe, but the tapes could be under a retention rule or legal hold, and destroying them blind could break the law.</li><li><strong>B.</strong> Restoring is part of identification, but doing it first exposes possibly sensitive data to whoever runs the restore before anyone owns the decision.</li><li><strong>C.</strong> Shipping unknown media offsite moves it out of your control without knowing its classification or handling needs.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the default handling rule for unknown media and the FIRST step under time pressure. ISC2 adds a deadline so the fast technical options look attractive, and the exam rewards protecting first and letting the owner decide.</p>
 <p class="q-more">Topic: Unmarked media. <a href="#what-is-the-difference-between-marking-labeling-and-handling">Read the lesson section</a>.</p>
+</div>
 </details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">

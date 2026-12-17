@@ -302,180 +302,210 @@
 <p><strong>1.</strong> <span class="q-level q-hard">Hard</span> A company links its two offices over the internet with a pair of VPN gateways. The requirements are to encrypt all traffic between the sites and to keep each site’s internal IP addressing hidden from anyone watching the internet path. Which IPsec configuration BEST meets both requirements?</p>
 <ol type="A"><li>AH in tunnel mode</li><li>ESP in transport mode</li><li>ESP in tunnel mode</li><li>AH and ESP together in transport mode</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> ESP is the IPsec protocol that provides confidentiality, and tunnel mode encrypts the entire original packet, including the internal source and destination addresses, then wraps it in a new header carrying the gateways’ public addresses. Gateway to gateway links are exactly what tunnel mode is for.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> AH provides integrity and authentication with no encryption, so the traffic stays readable even though tunnel mode adds a new outer header.</li><li><strong>B.</strong> Transport mode encrypts the payload but keeps the original IP header, so internal addresses stay visible, and it’s meant for host to host links.</li><li><strong>D.</strong> Adding AH brings integrity over the header but no extra confidentiality, and transport mode still exposes the original addresses.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests two separate choices at once, protocol and mode, which is how ISC2 likes to probe IPsec. Many candidates know ESP encrypts but forget that transport mode leaves the original header in place, so the question checks whether you can map each requirement to the right setting.</p>
 <p class="q-more">Topic: IPsec protocol and mode. <a href="#how-does-ipsec-work-and-what-is-the-difference-between-ah-an">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>2.</strong> <span class="q-level q-hard">Hard</span> After a new voice system goes live, users report choppy, broken-up calls during the afternoon backup window. Monitoring shows the WAN link at 35% utilization, average latency well within the voice target and almost no packet loss. Which metric should the network team investigate FIRST?</p>
 <ol type="A"><li>Variation in delay between consecutive voice packets</li><li>Average round-trip latency across the WAN link</li><li>Total bandwidth of the WAN link</li><li>Signal-to-noise ratio on the copper cabling inside the office</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> Choppy audio with acceptable average latency and spare capacity points to jitter, the variation in latency between packets. Bursty backup traffic makes voice packets arrive unevenly even when the average looks fine, and real-time media can’t buffer much to smooth that out. The usual fix is QoS that gives voice priority.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> The average is already within target, and an average can look healthy while individual packets arrive at very uneven intervals.</li><li><strong>C.</strong> Utilization is only 35%, so the link has spare capacity and bandwidth isn’t the limit.</li><li><strong>D.</strong> Low SNR mainly causes errors and retransmissions, and the near-zero packet loss argues against a signal quality problem.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests telling apart look-alike performance metrics, a known Domain 4 trap. ISC2 puts data in the stem that rules out the tempting answers, so the skill is reading the evidence rather than matching the word “choppy” or “slow” to bandwidth.</p>
 <p class="q-more">Topic: Jitter. <a href="#how-do-you-measure-and-monitor-network-performance">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>3.</strong> <span class="q-level q-medium">Medium</span> An engineer must carve a subnet out of 10.20.0.0/16 for an isolated lab that needs 60 hosts plus one router interface. To limit wasted address space, what is the SMALLEST subnet that fits?</p>
 <ol type="A"><li>/25</li><li>/26</li><li>/27</li><li>/24</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> The lab needs 61 addresses. A /26 leaves 6 host bits, 2 to the power of 6 is 64, and subtracting the network and broadcast addresses leaves 62 usable. Anything smaller runs out and anything larger wastes space.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A /25 gives 126 usable addresses, which works but doubles the space the lab needs.</li><li><strong>C.</strong> A /27 gives only 30 usable addresses (32 minus 2), far short of 61.</li><li><strong>D.</strong> A /24 gives 254 usable addresses, the most wasteful of the options that fit.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the subnet formula, 2 to the power of the host bits minus 2, applied in reverse. The exam keeps subnet math light, but it expects you to size a network correctly and remember the two reserved addresses, which is the step most people drop.</p>
 <p class="q-more">Topic: Subnet sizing. <a href="#what-is-the-difference-between-ipv4-and-ipv6">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>4.</strong> <span class="q-level q-hard">Hard</span> A penetration tester connected to an access port on the user VLAN reaches a restricted server VLAN by sending frames that carry two 802.1Q tags. The outer tag matches the trunk’s native VLAN. Which change BEST prevents this attack?</p>
 <ol type="A"><li>Enable port security so each access port accepts only a small, fixed number of MAC addresses</li><li>Turn on Dynamic ARP Inspection on the user VLAN</li><li>Apply an ACL on the router that routes between the user and server VLANs</li><li>Set trunk native VLANs to an unused VLAN ID and disable automatic trunk negotiation</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> Double tagging works because the first switch strips the outer tag that matches the native VLAN and forwards the frame across the trunk, where the next switch reads the inner tag and delivers it into the restricted VLAN. Moving the native VLAN to an unused ID removes that match, and turning off automatic trunking blocks the related switch spoofing technique.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Port security defends against MAC flooding, not against manipulated VLAN tags.</li><li><strong>B.</strong> Dynamic ARP Inspection stops ARP poisoning and does nothing about how switches handle 802.1Q tags.</li><li><strong>C.</strong> The frame is delivered at layer 2 across the trunk and never passes through the router, so a router ACL never sees it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests matching an attack to its specific countermeasure when every option is a real switch or network control. ISC2 uses this pattern because candidates who memorize a list of switch security features can’t pick the one that addresses the actual mechanism.</p>
 <p class="q-more">Topic: VLAN hopping. <a href="#which-network-attacks-show-up-on-the-cissp-exam">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>5.</strong> <span class="q-level q-hard">Hard</span> A hardware support vendor needs remote access to maintain a storage array in your data center under a new support contract. The infrastructure team wants to give the vendor an account on the existing employee VPN so work can start this week. As security manager, what should you do FIRST?</p>
 <ol type="A"><li>Approve the VPN account but require MFA and review the vendor’s session logs weekly</li><li>Open RDP on the firewall from the vendor’s office IP address to the array’s management interface</li><li>Define the access scope, logging and vendor duties in an interconnection agreement before building the connection</li><li>Require the vendor to send staff on site for every maintenance task</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Third-party connectivity starts with governance. Agree what the vendor may reach, how sessions are logged and who is responsible for what, and document it in an interconnection security agreement backed by the contract. Only then build a dedicated, time-limited, MFA-protected path to the array alone.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> MFA and log reviews help, but a general employee VPN account still gives a third party broad reach into the internal network.</li><li><strong>B.</strong> Exposing RDP to the internet, even from one source address, skips scoping and creates a favorite attack target.</li><li><strong>D.</strong> On-site visits avoid remote risk but are slow and costly, and the business has already agreed to remote support, so this ignores the requirement.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the order of operations for third-party connections, governance and scope before configuration. ISC2 likes FIRST questions where the technical team is already moving, because the manager’s job is to make sure the agreement and the boundaries exist before access is granted.</p>
 <p class="q-more">Topic: Third-party access. <a href="#how-do-you-secure-voice-remote-access-and-third-party-connec">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>6.</strong> <span class="q-level q-hard">Hard</span> A monitoring sensor on one access port suddenly starts seeing traffic meant for other hosts on the same switch. Logs show that just before this, an attacker sent thousands of frames with random source MAC addresses. At which OSI layer is this attack working, and which control BEST addresses it?</p>
 <ol type="A"><li>Layer 2, port security that limits MAC addresses per port</li><li>Layer 3, ACLs on the distribution routers</li><li>Layer 2, Dynamic ARP Inspection on the access switches</li><li>Layer 1, replacing the copper runs with fiber</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> The attacker overflowed the switch’s CAM table, the layer 2 table that maps MAC addresses to ports, so the switch began flooding frames out every port like a hub. Port security caps how many MAC addresses a port can learn, which stops the overflow at its source.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> Switches forward frames by MAC address at layer 2, so router ACLs at layer 3 never see this traffic.</li><li><strong>C.</strong> The layer is right, but Dynamic ARP Inspection validates ARP replies and stops ARP poisoning, not CAM table overflow.</li><li><strong>D.</strong> The attack abuses switch logic, not the cable, so changing the medium doesn’t help.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests placing a device and an attack on the right OSI layer, then choosing a control that works there. ISC2 pairs layer questions with countermeasures so that knowing “switches are layer 2” isn’t enough without knowing what the switch actually does.</p>
 <p class="q-more">Topic: OSI layer placement. <a href="#how-do-the-osi-and-tcp-ip-models-compare">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>7.</strong> <span class="q-level q-hard">Hard</span> A small office uses WPA2-Personal with a shared passphrase and has no authentication server and no budget for one. The owner worries that an attacker in the parking lot could capture the handshake and crack the passphrase offline. What is the BEST improvement?</p>
 <ol type="A"><li>Keep WPA2-Personal and switch to a longer, random passphrase</li><li>Move to WPA3-Personal, which uses SAE</li><li>Enable protected management frames on the existing WPA2 network</li><li>Hide the SSID and enable MAC address filtering</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> SAE replaces the pre-shared key handshake with an exchange that gives an attacker nothing to test guesses against offline, so a captured handshake is no longer useful. It also adds forward secrecy, and WPA3 requires protected management frames. It needs no authentication server, which fits the office’s constraint.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A long random passphrase slows offline cracking, but the handshake can still be captured and attacked offline at the attacker’s leisure.</li><li><strong>C.</strong> Protected management frames stop forged deauthentication frames used to force a reconnect, but a handshake captured passively can still be cracked offline.</li><li><strong>D.</strong> Hidden SSIDs still appear in probe traffic and MAC addresses are easy to spoof, so neither affects handshake cracking.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the headline WPA2 versus WPA3 difference under a realistic constraint. ISC2 includes partial fixes that genuinely help, so the skill is picking the option that removes the attack rather than one that only makes it harder.</p>
 <p class="q-more">Topic: WPA2 vs WPA3. <a href="#how-does-wpa3-differ-from-wpa2-and-what-other-wireless-risks">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>8.</strong> <span class="q-level q-medium">Medium</span> A public web server stops accepting new connections. Its connection table is full of half-open TCP sessions from thousands of source addresses that change every few seconds and appear to be spoofed. Which countermeasure MOST directly addresses this attack on the server itself?</p>
 <ol type="A"><li>Add the attacking source addresses to a firewall block list</li><li>Disable directed broadcasts on the perimeter router</li><li>Increase how long the server waits for half-open connections to complete before dropping them</li><li>Enable SYN cookies so the server holds no state until the handshake completes</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> This is a SYN flood. The attacker sends SYNs and never completes the three-way handshake, filling the table of half-open connections. SYN cookies encode the connection details in the server’s reply, so the server stores nothing until a real client completes the handshake.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> The source addresses are spoofed and keep changing, so a block list chases addresses that don’t belong to the real attacker.</li><li><strong>B.</strong> Disabling directed broadcasts stops smurf and fraggle attacks, which rely on broadcast amplification, not half-open TCP sessions.</li><li><strong>C.</strong> A longer wait keeps each half-open entry in the table longer, which makes the exhaustion worse.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests recognizing an attack from its symptoms and picking its specific countermeasure. ISC2 includes other real DoS defenses as distractors, so you have to identify the mechanism, half-open state exhaustion, rather than just the category.</p>
 <p class="q-more">Topic: SYN flood. <a href="#which-network-attacks-show-up-on-the-cissp-exam">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>9.</strong> <span class="q-level q-hard">Hard</span> An attacker compromised one virtual machine in a private cloud cluster and then reached a dozen other VMs on the same hypervisor hosts. None of this traffic passed through the perimeter firewall. Which control would MOST effectively limit this kind of movement in the future?</p>
 <ol type="A"><li>A higher-capacity perimeter firewall with intrusion prevention enabled</li><li>Micro-segmentation with a distributed firewall enforcing policy per workload</li><li>Flow monitoring of traffic between the VMs to alert on unusual connections</li><li>A screened subnet in front of the cluster for all inbound internet traffic</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> The movement was east-west, between workloads inside the data center, which a perimeter device never sees. Micro-segmentation puts enforcement next to each workload, so a compromised VM can only reach what its policy allows. That is the zero trust idea in practice, where no traffic is trusted because of where it comes from.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A perimeter firewall, however large, still inspects only north-south traffic.</li><li><strong>C.</strong> Flow data adds visibility and helps detection, but ISC2 generally prefers a control that prevents the movement over one that watches it.</li><li><strong>D.</strong> A screened subnet controls traffic entering from the internet, which isn’t the path this attacker used.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the difference between north-south and east-west traffic and where each is controlled. ISC2 puts a monitoring option beside a preventive one to see whether you know the exam usually prefers removing the risk over adding visibility.</p>
 <p class="q-more">Topic: East-west traffic. <a href="#how-do-segmentation-and-micro-segmentation-reduce-risk">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>10.</strong> <span class="q-level q-hard">Hard</span> A site-to-site VPN built on IPsec AH worked for years. After the ISP moved both sites behind carrier NAT, every packet fails its integrity check. Management also wants the traffic encrypted next year. What is the BEST change?</p>
 <ol type="A"><li>Replace AH with ESP and enable NAT traversal on UDP 4500</li><li>Switch AH from transport mode to tunnel mode</li><li>Ask the ISP to allow IP protocol 51 through its NAT devices</li><li>Move IKE negotiation from UDP 500 to TCP 500</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: A.</strong> AH protects most of the outer IP header, so when NAT rewrites the address the integrity check fails by design. ESP protects the payload rather than the outer header, works through NAT when wrapped in UDP 4500, and adds the encryption management wants. One change solves both problems.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>B.</strong> In tunnel mode AH still protects the new outer header, and NAT still rewrites it, so the check keeps failing.</li><li><strong>C.</strong> The packets already arrive. The problem is that NAT changes header fields AH authenticates, not that protocol 51 is blocked.</li><li><strong>D.</strong> IKE runs on UDP 500 by design, and the failure is in the AH integrity check, not in key negotiation.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests why AH and NAT don’t mix and which IPsec protocol fixes it. ISC2 often wraps a recall fact like this inside a troubleshooting scenario, so you need to know the reason behind the rule, not just the rule.</p>
 <p class="q-more">Topic: AH and NAT. <a href="#how-does-ipsec-work-and-what-is-the-difference-between-ah-an">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>11.</strong> <span class="q-level q-hard">Hard</span> The CFO’s laptop fails the NAC posture check at 8:50 a.m. because it is missing several critical patches. The CFO has to present to the board at 9:00 and asks the help desk to let the laptop onto the network now. Under the organization’s NAC policy, what should happen FIRST?</p>
 <ol type="A"><li>Grant full access with a documented exception because of the executive’s role</li><li>Permanently block the laptop’s MAC address until it is reimaged</li><li>Place the laptop in the remediation VLAN so it can be patched before joining production</li><li>Disable the switch port and open a ticket with the desktop team</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Pre-admission NAC exists to keep vulnerable devices off production until they meet policy, and noncompliant devices go to a quarantine or remediation VLAN where they can be patched. Seniority doesn’t change the risk the device carries, and remediation is often quick enough to meet the deadline.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Exceptions are a risk decision for the business owner through the exception process, not a help desk shortcut, and full access puts a vulnerable device on production.</li><li><strong>B.</strong> A permanent block is out of proportion for missing patches that remediation can fix.</li><li><strong>D.</strong> Shutting the port blocks everyone using it and gives the laptop no path to get patched.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests following a control’s defined process under pressure from a senior person. ISC2 adds rank and urgency to see whether you let them override policy, and the manager answer applies the policy consistently while still helping the business get its work done.</p>
 <p class="q-more">Topic: NAC remediation. <a href="#how-do-you-secure-network-components-like-media-nac-and-endp">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>12.</strong> <span class="q-level q-hard">Hard</span> An architect proposes replacing the data center’s traditional switches with a software-defined networking (SDN) design. From a risk point of view, what is the MOST important new consideration this design introduces?</p>
 <ol type="A"><li>Every switch must now run its own routing protocol, which multiplies the control plane attack surface</li><li>Traffic is no longer encrypted on the data plane, because SDN removes support for IPsec</li><li>Administrators lose the management plane and must configure each device from a local console</li><li>The central controller and its interfaces become a high-value target that needs strong protection</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> SDN separates the control plane from the data plane and moves routing decisions into a central controller, which talks to switches through a southbound interface and to applications through northbound APIs. Whoever controls the controller controls the network, so it becomes the asset to protect first.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> This describes traditional networking. SDN does the opposite and pulls the control plane out of each switch into the controller.</li><li><strong>B.</strong> SDN neither adds nor removes encryption by itself, and it doesn’t take away IPsec support.</li><li><strong>C.</strong> SDN still has a management plane, and it now includes the controller, so administrators don’t lose it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the defining feature of SDN, separating and centralizing control, and its security consequence. ISC2 rarely stops at definitions in this domain and instead asks what a design choice does to risk, which is the view a security architect is expected to bring.</p>
 <p class="q-more">Topic: SDN risk. <a href="#what-are-the-data-control-and-management-planes">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>13.</strong> <span class="q-level q-medium">Medium</span> An internal audit finds that administrators manage the core routers using Telnet over the production network. You are the security consultant asked for a recommendation. What is the BEST recommendation?</p>
 <ol type="A"><li>Restrict Telnet with router ACLs so that only hosts on the administrator subnet can connect</li><li>Log every Telnet session to a central syslog server for review</li><li>Replace Telnet with SSH and move device management to an out-of-band network</li><li>Move Telnet to a nonstandard port to hide it from scanners</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: C.</strong> Telnet sends credentials and commands in cleartext, so the fix is to remove it. SSH encrypts the session, and out-of-band management takes the management plane off the production path where users and attackers sit. ISC2 prefers the answer that removes a risk over one that limits or watches it.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> ACLs reduce who can connect, but passwords still cross the network in cleartext.</li><li><strong>B.</strong> Logging adds visibility but does nothing to protect the credentials in transit.</li><li><strong>D.</strong> A nonstandard port is obscurity, and the traffic is still cleartext to anyone who captures it.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the exam’s design preference to eliminate a risk rather than add a compensating or detective control. The role matters too, because a consultant recommends the best design and leaves the decision and the work to the organization.</p>
 <p class="q-more">Topic: Secure administration. <a href="#what-are-the-data-control-and-management-planes">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>14.</strong> <span class="q-level q-medium">Medium</span> The network team already uses RADIUS for 802.1X on the wireless network. They now want a separate AAA service for administrators who log in to switches and routers, with per-command authorization and encryption of the entire session payload. Which protocol BEST fits the new requirement?</p>
 <ol type="A"><li>RADIUS with a longer shared secret</li><li>TACACS+</li><li>CHAP</li><li>LDAP over TLS directly from each device</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: B.</strong> TACACS+ runs on TCP 49, encrypts the whole payload and keeps authentication, authorization and accounting separate, which allows authorization decisions per command. That is why it’s the usual choice for administrator access to network gear, while RADIUS remains a good fit for network access such as 802.1X.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> A stronger secret doesn’t change the design. RADIUS still encrypts only the password and combines authentication with authorization.</li><li><strong>C.</strong> CHAP is a challenge and response authentication method, not a full AAA service with authorization and accounting.</li><li><strong>D.</strong> LDAPS protects directory queries, but it isn’t an AAA protocol and offers no per-command authorization or accounting.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the RADIUS versus TACACS+ distinction, one of the most predictable look-alike pairs in Domain 4. The scenario shows both can coexist, so the skill is matching each protocol to the job it was designed for.</p>
 <p class="q-more">Topic: RADIUS vs TACACS+. <a href="#how-do-you-secure-voice-remote-access-and-third-party-connec">Read the lesson section</a>.</p>
+</div>
 </details>
 </div>
 <div class="question">
 <p><strong>15.</strong> <span class="q-level q-hard">Hard</span> Users of an internal recursive DNS resolver are being sent to a fake banking site. Analysis shows forged records were inserted into the resolver’s cache. What is the BEST long-term defense?</p>
 <ol type="A"><li>Enable source port randomization on the resolver</li><li>Increase the cache time to live for all records</li><li>Force all DNS traffic to TCP 53</li><li>Deploy DNSSEC validation on the resolver</li></ol>
 <details><summary>Show answer and explanation</summary>
+<div class="q-answer">
 <p><strong>Answer: D.</strong> DNSSEC lets the resolver verify that records are signed by the authoritative zone, so a forged record fails validation and never enters the cache. It fixes the root of the problem, which is that ordinary DNS answers aren’t authenticated.</p>
 <p class="q-sub">Why the other options are wrong</p>
 <ul class="q-wrong"><li><strong>A.</strong> Port randomization is a real countermeasure, but it only lowers the attacker’s odds of matching a forged reply, while DNSSEC proves the data is genuine.</li><li><strong>B.</strong> A longer TTL keeps whatever is in the cache longer, including poisoned records.</li><li><strong>C.</strong> TCP makes spoofing harder but doesn’t authenticate the answers, and it breaks normal DNS behavior that relies on UDP.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests choosing between two real countermeasures for the same attack. ISC2 rewards the control that authenticates the data over one that makes the attack less likely, which reflects the exam’s general preference for fixing the root cause.</p>
 <p class="q-more">Topic: DNS cache poisoning. <a href="#which-network-attacks-show-up-on-the-cissp-exam">Read the lesson section</a>.</p>
+</div>
 </details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">

@@ -142,7 +142,7 @@ export default [
     center: 'Ethics and people',
     h1: 'CISSP ethics and personnel security mind map',
     metaTitle: 'CISSP Ethics and Personnel Mind Map (Domain 1) | Free',
-    description: 'A free CISSP ethics and personnel mind map: the ISC2 canons in order, hiring to termination, fraud controls, awareness vs training vs education and supply chain risk.',
+    description: 'A free CISSP ethics and personnel mind map: the ISC2 canons in order, hiring to termination, fraud controls, awareness programs and supply chain risk.',
     lesson: 'what-is-the-isc2-code-of-ethics',
     lead: 'Ethics and personnel security are about the people side of Domain 1, and the exam tests the order of the ISC2 canons and the controls that run from hiring to termination. This mind map shows the four canons, the personnel security lifecycle, the controls that catch fraud, the difference between awareness, training and education, and supply chain risk management.',
     branches: [

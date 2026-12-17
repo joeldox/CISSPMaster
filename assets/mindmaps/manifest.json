@@ -2,5 +2,145 @@
   "risk-management": {
     "w": 1280,
     "h": 986
+  },
+  "security-governance": {
+    "w": 1280,
+    "h": 994
+  },
+  "legal-and-privacy": {
+    "w": 1280,
+    "h": 1028
+  },
+  "business-continuity": {
+    "w": 1280,
+    "h": 848
+  },
+  "ethics-and-personnel-security": {
+    "w": 1280,
+    "h": 900
+  },
+  "data-classification": {
+    "w": 1280,
+    "h": 1045
+  },
+  "data-lifecycle-and-sanitization": {
+    "w": 1280,
+    "h": 994
+  },
+  "data-protection-methods": {
+    "w": 1280,
+    "h": 1037
+  },
+  "secure-design-principles": {
+    "w": 1280,
+    "h": 909
+  },
+  "security-models": {
+    "w": 1280,
+    "h": 840
+  },
+  "system-vulnerabilities": {
+    "w": 1280,
+    "h": 1139
+  },
+  "cryptography": {
+    "w": 1280,
+    "h": 943
+  },
+  "pki-and-digital-signatures": {
+    "w": 1280,
+    "h": 814
+  },
+  "cryptanalytic-attacks": {
+    "w": 1280,
+    "h": 805
+  },
+  "physical-security": {
+    "w": 1280,
+    "h": 1241
+  },
+  "osi-model": {
+    "w": 1280,
+    "h": 900
+  },
+  "network-security-devices": {
+    "w": 1280,
+    "h": 1011
+  },
+  "secure-protocols-and-vpns": {
+    "w": 1280,
+    "h": 1063
+  },
+  "wireless-networks": {
+    "w": 1280,
+    "h": 934
+  },
+  "network-attacks": {
+    "w": 1280,
+    "h": 994
+  },
+  "access-control-models": {
+    "w": 1280,
+    "h": 840
+  },
+  "authentication": {
+    "w": 1280,
+    "h": 1097
+  },
+  "sso-and-federation": {
+    "w": 1280,
+    "h": 1054
+  },
+  "identity-lifecycle": {
+    "w": 1280,
+    "h": 925
+  },
+  "security-testing": {
+    "w": 1280,
+    "h": 1114
+  },
+  "vulnerability-management": {
+    "w": 1280,
+    "h": 1190
+  },
+  "audits-and-soc-reports": {
+    "w": 1280,
+    "h": 1139
+  },
+  "investigations-and-forensics": {
+    "w": 1280,
+    "h": 1207
+  },
+  "incident-management": {
+    "w": 1280,
+    "h": 883
+  },
+  "backups-and-recovery-sites": {
+    "w": 1280,
+    "h": 994
+  },
+  "dr-and-bc-testing": {
+    "w": 1280,
+    "h": 917
+  },
+  "security-operations-controls": {
+    "w": 1280,
+    "h": 986
+  },
+  "sdlc-and-devsecops": {
+    "w": 1280,
+    "h": 1242
+  },
+  "application-security-testing": {
+    "w": 1280,
+    "h": 943
+  },
+  "software-vulnerabilities": {
+    "w": 1280,
+    "h": 1182
+  },
+  "databases-and-acquired-software": {
+    "w": 1280,
+    "h": 1054
   }
 }

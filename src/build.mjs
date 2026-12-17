@@ -339,6 +339,10 @@ ${DOMAINS.filter((d) => d.ready).map((d) => `- [Domain ${d.n}: ${d.name}](${SITE
 ## Guides
 ${articles.map((a) => `- [${a.h1}](${SITE.url}/${a.slug}/): ${a.description}`).join('\n')}
 
+## Mind maps
+- [CISSP mind maps for all 8 domains](${SITE.url}/cissp-mind-maps/)
+${MAPS.map((m) => `- [${m.h1}](${SITE.url}/cissp-mind-maps/${m.slug}/): Domain ${m.d.n}`).join('\n')}
+
 ## About
 - [About CISSP Master](${SITE.url}/about/)
 `);

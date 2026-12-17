@@ -113,6 +113,7 @@ export function mindmapBody(map, d, siblings, png) {
     <div class="mindmap-scroll">${mindmapSvg(map)}</div>
     <figcaption>On a phone, scroll sideways to see the whole map.${png ? ` <a href="${png.url}" download>Download the ${esc(map.center.toLowerCase())} mind map (PNG)</a>.` : ''}</figcaption>
   </figure>
+  <script>document.querySelectorAll('.mindmap-scroll').forEach((el) => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; });</script>
 
   <h2>What’s on the ${esc(map.center.toLowerCase())} mind map?</h2>
   <p>The map has ${map.branches.length} branches. Here’s what each one means for the exam, in the same order as the diagram.</p>

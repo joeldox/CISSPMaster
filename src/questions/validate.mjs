@@ -36,7 +36,7 @@ for (const d of DOMAINS) {
     else q.wrong.forEach((w, k) => { if (k === q.answer ? w !== null : !w) fail(`${tag}: wrong[${k}] ${k === q.answer ? 'must be null (correct option)' : 'needs an explanation'}`); });
     if (!['medium', 'hard'].includes(q.level)) fail(`${tag}: level must be medium or hard`); else lv[q.level]++;
     if (ids && q.lesson && !ids.has(q.lesson)) fail(`${tag}: lesson anchor "${q.lesson}" not found on the domain page`);
-    const text = [q.stem, ...(q.options || []), q.why, ...(q.wrong || []).filter(Boolean), q.tests, q.topic].join(' ');
+    const text = [q.stem, ...(q.options || []), q.why, ...(q.wrong || []).filter(Boolean), q.tests, q.topic, q.debate || ''].join(' ');
     const plain = text.replace(/<[^>]+>/g, ' ');
     if (/[—–…→]/.test(plain)) fail(`${tag}: dash, ellipsis or arrow in text`);
     if (/;/.test(plain.replace(/&[a-z#0-9]+;/gi, ''))) fail(`${tag}: semicolon in text`);

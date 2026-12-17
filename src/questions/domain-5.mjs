@@ -59,6 +59,7 @@ export default [
     wrong: [null, 'Forged tickets would let an attacker in, not lock legitimate users out, and nothing in the scenario points to an attack.', 'The network team confirmed no firewall changes, and a restore doesn’t change port rules on its own.', 'This describes a symptom rather than a cause, and the snapshot restore points to time as the reason.'],
     tests: 'It tests your knowledge of Kerberos’s dependency on synchronized clocks. ISC2 favors troubleshooting scenarios like this because they check whether you understand why the protocol works, not just its steps.',
     lesson: 'how-does-kerberos-work',
+    debate: 'A restored domain controller can also cause directory replication problems, which experienced administrators may think of first. None of the options offers that, and among the four, clock skew best explains every user failing at once with correct passwords.',
   },
   {
     id: 'd5-007', topic: 'OAuth delegation', level: 'hard',

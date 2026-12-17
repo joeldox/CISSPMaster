@@ -27,6 +27,7 @@ export default {
 <ul>
 <li>You can’t go back. Once you answer a question and move on, it’s locked. There’s no flagging items to review at the end, so commit to each answer before you click.</li>
 <li>The length varies. The exam can end anywhere from 100 to 150 items, and you get 3 hours in total.</li>
+<li>Some questions don’t count. ISC2 says every exam includes 25 unscored pretest items it’s evaluating for future exams, mixed in with the scored ones so you can’t tell them apart. A question that seems to have two right answers may be one of them, so give it your best answer and move on.</li>
 <li>Ending early isn’t a verdict on its own. The test stops once it’s confident about your result, and that can happen for strong candidates and weak candidates alike. Ending at 100 doesn’t mean you passed, and going to 150 doesn’t mean you failed.</li>
 <li>Questions will feel hard. Because the exam pushes difficulty up when you’re doing well, most candidates leave feeling unsure. That feeling isn’t a reliable signal either.</li>
 </ul>

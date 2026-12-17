@@ -298,6 +298,7 @@ export default [
     wrong: ['Dual control is about people acting together, and the stem stresses how knowledge of the key is divided, not a joint action.', 'Key escrow places a copy of the key with a trusted third party, which isn’t happening here.', null, 'Key recovery lets authorized staff restore a lost key, which is a separate capability from how the key is held.'],
     tests: 'It tests two look-alike key management terms that often appear together. ISC2 asks you to separate them by what the stem emphasizes, knowledge versus joint action, and reading for that emphasis is a skill the exam rewards across many domains.',
     lesson: L.keys,
+    debate: 'Dual control is a reasonable reading too, because using the key needs all three officers together. The stem stresses that no one ever sees the other components, which points to split knowledge as the MOST direct match. Real key ceremonies usually apply both principles at once.',
   },
   {
     id: 'd3-029', topic: 'Cryptanalytic attacks', level: 'medium',

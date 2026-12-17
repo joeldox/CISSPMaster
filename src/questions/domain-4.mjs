@@ -49,6 +49,7 @@ export default [
     wrong: ['MFA and log reviews help, but a general employee VPN account still gives a third party broad reach into the internal network.', 'Exposing RDP to the internet, even from one source address, skips scoping and creates a favorite attack target.', null, 'On-site visits avoid remote risk but are slow and costly, and the business has already agreed to remote support, so this ignores the requirement.'],
     tests: 'It tests the order of operations for third-party connections, governance and scope before configuration. ISC2 likes FIRST questions where the technical team is already moving, because the manager’s job is to make sure the agreement and the boundaries exist before access is granted.',
     lesson: 'how-do-you-secure-voice-remote-access-and-third-party-connec',
+    debate: 'Requiring MFA and reviewing session logs, option A, is a sound set of controls, and many teams would accept it. The exam rewards agreeing scope and responsibilities before any connection exists, because controls added to an undefined arrangement tend to stay loose.',
   },
   {
     id: 'd4-006', topic: 'OSI layer placement', level: 'hard',

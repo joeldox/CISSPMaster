@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const L = ['A', 'B', 'C', 'D'];
+export const DEBATE = 'That’s part of the CISSP. Several answers can be defensible, and the exam asks for the BEST one by ISC2’s reasoning. Every exam also includes 25 unscored pretest items that ISC2 is still evaluating, so a question where two answers both look right may be one of those.';
 const DIR = dirname(fileURLToPath(import.meta.url));
 
 export async function loadBanks(DOMAINS) {
@@ -29,7 +30,7 @@ ${stem}
 <ul class="q-wrong">${q.wrong.map((w, k) => (w ? `<li><strong>${L[k]}.</strong> ${w}</li>` : '')).join('')}</ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>${q.tests}</p>
-<p class="q-more">Topic: ${q.topic}. <a href="${lessonHref}">Read the lesson section</a>.</p>
+${q.debate ? `<p class="q-sub">Could another answer be argued?</p>\n<p>${q.debate} ${DEBATE}</p>\n` : ''}<p class="q-more">Topic: ${q.topic}. <a href="${lessonHref}">Read the lesson section</a>.</p>
 </div>
 </details>
 </div>`;

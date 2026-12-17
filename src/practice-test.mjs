@@ -26,6 +26,7 @@ export const testFaq = [
   { q: 'How many questions are in the CISSP practice test?', a: 'The pool has questions across all eight domains, weighted like the exam, so Domain 1 has the most. You answer as many as you like and stop whenever you want to see your score.' },
   { q: 'How hard are the practice questions?', a: 'They’re written at exam difficulty. Most are scenarios where several options sound right and only one is the BEST answer for the situation, which is how the real CISSP is written.' },
   { q: 'Does a high practice score mean I’ll pass the CISSP?', a: 'Not on its own. Practice scores show your weak domains, but the real exam is adaptive, uses questions you haven’t seen and is scored from 100 to 1000 with 700 to pass.' },
+  { q: 'Does the real CISSP exam have unscored questions?', a: 'Yes. ISC2 says every CISSP exam includes 25 unscored pretest items that it is evaluating for future exams. They look like any other question, so answer every item carefully.' },
   { q: 'Are these real CISSP exam questions?', a: 'No. They’re written for this course in the style of the exam. Real CISSP questions are confidential under the ISC2 candidate agreement.' },
 ];
 
@@ -58,6 +59,11 @@ export function practiceTestBody(questions, DOMAINS) {
 
   <h2>How hard is this CISSP practice test?</h2>
   <p>It’s meant to feel like the exam, not like a quiz. Questions are marked medium or hard, and most are hard. Expect to miss some even on topics you know well, because the trap is usually in the reading, not the fact. If you find yourself getting a domain wrong because two answers both look right, read <a href="/how-to-think-like-a-manager-cissp/">how to think like a manager on the CISSP</a>, which explains the priority order ISC2 uses.</p>
+
+  <h2>Why do some CISSP questions have two answers that look right?</h2>
+  <p>Because that’s how the exam is built. Many CISSP questions offer two or three reasonable actions and ask for the BEST one, and experienced professionals sometimes disagree about which that is. The exam rewards ISC2’s reasoning: people’s safety first, then legal and ethical duty, then governance and process, then the technical fix.</p>
+  <p>There’s a second reason. ISC2 says every CISSP exam includes 25 pretest items that are unscored while ISC2 evaluates them for future exams, and you can’t tell which ones they are (<a href="https://www.isc2.org/certifications/computerized-adaptive-testing" target="_blank" rel="noopener">ISC2 adaptive testing FAQ</a>). Some of those questions are still being refined, so a question that feels like it has two right answers may not even count. Answer it as well as you can and move on, because the next one might.</p>
+  <p>Where a question in this test has a genuinely arguable alternative, the explanation says so under “Could another answer be argued?” and explains why the keyed answer is still the better choice for the exam.</p>
 
   <h2>What practice score means you’re ready for the CISSP?</h2>
   <p>There’s no official cut-off for practice tests, and any number someone quotes is a rule of thumb, not an ISC2 figure. Better signs are steady results across all eight domains, no domain far behind the others, and being able to explain why each wrong option is wrong before you open the explanation. The real exam is computerized adaptive testing with 100 to 150 items in three hours, and you need 700 out of 1000. Our guide on <a href="/how-hard-is-the-cissp-exam/">how hard the CISSP exam is</a> explains how the adaptive format works.</p>

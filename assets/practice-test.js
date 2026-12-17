@@ -9,6 +9,7 @@
   const dom = Object.fromEntries(domains.map((d) => [d.n, d]));
   const KEY = 'cisspmaster-practice-test-seen';
   const L = ['A', 'B', 'C', 'D'];
+  const DEBATE = 'That’s part of the CISSP. Several answers can be defensible, and the exam asks for the BEST one by ISC2’s reasoning. Every exam also includes 25 unscored pretest items that ISC2 is still evaluating, so a question where two answers both look right may be one of those.';
   const only = Number(new URLSearchParams(location.search).get('domain')) || 0;
   const pool = only && dom[only] ? questions.filter((q) => q.d === only) : questions;
 
@@ -89,6 +90,7 @@
         <p>${q.why}</p>
         ${wrongList ? `<p class="pt-sub">Why the other options are wrong</p><ul>${wrongList}</ul>` : ''}
         ${q.tests ? `<p class="pt-sub">Why this is on the exam</p><p>${q.tests}</p>` : ''}
+        ${q.debate ? `<p class="pt-sub">Could another answer be argued?</p><p>${q.debate} ${DEBATE}</p>` : ''}
         <p class="pt-more"><a href="/${d.slug}/#${q.lesson || 'practice'}">Read the Domain ${d.n} lesson on this</a></p>`;
       submit.textContent = 'Next question';
       submit.focus();

@@ -170,6 +170,7 @@ export default [
     wrong: ['Blocking the site on your own is an unapproved change that can tip the coworker off before anyone investigates, and the people who receive the report can order containment quickly.', 'Confronting the coworker can tip them off, lead to destroyed evidence and isn’t the engineer’s call.', null, 'Pulling data from a personal account without authorization could be unlawful and could taint the evidence.'],
     tests: 'It tests the organizational code of ethics part of objective 1.1 and the habit of following the defined process. ISC2 asks this because technical staff often have the access to act on their own, and the exam rewards using the reporting channel over personal intervention.',
     lesson: 'what-is-the-isc2-code-of-ethics',
+    debate: 'A strong case can be made for blocking the upload site first, since it stops more records leaving. On the CISSP, though, acting on your own technical authority in a personnel matter can tip off the coworker and step outside your role, so the exam favors reporting. If your code of conduct authorizes security staff to contain data loss immediately, blocking alongside reporting would be the real world answer.',
   },
   {
     id: 'd1-018', topic: 'Nonrepudiation', level: 'hard',
@@ -290,6 +291,7 @@ export default [
     wrong: ['Even a short window after the news leaves privileged access in the hands of someone with a reason to misuse it.', 'An administrator locked out the night before will notice the first failed login or missing alert and know something is coming, hours before HR has spoken to them.', null, 'Keeping access live through the exit interview puts calm ahead of protecting the organization.'],
     tests: 'It tests timing in the termination process for privileged users. ISC2 asks this because the convenient options all leave a gap, and the exam expects you to coordinate HR and IT so access ends with the notice.',
     lesson: 'what-should-you-know-about-personnel-security',
+    debate: 'Some practitioners would cut a privileged administrator’s access earlier, especially someone with the skill to plant a back door. The CISSP answer times it with the notice, because that closes the gap without warning the person. In practice HR and IT often agree a precise moment just before the meeting, which is the same principle.',
   },
   {
     id: 'd1-030', topic: 'Separation of duties', level: 'hard',

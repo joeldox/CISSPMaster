@@ -29,6 +29,7 @@ export default [
     wrong: ['Recovery is the step after reporting, so restoring now jumps ahead of the sequence despite the business pressure.', 'Fixing the root cause is remediation, which ISC2 places after recovery.', 'Lessons learned is the last step and needs a finished incident to review.', null],
     tests: 'It tests the exact ISC2 order of detection, response, mitigation, reporting, recovery, remediation and lessons learned. The exam asks what comes NEXT in a scenario with business pressure because people answer from habit or urgency rather than from the defined process.',
     lesson: 'what-are-the-incident-management-steps-in-isc2-order',
+    debate: 'In real incidents reporting starts early and runs alongside containment and recovery, so restoring servers next, option A, wouldn’t be wrong in practice. The question asks for the ISC2 order, where reporting follows mitigation, so it rewards knowing the sequence the exam uses.',
   },
   {
     id: 'd7-004', topic: 'RAID fault tolerance', level: 'hard',

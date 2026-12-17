@@ -119,6 +119,7 @@ export default [
     wrong: ['Publishing now hands attackers the details weeks before a patch exists for every unpatched router.', 'A public exploit before a fix gives attackers a ready-made tool and is the least responsible choice.', 'Staying silent forever leaves users unaware and removes the pressure on the vendor, which isn’t disclosure at all.', null],
     tests: 'It tests ethical judgment about disclosure, not just the definition. ISC2 builds in a passed deadline so you have to remember that the deadline serves the goal of protecting users, and the exam favors coordinated disclosure over both extremes.',
     lesson: 'what-happens-after-testing-finds-a-problem',
+    debate: 'Some researchers argue that a deadline is a deadline and that publishing on schedule keeps vendors honest. The CISSP leans toward the outcome that best protects the public, which here is a short, firm extension. If the vendor were stalling or the flaw were being exploited, publishing would become the stronger answer.',
   },
   {
     id: 'd6-013', topic: 'Test knowledge levels', level: 'hard',
@@ -129,6 +130,7 @@ export default [
     wrong: ['Black box would give testers little beyond a target, and blind means the security staff know a test is coming.', null, 'White box would include full knowledge, such as source code and administrator access.', 'In a targeted test both sides know and work together, which isn’t true when the SOC is uninformed.'],
     tests: 'It tests two separate scales that candidates often blend together: tester knowledge and defender awareness. ISC2 pairs them in one question to check that you can place a scenario on both at once.',
     lesson: 'what-is-the-difference-between-black-box-white-box-and-gray-',
+    debate: 'Some references define double-blind more strictly, with testers also limited to public information. Under that reading none of the options fits perfectly. This course treats tester knowledge and defender awareness as two separate scales, and on that basis gray box, double-blind is the best match.',
   },
   {
     id: 'd6-014', topic: 'Audit evidence', level: 'hard',

@@ -356,7 +356,7 @@
 </div>
 <div class="question">
 <p><strong>5.</strong> <span class="q-level q-hard">Hard</span> A hardware support vendor needs remote access to maintain a storage array in your data center under a new support contract. The infrastructure team wants to give the vendor an account on the existing employee VPN so work can start this week. As security manager, what should you do FIRST?</p>
-<ol type="A"><li>Approve the VPN account but require MFA and review the vendor’s session logs weekly</li><li>Open RDP on the firewall from the vendor’s office IP address to the array’s management interface</li><li>Define the access scope, logging and vendor duties in an interconnection agreement before building the connection</li><li>Require the vendor to send staff on site for every maintenance task</li></ol>
+<ol type="A"><li>Approve the VPN account but require MFA and review the vendor’s session logs weekly</li><li>Open RDP on the firewall from the vendor’s office IP address to the array’s management interface</li><li>Agree the access scope, logging and vendor duties in writing before any connection is built</li><li>Require the vendor to send staff on site for every maintenance task</li></ol>
 <details><summary>Show answer and explanation</summary>
 <div class="q-answer">
 <p><strong>Answer: C.</strong> Third-party connectivity starts with governance. Agree what the vendor may reach, how sessions are logged and who is responsible for what, and document it in an interconnection security agreement backed by the contract. Only then build a dedicated, time-limited, MFA-protected path to the array alone.</p>
@@ -454,12 +454,12 @@
 </div>
 <div class="question">
 <p><strong>12.</strong> <span class="q-level q-hard">Hard</span> An architect proposes replacing the data center’s traditional switches with a software-defined networking (SDN) design. From a risk point of view, what is the MOST important new consideration this design introduces?</p>
-<ol type="A"><li>Every switch must now run its own routing protocol, which multiplies the control plane attack surface</li><li>Traffic is no longer encrypted on the data plane, because SDN removes support for IPsec</li><li>Administrators lose the management plane and must configure each device from a local console</li><li>The central controller and its interfaces become a high-value target that needs strong protection</li></ol>
+<ol type="A"><li>Every switch must now run its own routing protocol, which multiplies the control plane attack surface</li><li>Programmable flows let the network change so fast that change records may lag behind the real configuration</li><li>Engineers will need new skills, and mistakes during the learning period could cause outages</li><li>The central controller and its interfaces become a high-value target that needs strong protection</li></ol>
 <details><summary>Show answer and explanation</summary>
 <div class="q-answer">
 <p><strong>Answer: D.</strong> SDN separates the control plane from the data plane and moves routing decisions into a central controller, which talks to switches through a southbound interface and to applications through northbound APIs. Whoever controls the controller controls the network, so it becomes the asset to protect first.</p>
 <p class="q-sub">Why the other options are wrong</p>
-<ul class="q-wrong"><li><strong>A.</strong> This describes traditional networking. SDN does the opposite and pulls the control plane out of each switch into the controller.</li><li><strong>B.</strong> SDN neither adds nor removes encryption by itself, and it doesn’t take away IPsec support.</li><li><strong>C.</strong> SDN still has a management plane, and it now includes the controller, so administrators don’t lose it.</li></ul>
+<ul class="q-wrong"><li><strong>A.</strong> This describes traditional networking. SDN does the opposite and pulls the control plane out of each switch into the controller.</li><li><strong>B.</strong> Change tracking is a real operational concern, but it’s a process issue that is small next to one system that can rewrite the whole network.</li><li><strong>C.</strong> A skills gap is a real transition risk, but it’s temporary and applies to any new technology, while the controller exposure is built into the design.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the defining feature of SDN, separating and centralizing control, and its security consequence. ISC2 rarely stops at definitions in this domain and instead asks what a design choice does to risk, which is the view a security architect is expected to bring.</p>
 <p class="q-more">Topic: SDN risk. <a href="#what-are-the-data-control-and-management-planes">Read the lesson section</a>.</p>

@@ -73,10 +73,10 @@ export default [
   {
     id: 'd2-008', topic: 'End of support', level: 'hard',
     stem: '<p>You’re the security manager. A server running a critical application reaches end of support next month, the vendor offers no extended support, and the replacement won’t be ready for nine months. What is the BEST course of action?</p>',
-    options: ['Get the owner’s documented risk acceptance and isolate the server', 'Keep running the server unchanged until the replacement arrives', 'Shut the server down on the end of support date to remove the risk', 'Remove the server from the asset inventory since it’s no longer supported'],
+    options: ['Get the owner’s documented risk acceptance and isolate the server', 'Keep running the server unchanged until the replacement arrives', 'Shut the server down on the end of support date to remove the risk', 'Scan the server weekly and report new vulnerabilities to the owner monthly'],
     answer: 0,
     why: 'The owner must make an informed, documented decision to keep running an unsupported system, and security reduces exposure with compensating controls such as isolation, restricted access and closer monitoring. That keeps the business running while the risk is known, owned and reduced.',
-    wrong: [null, 'Running an unpatched system with no decision and no extra controls is the undocumented failure the exam wants you to spot.', 'Shutting down a critical application is very secure but ignores the business need and isn’t the security manager’s call.', 'Unsupported assets still need tracking, and dropping them from inventory hides the risk instead of managing it.'],
+    wrong: [null, 'Running an unpatched system with no decision and no extra controls is the undocumented failure the exam wants you to spot.', 'Shutting down a critical application is very secure but ignores the business need and isn’t the security manager’s call.', 'Scanning shows the risk growing but reduces none of it, since no patches will come, and the owner still hasn’t made a decision to keep running the server.'],
     tests: 'It tests risk handling for end of support assets, which mixes asset retention with Domain 1 risk ownership. ISC2 puts a very secure but disruptive option next to the managed one to see whether you choose the appropriate answer over the most secure one.',
     lesson: 'how-do-end-of-life-and-end-of-support-affect-asset-retention',
   },

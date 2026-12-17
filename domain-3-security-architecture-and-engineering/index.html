@@ -429,12 +429,12 @@
 </div>
 <div class="question">
 <p><strong>9.</strong> <span class="q-level q-medium">Medium</span> A payment processor needs to generate and use signing keys for millions of transactions a day. The keys must never leave tamper-resistant hardware, and the device must carry a current FIPS validation. Which solution BEST fits?</p>
-<ol type="A"><li>A Trusted Platform Module in each application server</li><li>An encrypted software key vault on a hardened server</li><li>Self-encrypting drives on the transaction database servers</li><li>A hardware security module with FIPS 140-3 validation</li></ol>
+<ol type="A"><li>A FIPS 140-3 validated TPM in each application server</li><li>An encrypted software key vault on a hardened server</li><li>Self-encrypting drives on the transaction database servers</li><li>A hardware security module with FIPS 140-3 validation</li></ol>
 <details><summary>Show answer and explanation</summary>
 <div class="q-answer">
 <p><strong>Answer: D.</strong> An HSM is a dedicated, tamper-resistant device built to generate, store and use keys at high volume for an enterprise or a service, which is why banks and payment processors use them. Older FIPS 140-2 certificates moved to the historical list in September 2026, so a current purchase should carry FIPS 140-3 validation.</p>
 <p class="q-sub">Why the other options are wrong</p>
-<ul class="q-wrong"><li><strong>A.</strong> A TPM protects keys in hardware, but it’s tied to one device and isn’t designed for enterprise-scale signing throughput.</li><li><strong>B.</strong> A software vault keeps keys in server memory and storage, which fails the requirement that keys never leave tamper-resistant hardware.</li><li><strong>C.</strong> Self-encrypting drives protect data at rest on the disk and don’t perform transaction signing.</li></ul>
+<ul class="q-wrong"><li><strong>A.</strong> A validated TPM does keep keys in hardware, but it’s a low-speed chip tied to one machine and isn’t built for enterprise-scale signing throughput or central key management.</li><li><strong>B.</strong> A software vault keeps keys in server memory and storage, which fails the requirement that keys never leave tamper-resistant hardware.</li><li><strong>C.</strong> Self-encrypting drives protect data at rest on the disk and don’t perform transaction signing.</li></ul>
 <p class="q-sub">Why this is on the exam</p>
 <p>It tests the TPM versus HSM distinction, one device versus enterprise scale, and the current FIPS 140-3 standard. ISC2 places two hardware options side by side so you have to use the scale requirement to decide.</p>
 <p class="q-more">Topic: HSM vs TPM. <a href="#how-do-memory-protection-tpms-and-hsms-protect-a-system">Read the lesson section</a>.</p>

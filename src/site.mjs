@@ -3,7 +3,7 @@ export const SITE = {
   name: 'CISSP Master',
   url: 'https://cisspmaster.com',
   // Keep true until the site is ready to launch. Flips robots meta and robots.txt.
-  noindex: true,
+  noindex: false,
   updated: '2026-12-14',
   updatedLabel: 'December 2026',
 };

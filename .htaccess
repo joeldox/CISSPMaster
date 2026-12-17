@@ -17,6 +17,8 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteRule ^about-us/?$ /about/ [R=301,L]
 RewriteRule ^(training|self-paced-training|executive-mentoring)/?$ /#domains [R=301,NE,L]
 RewriteRule ^(success-stories|testimonials|blog)/?$ / [R=301,L]
+# The old site's admin login is gone for good. 410 tells Google to drop it quickly.
+RewriteRule ^admin(/.*)?$ - [G,L]
 
 RewriteRule ^$ index.html [L]
 # Build sources and repo files are not part of the public site

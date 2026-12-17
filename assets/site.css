@@ -238,3 +238,15 @@ details p { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; backgroun
 .glossary dt { font-weight: 700; color: var(--ink); margin-top: 18px; scroll-margin-top: 90px; }
 .glossary dd { margin: 4px 0 0; color: inherit; }
 .article h2[id] { scroll-margin-top: 90px; }
+
+/* Mind maps */
+.mindmap { position: relative; left: 50%; transform: translateX(-50%); width: min(1280px, calc(100vw - 32px)); margin: 28px 0 8px; }
+.mindmap-scroll { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; }
+.mindmap-svg { display: block; width: 100%; height: auto; }
+.mindmap figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 10px; text-align: center; }
+@media (min-width: 761px) { .mindmap figcaption { font-size: 0.88rem; } }
+@media (max-width: 760px) { .mindmap-svg { width: 980px; max-width: none; } }
+.mindmap-page h3 { margin-top: 1.6em; }
+.mm-cards .card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 10px; background: var(--bg); }
+@media (max-width: 1160px) and (min-width: 961px) { .top-nav { gap: 18px; } .top-nav a { font-size: 0.9rem; } }
+.mm-line { font-size: 0.95rem; color: var(--muted); }

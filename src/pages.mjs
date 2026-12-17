@@ -116,7 +116,7 @@ ${DOMAINS.map((d) => `      <tr><td>${d.n}. ${esc(d.name)}${d.name2027 ? `<br><s
   <h2>Planning your CISSP prep</h2>
   </div>
   <div class="cards">${GUIDES.slice(0, 8).map((g) => `<a class="card" href="/${g.slug}/"><span class="card-title">${esc(g.title)}</span><span class="card-weight">${esc(g.blurb)}</span><span class="card-go"><span>Read the guide</span></span></a>`).join('')}</div>
-  <p>Looking up a term? The <a href="/cissp-glossary/">CISSP glossary</a> defines 180 key terms and acronyms in plain language, each linked to the lesson that teaches it.</p>
+  <p>Visual learner? The <a href="/cissp-mind-maps/">CISSP mind maps</a> put each major topic on one page you can download and print. Looking up a term? The <a href="/cissp-glossary/">CISSP glossary</a> defines 180 key terms and acronyms in plain language, each linked to the lesson that teaches it.</p>
 </section>
 
 <section class="cta-band">

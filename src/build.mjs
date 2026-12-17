@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, DOMAINS, GUIDES, SOURCES, OUTLINE } from './site.mjs';
 import { layout, esc } from './layout.mjs';
+import { mindmapBody, mindmapHubBody, hubFaq } from './mindmap.mjs';
+import { readFileSync } from 'node:fs';
 import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody, privacyBody, contactBody } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +26,14 @@ for (const d of DOMAINS) {
   if (existsSync(f)) content[d.n] = (await import(f)).default;
   d.ready = Boolean(content[d.n]);
 }
+// Mind maps (src/mindmaps/domain-N.mjs). PNG copies come from src/render-mindmaps.mjs.
+const MAPS = [];
+for (const d of DOMAINS) {
+  const f = join(SRC, 'mindmaps', `domain-${d.n}.mjs`);
+  if (existsSync(f)) for (const m of (await import(f)).default) MAPS.push({ ...m, d });
+}
+const pngManifest = existsSync(join(SRC, '..', 'assets', 'mindmaps', 'manifest.json'))
+  ? JSON.parse(readFileSync(join(SRC, '..', 'assets', 'mindmaps', 'manifest.json'), 'utf8')) : {};
 // Load supporting articles listed in GUIDES.
 const articles = [];
 for (const g of GUIDES) {
@@ -71,6 +81,8 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   for (const t of c.tabs.filter((x) => x.id === 'concepts')) {
     if (NEXT[d.n]) t.html += `\n<h2>What changes in Domain ${d.n} for the April 2027 outline?</h2>\n${NEXT[d.n]}\n<p>Source: <a href="${OUTLINE.news}" target="_blank" rel="noopener">ISC2’s 2027 CISSP exam outline announcement</a>. If you test before April 15, 2027, this section is background reading. See our <a href="/cissp-2027-exam-outline-changes/">2027 outline guide</a> for the full comparison.</p>`;
+    const dm = MAPS.filter((m) => m.d.n === d.n);
+    const mapsLine = dm.length ? `<p class="mm-line">Prefer to see it visually? Domain ${d.n} mind maps: ${dm.map((m) => `<a href="/cissp-mind-maps/${m.slug}/">${esc(m.center)}</a>`).join(', ')}.</p>` : '';
     const toc = [];
     const used = new Set();
     let html = t.html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
@@ -79,7 +91,7 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
       return `<h2 id="${id}">${inner}</h2>`;
     });
     const src = (SOURCES[d.n] || []).map(([title, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${esc(title)}</a></li>`).join('');
-    t.html = `<nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol>${toc.join('')}</ol></nav>${html}`
+    t.html = `${mapsLine}<nav class="toc" aria-label="Topics in this lesson"><p class="toc-title">Jump to a topic</p><ol>${toc.join('')}</ol></nav>${html}`
       + (src ? `<h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources">${src}</ul><p>Stuck on a term? The <a href="/cissp-glossary/">CISSP glossary</a> defines the key acronyms from all eight domains, and the <a href="/cissp-practice-questions/">practice question hub</a> has a sample from every domain.</p>` : '');
   }
 
@@ -230,6 +242,51 @@ function glossarySchema(a, path) {
     '@type': 'DefinedTerm', name: strip(t), description: strip(d), url: `${SITE.url}${path}#${id}`,
   }));
   return [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: a.h1, url: SITE.url + path, hasDefinedTerm: terms }];
+}
+
+for (const m of MAPS) {
+  const path = `/cissp-mind-maps/${m.slug}/`;
+  pages.push(path);
+  const png = pngManifest[m.slug] ? { url: `/assets/mindmaps/${m.slug}.png`, w: pngManifest[m.slug].w, h: pngManifest[m.slug].h } : null;
+  out(`cissp-mind-maps/${m.slug}/index.html`, layout({
+    title: m.metaTitle, description: m.description, path, sidebar: false, type: 'article', image: png,
+    body: mindmapBody(m, m.d, MAPS.filter((x) => x.d.n === m.d.n), png),
+    schema: [
+      {
+        '@context': 'https://schema.org', '@type': 'Article', headline: m.h1, description: m.description, url: SITE.url + path,
+        image: png ? SITE.url + png.url : SITE.url + '/assets/og-image.png',
+        dateModified: SITE.updated, datePublished: SITE.updated, inLanguage: 'en',
+        author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/about/' },
+        publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: SITE.url + '/apple-touch-icon.png' } },
+        about: { '@type': 'Thing', name: `CISSP Domain ${m.d.n}: ${m.d.name}` },
+      },
+      ...(png ? [{ '@context': 'https://schema.org', '@type': 'ImageObject', contentUrl: SITE.url + png.url, name: m.h1, description: m.description, width: png.w, height: png.h }] : []),
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CISSP Master Class', item: SITE.url + '/' },
+          { '@type': 'ListItem', position: 2, name: 'CISSP mind maps', item: SITE.url + '/cissp-mind-maps/' },
+          { '@type': 'ListItem', position: 3, name: m.center, item: SITE.url + path },
+        ],
+      },
+      faqSchema(m.faq),
+    ],
+  }));
+}
+
+if (MAPS.length) {
+  pages.push('/cissp-mind-maps/');
+  out('cissp-mind-maps/index.html', layout({
+    title: `Free CISSP Mind Maps for All 8 Domains (${MAPS.length} Maps)`,
+    description: `${MAPS.length} free CISSP mind maps covering all eight ISC2 domains, from risk management to secure coding. View each topic on one page or download it to print.`,
+    path: '/cissp-mind-maps/', sidebar: false, type: 'website',
+    body: mindmapHubBody(DOMAINS, MAPS, pngManifest),
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CISSP mind maps', url: SITE.url + '/cissp-mind-maps/',
+        mainEntity: { '@type': 'ItemList', itemListElement: MAPS.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/cissp-mind-maps/${m.slug}/`, name: m.h1 })) } },
+      faqSchema(hubFaq),
+    ],
+  }));
 }
 
 // About

@@ -3,11 +3,11 @@ import { SITE, DOMAINS, GUIDES } from './site.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function layout({ title, description, path, body, schema = [], sidebar = true, current = '', noindex = false, type = 'website' }) {
+export function layout({ title, description, path, body, schema = [], sidebar = true, current = '', noindex = false, type = 'website', image: customImage = null }) {
   const url = SITE.url + path;
   const robots = SITE.noindex || noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large';
   const ld = schema.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
-  const image = SITE.url + '/assets/og-image.png';
+  const image = customImage ? SITE.url + customImage.url : SITE.url + '/assets/og-image.png';
 
   const nav = DOMAINS.map((d) => {
     const active = d.slug === current ? ' aria-current="page" class="active"' : '';
@@ -41,8 +41,8 @@ export function layout({ title, description, path, body, schema = [], sidebar = 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${customImage ? customImage.w : 1200}">
+<meta property="og:image:height" content="${customImage ? customImage.h : 630}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${SITE.updated}">
@@ -56,6 +56,7 @@ ${ld}
     <nav class="top-nav" aria-label="Main">
       <a href="/#domains">Course</a>
       <a href="/cissp-practice-questions/">Practice</a>
+      <a href="/cissp-mind-maps/">Mind maps</a>
       <a href="/cissp-study-plan/">Study plan</a>
       <a href="/cissp-exam-cost-and-requirements/">Exam &amp; cost</a>
       <a href="/about/">About</a>
@@ -78,7 +79,7 @@ ${sidebar ? `<div class="wrap with-sidebar">
         <p>A free, independent CISSP masterclass. Every lesson, practice question and cheat sheet is free to read. Updated ${SITE.updatedLabel}.</p>
       </div>
       <div><p class="footer-title">The course</p><ul>${footerDomains}</ul></div>
-      <div><p class="footer-title">Guides</p><ul>${footerGuides}<li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
+      <div><p class="footer-title">Guides</p><ul>${footerGuides}<li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li><li><a href="/cissp-mind-maps/">CISSP mind maps</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
     </div>
     <p class="fine">CISSP is a registered certification mark of ISC2, Inc. CISSP Master is not affiliated with, endorsed by, or sponsored by ISC2. Exam details on this site come from ISC2’s published information. Always confirm current exam rules at <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a>.</p>
   </div>

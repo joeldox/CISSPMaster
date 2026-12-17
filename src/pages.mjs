@@ -29,6 +29,7 @@ export function homeBody() {
       <a class="btn" href="/${DOMAINS[0].slug}/">Start with Domain 1</a>
       <a class="btn btn-ghost" href="/request-training/">Prefer a live class?</a>
     </div>
+    <p class="hero-note">Not sure where you stand? Take the <a href="/cissp-practice-test/">free CISSP practice test</a> and get a score for every domain.</p>
     <div class="stats" role="list">
       <div role="listitem"><strong>8</strong><span>Exam domains</span></div>
       <div role="listitem"><strong>120</strong><span>Practice questions</span></div>
@@ -247,6 +248,7 @@ export function privacyBody() {
 
   <h2>What are your choices?</h2>
   <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it, through the <a href="/contact/">contact form</a> with the topic set to privacy request. If a provider has already contacted you and you don’t want to hear from them, tell that provider directly as well, since they keep their own records.</p>
+  <p>The <a href="/cissp-practice-test/">practice test</a> saves your recent scores and missed questions in your own browser’s local storage so you can track progress. That data never leaves your device, and you can clear it from the test at any time.</p>
   <p>Depending on where you live, laws such as the EU General Data Protection Regulation (GDPR) or the California Consumer Privacy Act may give you further rights, and we’ll honor them.</p>
 
   <h2>Is the site meant for children?</h2>

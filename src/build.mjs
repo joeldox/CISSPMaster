@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, DOMAINS, GUIDES, SOURCES, OUTLINE } from './site.mjs';
 import { layout, esc } from './layout.mjs';
 import { mindmapBody, mindmapHubBody, hubFaq } from './mindmap.mjs';
+import { extractQuestions, practiceTestBody, testFaq } from './practice-test.mjs';
 import { readFileSync } from 'node:fs';
 import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody, privacyBody, contactBody } from './pages.mjs';
 
@@ -95,6 +96,9 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
       + (src ? `<h2 id="sources">Sources and further reading</h2><p>The primary documents behind this lesson, for when you want the original wording.</p><ul class="sources">${src}</ul><p>Stuck on a term? The <a href="/cissp-glossary/">CISSP glossary</a> defines the key acronyms from all eight domains, and the <a href="/cissp-practice-questions/">practice question hub</a> has a sample from every domain.</p>` : '');
   }
 
+  for (const t of c.tabs.filter((x) => x.id === 'practice')) {
+    t.html = t.html.replace(/(<h2>[^<]*<\/h2>)/, `$1\n<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=${d.n}">interactive Domain ${d.n} practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>`);
+  }
   const tabList = c.tabs.map((t, k) =>
     `<button role="tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${k === 0}">${esc(t.label)}</button>`).join('');
   const panels = c.tabs.map((t) =>
@@ -289,6 +293,29 @@ if (MAPS.length) {
   }));
 }
 
+// Practice test (interactive, questions pulled from the domain practice tabs)
+{
+  const qs = extractQuestions(content, DOMAINS);
+  pages.push('/cissp-practice-test/');
+  out('cissp-practice-test/index.html', layout({
+    title: 'Free CISSP Practice Test: Score Yourself by Domain',
+    description: `Free CISSP practice test with ${qs.length} questions, explanations and a score for each of the eight domains. Study mode or timed exam mode, no signup.`,
+    path: '/cissp-practice-test/', sidebar: false, type: 'website',
+    body: practiceTestBody(qs, DOMAINS).replace('<script src="/assets/practice-test.js" defer></script>', `<section class="faq narrow-faq"><h2>Frequently asked questions</h2>${faqHtml(testFaq)}</section><script src="/assets/practice-test.js?v=${SITE.updated}" defer></script>`),
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Free CISSP practice test', url: SITE.url + '/cissp-practice-test/',
+        applicationCategory: 'EducationalApplication', operatingSystem: 'Any (runs in a web browser)', isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        description: `An interactive CISSP practice test with ${qs.length} questions across all eight ISC2 domains, with explanations and per-domain scoring.`,
+        provider: { '@type': 'Organization', name: SITE.name, url: SITE.url } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'CISSP Master Class', item: SITE.url + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Practice test', item: SITE.url + '/cissp-practice-test/' } ] },
+      faqSchema(testFaq),
+    ],
+  }));
+}
+
 // About
 pages.push('/about/');
 out('about/index.html', layout({
@@ -338,6 +365,9 @@ ${DOMAINS.filter((d) => d.ready).map((d) => `- [Domain ${d.n}: ${d.name}](${SITE
 
 ## Guides
 ${articles.map((a) => `- [${a.h1}](${SITE.url}/${a.slug}/): ${a.description}`).join('\n')}
+
+## Tools
+- [Free CISSP practice test](${SITE.url}/cissp-practice-test/): interactive quiz with per-domain scoring, study mode and timed exam mode
 
 ## Mind maps
 - [CISSP mind maps for all 8 domains](${SITE.url}/cissp-mind-maps/)

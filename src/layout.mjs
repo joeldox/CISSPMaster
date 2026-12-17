@@ -79,7 +79,7 @@ ${sidebar ? `<div class="wrap with-sidebar">
         <p>A free, independent CISSP masterclass. Every lesson, practice question and cheat sheet is free to read. Updated ${SITE.updatedLabel}.</p>
       </div>
       <div><p class="footer-title">The course</p><ul>${footerDomains}</ul></div>
-      <div><p class="footer-title">Guides</p><ul>${footerGuides}<li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li><li><a href="/cissp-mind-maps/">CISSP mind maps</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
+      <div><p class="footer-title">Guides</p><ul>${footerGuides}<li><a href="/about/">About CISSP Master</a></li><li><a href="/request-training/">Compare training options</a></li><li><a href="/cissp-practice-test/">CISSP practice test</a></li><li><a href="/cissp-mind-maps/">CISSP mind maps</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
     </div>
     <p class="fine">CISSP is a registered certification mark of ISC2, Inc. CISSP Master is not affiliated with, endorsed by, or sponsored by ISC2. Exam details on this site come from ISC2’s published information. Always confirm current exam rules at <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">isc2.org</a>.</p>
   </div>

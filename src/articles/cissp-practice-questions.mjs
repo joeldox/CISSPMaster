@@ -25,6 +25,8 @@ export default {
   pill: 'Practice questions',
   lead: `<p class="lead">CISSP Master has ${total} free CISSP practice questions, ${rows[0]?.count || 15} for each of the eight domains of the ISC2 exam, and every answer explains why the right option wins and why the tempting one doesn’t. There’s no signup and no score tracking. Try one question from each domain below, then work through the full set on each domain page.</p>`,
   body: `
+<p class="callout">Want to be scored? The <a href="/cissp-practice-test/">free CISSP practice test</a> runs these questions as an interactive quiz, in study mode or timed exam mode, and gives you a score for every domain.</p>
+
 <h2>Where are the CISSP practice questions for each domain?</h2>
 <p>Each domain page has a Practice Questions tab. The table links straight to it, and the weight column shows how much of the exam each domain covers through April 14, 2027, so you can see where extra practice pays off.</p>
 <table>

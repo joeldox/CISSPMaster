@@ -23,6 +23,9 @@
 - [Is a CISSP masterclass worth it?](https://cisspmaster.com/is-a-cissp-masterclass-worth-it/): Is a CISSP masterclass worth it? What a good one covers, red flags to avoid, free vs paid, and a checklist for judging any CISSP course before you start.
 - [CISSP glossary: key terms in plain language](https://cisspmaster.com/cissp-glossary/): A free CISSP glossary of 180 key terms and acronyms, from ALE, BIA and RPO to Kerberos, SAML and zero trust, each in plain language and linked to its domain.
 
+## Tools
+- [Free CISSP practice test](https://cisspmaster.com/cissp-practice-test/): interactive quiz with per-domain scoring, study mode and timed exam mode
+
 ## Mind maps
 - [CISSP mind maps for all 8 domains](https://cisspmaster.com/cissp-mind-maps/)
 - [CISSP risk management mind map](https://cisspmaster.com/cissp-mind-maps/risk-management/): Domain 1

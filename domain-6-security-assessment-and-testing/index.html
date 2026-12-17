@@ -271,99 +271,188 @@
 <li>NIST SP 800-115 pen test phases: planning, discovery, attack, reporting</li>
 <li>Fagan inspection steps: planning, overview, preparation, inspection, rework, follow-up</li>
 </ul></section>
-<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel">
-<h2>Domain 6 practice questions</h2>
-<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=6">interactive Domain 6 practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>
-<p>Try each one before opening the answer. These are written for this course in the style of the exam.</p>
-
+<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel"><h2>Domain 6 practice questions</h2>
+<p class="callout">Want a running score? Practice all 30 Domain 6 questions in the <a href="/cissp-practice-test/?domain=6">interactive practice test</a>, or mix all eight domains in the <a href="/cissp-practice-test/">full CISSP practice test</a>.</p>
+<p>These 15 questions are written for this course at exam difficulty. Answer each one before you open the explanation. Every explanation covers why the best answer wins, why each other option loses and why ISC2 asks this kind of question.</p>
 <div class="question">
-<p><strong>1.</strong> An outside firm is ready to begin a penetration test of your company’s web applications on Monday. On Friday you realize that only the IT director has agreed to the test by email. What should you do FIRST?</p>
-<ol type="A"><li>Let the test start, since the IT director owns the systems</li><li>Ask the firm to limit the first week to passive reconnaissance</li><li>Get signed authorization from senior management and document the rules of engagement</li><li>Notify the security operations center so it doesn’t block the testers</li></ol>
-<details><summary>Show answer</summary><p>C. A pen test needs written authorization from someone with the authority to accept the risk, plus agreed rules of engagement, before any testing starts. Option A is tempting, but an informal email from one director isn’t formal authorization, and it leaves scope, timing and emergency contacts undefined.</p></details>
+<p><strong>1.</strong> <span class="q-level q-hard">Hard</span> An outside firm is scheduled to start a penetration test of your company’s customer-facing web applications on Monday. On Friday you discover that the only approval is an email from the IT director, and the signed contract covers price and dates but not scope, testing windows or emergency contacts. What should you do FIRST?</p>
+<ol type="A"><li>Let the test begin, since the IT director runs the systems that are in scope</li><li>Limit the first week to passive reconnaissance while approvals are finalized</li><li>Get signed authorization from senior management and agree the rules of engagement</li><li>Give the security operations center the testers’ IP addresses so it doesn’t block them</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> A penetration test without formal written authorization from someone with the authority to accept the risk is an unauthorized intrusion. The missing scope, testing windows and emergency contacts are exactly what the rules of engagement define. Both have to be in place before any testing activity starts, so this comes FIRST.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> An email from one director isn’t formal authorization from someone who can accept the business risk of the test, and it leaves scope and emergency contacts undefined.</li><li><strong>B.</strong> Reconnaissance is already part of the engagement, so starting it before approval still puts the technical work ahead of the authorization.</li><li><strong>D.</strong> Whether to tell the SOC is itself a rules of engagement decision, so doing it now is the right kind of task at the wrong time.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests process order, the most common Domain 6 pattern. ISC2 writes scenarios where the technical work is ready to go and an informal approval seems good enough, because the exam wants you to insist on authorization and rules of engagement before the first packet.</p>
+<p class="q-more">Topic: Pen test authorization. <a href="#what-are-the-phases-of-a-penetration-test">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>2.</strong> A hospital is evaluating a cloud provider and wants independent, detailed evidence that the provider’s security and availability controls worked throughout the past year. Which report should it request?</p>
-<ol type="A"><li>SOC 2 Type II</li><li>SOC 1 Type II</li><li>SOC 2 Type I</li><li>SOC 3</li></ol>
-<details><summary>Show answer</summary><p>A. SOC 2 covers the Trust Services Criteria, including security and availability, and Type II tests operating effectiveness over a period. Option C is the closest wrong answer, but a Type I only covers design at a single point in time. SOC 1 is about financial reporting and SOC 3 lacks the detail.</p></details>
+<p><strong>2.</strong> <span class="q-level q-hard">Hard</span> A hospital is evaluating a cloud provider for patient scheduling. The provider offers its public SOC 3 report, a SOC 1 Type II report and a SOC 2 Type I report completed last month. The hospital’s risk committee wants independent, detailed evidence that the provider’s security and availability controls operated effectively throughout the past year. What should the hospital request?</p>
+<ol type="A"><li>The SOC 1 Type II, because it already covers a full period of testing</li><li>A SOC 2 Type II report covering the past twelve months</li><li>The SOC 2 Type I, because it addresses security and availability</li><li>The SOC 3, because it uses the same Trust Services Criteria as SOC 2</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Only a SOC 2 Type II combines the Trust Services Criteria, which include security and availability, with the auditor’s tests of operating effectiveness over a period. The stem sets three requirements: security rather than financial reporting, detail, and a period of time. None of the reports on offer meets all three, so the hospital should ask for the one that does.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> SOC 1 covers controls relevant to customers’ financial reporting, so its period of testing doesn’t answer a security and availability question.</li><li><strong>C.</strong> A Type I gives an opinion on design at a single point in time and says nothing about whether controls worked over the year.</li><li><strong>D.</strong> SOC 3 shares the criteria but is a short general use summary without the detailed tests and results the committee asked for.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests telling apart look-alike reports by reading the goal words in the stem. ISC2 likes to offer reports that each satisfy one or two of the requirements, so you have to check every requirement before choosing.</p>
+<p class="q-more">Topic: SOC report selection. <a href="#what-are-soc-1-soc-2-and-soc-3-reports">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>3.</strong> A vulnerability scan reports that a database server is missing a security patch. An administrator logs in and confirms the patch was installed last month. What does this finding represent?</p>
-<ol type="A"><li>A true positive</li><li>A false negative</li><li>A true negative</li><li>A false positive</li></ol>
-<details><summary>Show answer</summary><p>D. The scanner raised an alert for a problem that doesn’t exist, which is a false positive. A false negative, option B, is the reverse, where a real vulnerability goes unreported. Running credentialed scans usually cuts down on this kind of error.</p></details>
+<p><strong>3.</strong> <span class="q-level q-hard">Hard</span> An unauthenticated vulnerability scan reports that a Linux database server is missing a security patch, based on the version string in the service banner. The administrator logs in and confirms the fix was installed last month through a vendor package that kept the original version number. Which statement BEST describes this result?</p>
+<ol type="A"><li>A false positive caused by the scanner inferring patch level from the banner</li><li>A false negative, because the scanner failed to see the installed patch</li><li>A true positive, because the banner still advertises a vulnerable version</li><li>A true negative, because the server is not actually vulnerable</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> The scanner raised an alert for a problem that doesn’t exist, which is a false positive. Unauthenticated scans see a host the way an outsider does and often infer patch status from banners. A credentialed scan reads installed packages directly and would most likely have avoided this error.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> A false negative is a real problem the tool missed, the opposite of an alert on an issue that’s already fixed.</li><li><strong>C.</strong> The vulnerability isn’t present, so the alert isn’t correct no matter what the banner says.</li><li><strong>D.</strong> A true negative would mean the scanner correctly reported nothing, but here it raised an alert.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the four detection outcomes, which are exact definitions with no partial credit. ISC2 adds a cause to the scenario so you have to reason about why scanners get it wrong, not only name the error.</p>
+<p class="q-more">Topic: False positives. <a href="#what-is-the-difference-between-a-vulnerability-assessment-an">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>4.</strong> An online retailer wants to know about checkout failures before customers wake up and start shopping. Which approach BEST meets this goal?</p>
-<ol type="A"><li>Real user monitoring</li><li>Synthetic transactions</li><li>Weekly log review</li><li>A credentialed vulnerability scan</li></ol>
-<details><summary>Show answer</summary><p>B. Synthetic transactions run scripted actions on a schedule whether or not real users are present, so they catch failures proactively. Real user monitoring, option A, only sees problems after actual users experience them.</p></details>
+<p><strong>4.</strong> <span class="q-level q-medium">Medium</span> An online retailer already runs real user monitoring on its storefront. Twice this month the checkout page failed overnight, and the team learned about it from customer complaints the next morning. The e-commerce director wants to know about checkout failures before customers start shopping. Which addition BEST meets this goal?</p>
+<ol type="A"><li>Capture a larger share of sessions in real user monitoring</li><li>Review payment gateway error logs every morning at 7 a.m.</li><li>Run a nightly credentialed vulnerability scan of the storefront web servers</li><li>Scripted transactions that walk through checkout every few minutes</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Synthetic transactions run on a schedule whether or not anyone is using the site, so a broken checkout at 3 a.m. raises an alert before the first customer arrives. That proactive quality is what the director asked for. Real user monitoring is passive and can only report problems after real users hit them.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> More RUM data still depends on real users, and overnight there are few or none to experience the failure.</li><li><strong>B.</strong> A morning log review finds failures after the fact and may be too late if shoppers are already arriving.</li><li><strong>C.</strong> A vulnerability scan looks for security weaknesses, not whether the checkout function works.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests matching a goal to the right monitoring type. ISC2 plants goal words such as proactive or no users online, and the exam rewards spotting that passive monitoring can’t meet a proactive goal however much data it collects.</p>
+<p class="q-more">Topic: Synthetic transactions. <a href="#what-is-the-difference-between-real-user-monitoring-and-synt">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>5.</strong> A tester collects a few hundred valid image files, randomly flips bits in each one and feeds them to an image parser to look for crashes. What technique is this?</p>
-<ol type="A"><li>Generation fuzzing</li><li>Mutation fuzzing</li><li>Static application security testing</li><li>Misuse case testing</li></ol>
-<details><summary>Show answer</summary><p>B. Mutation fuzzing alters existing valid inputs. Generation fuzzing, option A, builds new inputs from a model of the file format, which this tester didn’t do.</p></details>
+<p><strong>5.</strong> <span class="q-level q-hard">Hard</span> A tester collected several hundred valid files in a proprietary format and fuzzes a parser by randomly flipping bits in them. After a week, code coverage has stopped growing. Analysis shows the parser rejects almost every altered file at an early checksum and length check. Which change is MOST likely to exercise deeper parser logic?</p>
+<ol type="A"><li>Increase the number of altered samples tenfold and run for another month</li><li>Build test inputs from a model of the format that sets valid checksums</li><li>Run static application security testing on the parser source code</li><li>Write misuse cases for the parser and test them by hand</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> The tester is doing mutation fuzzing, which needs no knowledge of the format but tends to miss deep logic when inputs must pass structural checks. Generation fuzzing builds inputs from a model of the format, so it can produce files with correct checksums and lengths that get past the early validation. The extra setup work is the price of that depth.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> More random changes will still fail the same checksum test, so scale doesn’t fix the structural problem.</li><li><strong>C.</strong> SAST is useful, but it swaps runtime testing for code analysis instead of fixing the fuzzing campaign’s coverage gap.</li><li><strong>D.</strong> Hand-written misuse cases suit business logic, but they can’t produce the volume of malformed input that fuzzing provides.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the tradeoff between mutation and generation fuzzing rather than just their names. ISC2 often describes a technique and its symptom and asks for the fix, which checks that you understand why each method behaves the way it does.</p>
+<p class="q-more">Topic: Fuzzing types. <a href="#what-is-the-difference-between-static-and-dynamic-testing">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>6.</strong> During an incident investigation, analysts find that firewall, proxy and server logs show events in an order that can’t be correct. Which control would BEST prevent this problem in future investigations?</p>
-<ol type="A"><li>Increase log retention to one year</li><li>Store logs on write once read many media</li><li>Synchronize all device clocks with Network Time Protocol</li><li>Lower clipping levels on the firewall</li></ol>
-<details><summary>Show answer</summary><p>C. Inconsistent ordering across devices points to clock drift, and NTP keeps timestamps aligned so a timeline can be rebuilt. Option B protects log integrity, which matters for evidence, but WORM storage does nothing for timestamps that were wrong when written.</p></details>
+<p><strong>6.</strong> <span class="q-level q-hard">Hard</span> During an incident investigation, analysts find that firewall, proxy and server logs place events in an order that can’t be correct. Some records show a session ending before it started. The organization already forwards all logs to a central SIEM backed by write once read many storage. Which control would BEST prevent this problem in future investigations?</p>
+<ol type="A"><li>Increase log retention in the SIEM to one year</li><li>Hash each log file as it arrives at the SIEM</li><li>Synchronize every device clock to a common NTP source</li><li>Lower the clipping levels on firewall and proxy alerts</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Events in an impossible order across devices point to clock drift, and NTP keeps timestamps aligned so a reliable timeline can be rebuilt. Central collection, WORM storage and hashing protect logs from tampering, but they faithfully preserve timestamps that were wrong when written.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Longer retention keeps more data but does nothing about inaccurate timestamps.</li><li><strong>B.</strong> Hashing proves logs weren’t altered, which helps evidence, but a wrong timestamp hashes just as cleanly as a right one.</li><li><strong>D.</strong> Clipping levels decide which events raise alerts, not the time recorded for each event.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests diagnosing the root cause instead of picking a familiar log control. ISC2 lists several genuine log protections as distractors, so you have to match the symptom, inconsistent ordering, to the one control that fixes it.</p>
+<p class="q-more">Topic: Log time synchronization. <a href="#why-does-log-review-depend-on-time-synchronization">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>7.</strong> Midway through an authorized penetration test, a tester finds an unknown web shell and outbound connections to an unfamiliar IP address, which suggest a real attacker is already inside. What should the tester do FIRST?</p>
-<ol type="A"><li>Stop testing and notify the designated contact named in the rules of engagement</li><li>Remove the web shell to protect the organization</li><li>Continue the test and include the finding in the final report</li><li>Trace the external IP address to identify the attacker</li></ol>
-<details><summary>Show answer</summary><p>A. A likely real compromise is outside the test’s scope and needs the organization’s incident response process right away. Option B feels helpful, but removing the shell destroys evidence and could tip off the attacker, and it isn’t the tester’s decision to make.</p></details>
+<p><strong>7.</strong> <span class="q-level q-hard">Hard</span> Midway through an authorized penetration test, a tester finds an unfamiliar web shell on an in-scope server and regular outbound connections to an unknown external IP address. Nothing in the test plan created either. The rules of engagement permit exploitation of in-scope servers. What should the tester do FIRST?</p>
+<ol type="A"><li>Remove the web shell to protect the organization from further harm</li><li>Use the web shell to learn how far the attacker got, since the server is in scope</li><li>Record the evidence and keep testing so the final report captures it</li><li>Stop testing and notify the designated contact named in the rules of engagement</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Signs of a real compromise fall outside the purpose of the test and need the organization’s incident response process right away. The tester’s role is to stop and report through the agreed contact, so the organization can decide on containment and preserve evidence. Continuing to work on the system could destroy evidence or tip off the attacker.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Removing the shell destroys evidence, may alert the attacker and is an incident response decision that isn’t the tester’s to make.</li><li><strong>B.</strong> The authorization covers simulated attacks, not investigating a real intruder, and using the shell could contaminate evidence.</li><li><strong>C.</strong> A real breach can’t wait weeks for the final report while the attacker stays active.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the limits of a tester’s authority. ISC2 includes the in-scope detail on purpose, because the exam wants you to see that permission to test is not permission to investigate or respond to a real incident.</p>
+<p class="q-more">Topic: Real compromise mid-test. <a href="#what-are-the-phases-of-a-penetration-test">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>8.</strong> A development team has documented 240 use cases for a new application. Its security test suite exercises 180 of them. What is the test coverage?</p>
-<ol type="A"><li>25%</li><li>60%</li><li>133%</li><li>75%</li></ol>
-<details><summary>Show answer</summary><p>D. Coverage is use cases tested divided by total use cases, so 180 ÷ 240 = 0.75, or 75%. Option A is the untested portion, and option C comes from dividing the wrong way.</p></details>
+<p><strong>8.</strong> <span class="q-level q-medium">Medium</span> A development team documented 240 use cases for a new application, and its security test suite exercises 180 of them. Before release, the team adds 60 new use cases for a payments feature and writes tests for only 15 of them. What is the test coverage now?</p>
+<ol type="A"><li>65%</li><li>75%</li><li>81%</li><li>35%</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Test coverage is use cases tested divided by total use cases. After the change the team tests 180 + 15 = 195 out of 240 + 60 = 300 use cases, and 195 ÷ 300 = 0.65, or 65%. Adding untested scope lowers coverage even though more tests were written.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> 75% is the coverage before the payments feature was added, 180 ÷ 240.</li><li><strong>C.</strong> 81% comes from dividing the new tested total by the old use case total, 195 ÷ 240.</li><li><strong>D.</strong> 35% is the untested portion, not the coverage.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests applying the coverage formula when the denominator changes. ISC2 includes a few calculation questions, and the distractors are the numbers you get from the usual slips, so working it carefully matters more than memorizing.</p>
+<p class="q-more">Topic: Test coverage. <a href="#what-are-misuse-case-testing-coverage-analysis-and-interface">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>9.</strong> The CISO wants a metric that warns the board when the organization’s exposure is rising toward its stated risk appetite. What type of metric is this?</p>
-<ol type="A"><li>Key performance indicator</li><li>Service level agreement</li><li>Key risk indicator</li><li>Recovery point objective</li></ol>
-<details><summary>Show answer</summary><p>C. A KRI is a forward-looking signal that risk is increasing. A KPI, option A, measures how well a process met its target, which looks backward at performance rather than warning about future exposure.</p></details>
+<p><strong>9.</strong> <span class="q-level q-medium">Medium</span> The CISO is choosing a metric for the board’s quarterly dashboard. The board wants an early warning when the organization’s exposure is rising toward its stated risk appetite, not a report on how well teams performed. Which metric BEST serves this purpose as a key risk indicator?</p>
+<ol type="A"><li>Percentage of critical patches applied within 14 days during the last quarter</li><li>Trend in internet-facing systems with open critical vulnerabilities</li><li>Mean time for the help desk to close security tickets</li><li>Percentage of staff who completed annual awareness training</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> A KRI looks forward and signals that risk is climbing toward the appetite. A rising count of exposed systems with known critical flaws measures growing exposure directly, so it can trigger action before the appetite is exceeded.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Patch compliance within a target window is a classic KPI that measures past process performance.</li><li><strong>C.</strong> Ticket closure time measures help desk efficiency, a performance figure that says little about exposure.</li><li><strong>D.</strong> Training completion measures how the awareness program performed, not whether risk is rising.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the direction that separates a KPI from a KRI. ISC2 fills the options with sensible security metrics, so you have to classify each one as looking back at performance or forward at risk.</p>
+<p class="q-more">Topic: KPI vs KRI. <a href="#what-security-process-data-should-you-collect">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>10.</strong> The internal audit team reports to the CIO, and most of the controls it audits are run by the CIO’s department. What is the BEST way to address this?</p>
-<ol type="A"><li>Have the CISO review all internal audit reports before release</li><li>Have internal audit report to the audit committee of the board</li><li>Replace internal audit with an annual external audit</li><li>Rotate internal auditors between IT teams every year</li></ol>
-<details><summary>Show answer</summary><p>B. Reporting to the audit committee gives internal audit independence from the people it audits. Option C adds independence for one audit a year but gives up continuous internal oversight, and it doesn’t fix the reporting line problem.</p></details>
+<p><strong>10.</strong> <span class="q-level q-hard">Hard</span> The internal audit team reports to the CIO, and most of the controls it audits are run by the CIO’s own department. The audit committee has asked the CISO for a recommendation. What is the BEST way to address this?</p>
+<ol type="A"><li>Have the CISO review every internal audit report before release</li><li>Replace internal audit with an annual external audit</li><li>Move internal audit’s reporting line to the board’s audit committee</li><li>Rotate internal auditors among the IT teams every year</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> The problem is the reporting line. Reporting to the audit committee gives internal audit independence from the people whose controls it reviews, while keeping the benefit of year-round internal testing.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The CISO is also responsible for controls under review, so adding them as a gatekeeper swaps one conflict for another.</li><li><strong>B.</strong> An external audit adds independence once a year but gives up continuous oversight and leaves the reporting line unchanged for any internal work.</li><li><strong>D.</strong> Rotation reduces familiarity, but the auditors still report to the CIO, so the conflict remains.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests why auditors must be independent and where internal audit belongs. When ISC2 asks who audit should answer to, the exam rewards the most senior, most independent option over fixes that only treat symptoms.</p>
+<p class="q-more">Topic: Audit independence. <a href="#who-does-what-in-a-security-audit-and-why-must-auditors-be-i">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>11.</strong> A critical patch breaks a legacy manufacturing application, and the vendor says a fix is six months away. What is the BEST way to handle the unpatched systems?</p>
-<ol type="A"><li>Document a formal exception with compensating controls, owner approval and an expiration date</li><li>Apply the patch anyway, since critical patches take priority over availability</li><li>Remove the systems from the vulnerability scan scope until the vendor fix arrives</li><li>Mark the finding as a false positive in the scanning tool</li></ol>
-<details><summary>Show answer</summary><p>A. A formal exception records the business reason, adds compensating controls such as network isolation and has the right owner accept the remaining risk for a set time. Option B ignores the business impact. Options C and D hide the risk rather than manage it.</p></details>
+<p><strong>11.</strong> <span class="q-level q-hard">Hard</span> A critical patch breaks a legacy manufacturing application, and the vendor says a compatible fix is six months away. The plant manager, who owns the systems, asks the security team to suppress the finding in the vulnerability scanner until then so it stops showing up on reports. What is the BEST way to handle the unpatched systems?</p>
+<ol type="A"><li>Document a formal exception with compensating controls, owner approval and an expiry date</li><li>Suppress the finding as asked, since the plant manager owns the systems and the risk</li><li>Apply the patch at the next maintenance window, since critical patches outrank availability</li><li>Move the systems to an isolated segment and close the finding as remediated</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> A formal exception records the business reason, describes compensating controls such as isolation and has the owner with authority accept the remaining risk for a set time. The expiry date forces a review, so the risk stays visible instead of disappearing from reports.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> The owner can accept the risk, but suppressing the finding hides it with no record or review date, which turns an exception into an ignored vulnerability.</li><li><strong>C.</strong> Patching would break a production process, and ignoring business impact is rarely the BEST answer.</li><li><strong>D.</strong> Isolation is a sensible compensating control, but the vulnerability still exists, so closing the finding as remediated misstates the risk.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the parts of a proper exception. ISC2 likes this scenario because the owner really can accept risk, so you have to see the difference between accepting risk on the record and hiding it.</p>
+<p class="q-more">Topic: Exception handling. <a href="#what-happens-after-testing-finds-a-problem">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>12.</strong> A security researcher finds a serious vulnerability in a widely used router. Which approach is the MOST ethical?</p>
-<ol type="A"><li>Publish full details immediately so users can protect themselves</li><li>Sell the details to a vulnerability broker who will handle disclosure</li><li>Keep the finding private to avoid helping attackers</li><li>Report it privately to the vendor and allow reasonable time for a fix before public disclosure</li></ol>
-<details><summary>Show answer</summary><p>D. Coordinated disclosure gives the vendor time to patch while still committing to make the issue public. Option A is tempting because it informs users, but publishing before a fix exists gives attackers a head start on every unpatched router.</p></details>
+<p><strong>12.</strong> <span class="q-level q-hard">Hard</span> A security researcher privately reported a serious flaw in a widely used home router to its vendor 90 days ago, with a 90-day disclosure deadline. The vendor has confirmed the flaw, has a patch in final testing and asks for three more weeks. There’s no sign of exploitation in the wild. Which action is MOST ethical?</p>
+<ol type="A"><li>Publish full technical details today, since the agreed deadline has passed</li><li>Release a working exploit so users understand how serious the flaw is</li><li>Keep the details private indefinitely to avoid helping attackers</li><li>Grant a short extension and agree a coordinated publication date with the vendor</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Coordinated disclosure exists to protect the public by getting a fix out before attackers get the details. When the vendor is responsive, a patch is nearly ready and nothing is being exploited, a short extension with a firm publication date serves that goal better than publishing on schedule. It also fits the Code of Ethics canon to protect society.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Publishing now hands attackers the details weeks before a patch exists for every unpatched router.</li><li><strong>B.</strong> A public exploit before a fix gives attackers a ready-made tool and is the least responsible choice.</li><li><strong>C.</strong> Staying silent forever leaves users unaware and removes the pressure on the vendor, which isn’t disclosure at all.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests ethical judgment about disclosure, not just the definition. ISC2 builds in a passed deadline so you have to remember that the deadline serves the goal of protecting users, and the exam favors coordinated disclosure over both extremes.</p>
+<p class="q-more">Topic: Coordinated disclosure. <a href="#what-happens-after-testing-finds-a-problem">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>13.</strong> Testers are given a network diagram and a standard employee account, but no source code or administrator credentials. What type of test is this?</p>
-<ol type="A"><li>Black box</li><li>Gray box</li><li>White box</li><li>Double-blind</li></ol>
-<details><summary>Show answer</summary><p>B. Some knowledge and limited access make this a partial knowledge, or gray box, test. Option C would require full knowledge, such as source code and administrator access. Double-blind describes what the defenders know, not the testers.</p></details>
+<p><strong>13.</strong> <span class="q-level q-hard">Hard</span> Testers are given a network diagram and a standard employee account, but no source code or administrator credentials. Only the CISO knows the test is happening, and the security operations center hasn’t been told. Which description BEST fits this test?</p>
+<ol type="A"><li>Black box, blind</li><li>Gray box, double-blind</li><li>White box, double-blind</li><li>Gray box, targeted</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Partial knowledge, such as a diagram and a user account, makes it gray box. Because the defenders in the SOC aren’t told, it’s double-blind, which also measures detection and response. The two labels describe different things: the first is what the testers know, the second is what the defenders know.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Black box would give testers little beyond a target, and blind means the security staff know a test is coming.</li><li><strong>C.</strong> White box would include full knowledge, such as source code and administrator access.</li><li><strong>D.</strong> In a targeted test both sides know and work together, which isn’t true when the SOC is uninformed.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests two separate scales that candidates often blend together: tester knowledge and defender awareness. ISC2 pairs them in one question to check that you can place a scenario on both at once.</p>
+<p class="q-more">Topic: Test knowledge levels. <a href="#what-is-the-difference-between-black-box-white-box-and-gray-">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>14.</strong> An auditor needs to confirm that accounts of departed employees are being disabled on time. What is the BEST evidence to examine?</p>
-<ol type="A"><li>The written account termination procedure</li><li>Interviews with the help desk staff who disable accounts</li><li>A sample of HR termination records compared with account disable dates in the directory</li><li>The number of accounts created in the past quarter</li></ol>
-<details><summary>Show answer</summary><p>C. Comparing HR records to actual system data shows whether the process works in practice. Option A only shows the process is designed, not that anyone follows it, which is the same gap a Type I report has compared to a Type II.</p></details>
+<p><strong>14.</strong> <span class="q-level q-hard">Hard</span> An auditor needs to confirm that accounts of departed employees are disabled within the 24 hours required by policy. The identity team offers a signed statement from its manager confirming full compliance for the year. What is the BEST evidence for the auditor to examine?</p>
+<ol type="A"><li>The signed compliance statement from the identity team’s manager</li><li>The written account termination procedure and its approval record</li><li>A sample of HR termination dates compared with directory disable dates</li><li>Interviews with the help desk staff who disable accounts for departed employees</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Comparing HR records with actual directory data is independent, system-generated evidence that the control worked in practice. A management statement, a procedure and interviews all describe what should happen or what people say happens, which is weaker than records of what did happen.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A statement from the team that runs the control is self-assessment, not independent evidence.</li><li><strong>B.</strong> A procedure shows the control is designed, not that anyone follows it, the same gap a Type I report has compared with a Type II.</li><li><strong>D.</strong> Interviews help an auditor understand the process, but they are testimony, not proof the control operated.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests ranking evidence by strength. ISC2 asks this kind of question because security professionals have to support audits, and knowing that system records beat assertions and documents is what makes evidence hold up.</p>
+<p class="q-more">Topic: Audit evidence. <a href="#what-security-process-data-should-you-collect">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>15.</strong> Nightly backup jobs have reported success every day for a year. Management asks how to be sure the backups can be used in a disaster. What is the BEST answer?</p>
-<ol type="A"><li>Perform periodic test restores and check that the restored data is complete and usable</li><li>Review the backup job logs for any warnings</li><li>Compare backup file sizes with the size of the source data</li><li>Encrypt the backup media and store copies off site</li></ol>
-<details><summary>Show answer</summary><p>A. Only a restore proves a backup can be recovered. Option B is the tempting choice, but job logs show the copy ran, not that the data is intact or restorable.</p></details>
+<p><strong>15.</strong> <span class="q-level q-medium">Medium</span> Nightly backup jobs for a customer database have reported success every day for a year. An IT manager proposes also storing a hash of each backup file and checking it weekly. Senior management asks how to be sure the backups can actually be used in a disaster. What is the BEST answer?</p>
+<ol type="A"><li>Check the stored hash values every week to confirm the backup files are unchanged</li><li>Review the job logs each morning for warnings as well as failures</li><li>Encrypt the backup media and keep a second copy at an off-site location</li><li>Restore samples to a test server on a schedule and check them for completeness</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Only a restore proves a backup can be recovered and that the data is complete and usable. Job status and hash checks confirm the copy ran and hasn’t changed since, but a backup that was incomplete or unreadable from the start passes both.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Hashes prove integrity since the backup was written, not that it captured the right data or can be restored.</li><li><strong>B.</strong> Logs show the job ran, which is the evidence management already has and doesn’t trust.</li><li><strong>C.</strong> Encryption and off-site storage protect backups but don’t prove they can be restored.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the difference between a proxy for a control working and proof that it works. ISC2 adds a technically sound proposal like hashing so you have to ask what each check actually proves.</p>
+<p class="q-more">Topic: Backup verification. <a href="#what-security-process-data-should-you-collect">Read the lesson section</a>.</p>
+</details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">
 <h2>Domain 6 cheat sheet</h2>

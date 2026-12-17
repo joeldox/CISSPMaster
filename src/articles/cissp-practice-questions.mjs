@@ -2,17 +2,23 @@
 // Readable copy rules: curly apostrophes, no dashes as clause punctuation, no semicolons.
 import { existsSync } from 'node:fs';
 import { DOMAINS } from '../site.mjs';
+import { loadBanks, questionHtml } from '../questions/render.mjs';
 
+// Counts and samples come from the question bank (src/questions/), falling back to the lesson files.
+const banks = await loadBanks(DOMAINS);
 const here = new URL('../content/', import.meta.url);
 const rows = [];
 for (const d of DOMAINS) {
+  if (banks[d.n]) {
+    const q = banks[d.n][0];
+    rows.push({ d, count: banks[d.n].length, shown: Math.min(15, banks[d.n].length), sample: questionHtml(q, `Domain ${d.n}`, `/${d.slug}/#${q.lesson}`) });
+    continue;
+  }
   const f = new URL(`domain-${d.n}.mjs`, here);
   if (!existsSync(f)) continue;
   const c = (await import(f.href)).default;
-  const practice = c.tabs.find((t) => t.id === 'practice').html;
-  const qs = practice.match(/<div class="question">[\s\S]*?<\/details>\s*<\/div>/g) || [];
-  const sample = (qs[0] || '').replace(/<strong>\d+\.<\/strong>/, `<strong>Domain ${d.n}.</strong>`);
-  rows.push({ d, count: qs.length, sample });
+  const qs = c.tabs.find((t) => t.id === 'practice').html.match(/<div class="question">[\s\S]*?<\/details>\s*<\/div>/g) || [];
+  rows.push({ d, count: qs.length, shown: qs.length, sample: (qs[0] || '').replace(/<strong>\d+\.<\/strong>/, `<strong>Domain ${d.n}.</strong>`) });
 }
 const total = rows.reduce((n, r) => n + r.count, 0);
 const link = (d, text) => `<a href="/${d.slug}/#practice">${text}</a>`;
@@ -20,17 +26,17 @@ const link = (d, text) => `<a href="/${d.slug}/#practice">${text}</a>`;
 export default {
   slug: 'cissp-practice-questions',
   metaTitle: `Free CISSP Practice Questions With Answers (${total})`,
-  description: `${total} free CISSP practice questions with explained answers, 15 for each of the eight ISC2 domains. Try a sample from every domain, no signup needed.`,
+  description: `${total} free exam level CISSP practice questions across all eight ISC2 domains, each explaining the best answer, the wrong ones and why ISC2 asks it.`,
   h1: 'Free CISSP practice questions with explanations',
   pill: 'Practice questions',
-  lead: `<p class="lead">CISSP Master has ${total} free CISSP practice questions, ${rows[0]?.count || 15} for each of the eight domains of the ISC2 exam, and every answer explains why the right option wins and why the tempting one doesn’t. There’s no signup and no score tracking. Try one question from each domain below, then work through the full set on each domain page.</p>`,
+  lead: `<p class="lead">CISSP Master has ${total} free CISSP practice questions across the eight domains of the ISC2 exam, written at exam difficulty. Every answer explains why the best option wins, why each other option loses and why ISC2 asks that kind of question. Try one question from each domain below, then practice the full pool with a running score in the free practice test.</p>`,
   body: `
-<p class="callout">Want to be scored? The <a href="/cissp-practice-test/">free CISSP practice test</a> runs these questions as an interactive quiz, in study mode or timed exam mode, and gives you a score for every domain.</p>
+<p class="callout">Want to be scored? The <a href="/cissp-practice-test/">free CISSP practice test</a> draws from all ${total} questions, keeps a running score and gives you a result for every domain when you stop.</p>
 
 <h2>Where are the CISSP practice questions for each domain?</h2>
-<p>Each domain page has a Practice Questions tab. The table links straight to it, and the weight column shows how much of the exam each domain covers through April 14, 2027, so you can see where extra practice pays off.</p>
+<p>Each domain page shows ${rows[0]?.shown || 15} of its questions on the Practice Questions tab, and the practice test uses the whole pool. The table links straight to each tab, and the weight column shows how much of the exam each domain covers through April 14, 2027, so you can see where extra practice pays off.</p>
 <table>
-<thead><tr><th>Domain</th><th>Exam weight</th><th>Questions</th></tr></thead>
+<thead><tr><th>Domain</th><th>Exam weight</th><th>Questions in the pool</th></tr></thead>
 <tbody>
 ${rows.map((r) => `<tr><td>${link(r.d, `Domain ${r.d.n}: ${r.d.name}`)}</td><td>${r.d.weight}%</td><td>${r.count}</td></tr>`).join('\n')}
 </tbody>
@@ -38,7 +44,7 @@ ${rows.map((r) => `<tr><td>${link(r.d, `Domain ${r.d.n}: ${r.d.name}`)}</td><td>
 <p>Domain 1 carries the most weight, and its questions also teach the manager mindset the rest of the exam expects, so it’s the best place to start. If you’re testing on or after April 15, 2027, the weights change under the new ISC2 outline. The <a href="/cissp-2027-exam-outline-changes/">2027 outline guide</a> has the new figures.</p>
 
 <h2>Can you try a CISSP question from every domain?</h2>
-<p>Here’s the first question from each domain’s practice set. Answer it before you open the explanation, and note which domains feel shaky. That’s a quick way to decide where to start studying.</p>
+<p>Here’s one question from each domain. Answer it before you open the explanation, and note which domains feel shaky. That’s a quick way to decide where to start studying.</p>
 ${rows.map((r) => r.sample).join('\n')}
 <p>Got most of these right? Move on to the full sets. Missed several? Read the Key Concepts tab for those domains first, then come back to the questions.</p>
 

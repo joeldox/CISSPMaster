@@ -14,7 +14,7 @@
 
 ## Guides
 - [CISSP study plan: a 12 week schedule that works](https://cisspmaster.com/cissp-study-plan/): A free 12 week CISSP study plan built on the eight exam domains and their weights, plus an 8 week plan for experienced pros, practice tips and exam day advice.
-- [Free CISSP practice questions with explanations](https://cisspmaster.com/cissp-practice-questions/): 120 free CISSP practice questions with explained answers, 15 for each of the eight ISC2 domains. Try a sample from every domain, no signup needed.
+- [Free CISSP practice questions with explanations](https://cisspmaster.com/cissp-practice-questions/): 250 free exam level CISSP practice questions across all eight ISC2 domains, each explaining the best answer, the wrong ones and why ISC2 asks it.
 - [How to think like a manager on the CISSP exam](https://cisspmaster.com/how-to-think-like-a-manager-cissp/): What the CISSP manager mindset means, how to read FIRST, BEST and MOST questions, the traps engineers fall into, and worked examples with full reasoning.
 - [How hard is the CISSP exam?](https://cisspmaster.com/how-hard-is-the-cissp-exam/): How hard is the CISSP exam? Why it feels tough, how the adaptive CAT format works, the hardest domains, how to tell you’re ready and what to do if you fail.
 - [CISSP exam cost and requirements in 2026](https://cisspmaster.com/cissp-exam-cost-and-requirements/): CISSP exam cost and requirements for 2026: the $749 exam fee, the $135 yearly fee, experience rules, Associate of ISC2, endorsement, CPEs and retakes.

@@ -279,99 +279,188 @@
 <li>Escrow protects against a COTS vendor going out of business</li>
 <li>The Spiral model’s defining feature is risk analysis in every loop</li>
 </ul></section>
-<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel">
-<h2>Domain 8 practice questions</h2>
-<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=8">interactive Domain 8 practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>
-<p>Try each one before opening the answer. These are written for this course in the style of the exam.</p>
-
+<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel"><h2>Domain 8 practice questions</h2>
+<p class="callout">Want a running score? Practice all 25 Domain 8 questions in the <a href="/cissp-practice-test/?domain=8">interactive practice test</a>, or mix all eight domains in the <a href="/cissp-practice-test/">full CISSP practice test</a>.</p>
+<p>These 15 questions are written for this course at exam difficulty. Answer each one before you open the explanation. Every explanation covers why the best answer wins, why each other option loses and why ISC2 asks this kind of question.</p>
 <div class="question">
-<p><strong>1.</strong> Your company is starting a project to build a customer portal that will store payment data. When should the security team FIRST become involved?</p>
-<ol type="A"><li>During project initiation and requirements gathering</li><li>When the first build is ready for code review</li><li>During user acceptance testing</li><li>After deployment, through a penetration test</li></ol>
-<details><summary>Show answer</summary><p>A. Security requirements belong at the start, because flaws cost more to fix with every phase they survive. Code review in option B is a good control, but it verifies requirements that should already exist.</p></details>
+<p><strong>1.</strong> <span class="q-level q-hard">Hard</span> Your company is starting a project to build a customer portal that will store payment card data. The project sponsor tells you security can review the system once developers have a working build, so the design work isn’t slowed down. The project is still in initiation. As the security manager, what should you do FIRST?</p>
+<ol type="A"><li>Agree, and schedule SAST and a full manual code review for the first working build</li><li>Join the project now to define security and compliance requirements with the business owner</li><li>Commission a penetration test before go-live to validate the controls</li><li>Ask the developers to follow the OWASP Top 10 and secure coding standards while they write the code</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Security requirements belong at initiation and in the requirements phase, because a flaw gets more expensive to fix with every phase it survives. A portal that stores card data also has compliance obligations that shape the design, so they need to be written down before design starts. Later reviews and tests then verify requirements that already exist.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> SAST and code review are good controls, but starting there means security first looks at the system after the design is locked.</li><li><strong>C.</strong> A penetration test before go-live is valuable verification, but it is the most expensive point to discover a design flaw.</li><li><strong>D.</strong> The OWASP Top 10 is an awareness document, not a set of project requirements, and it skips the business and compliance requirements entirely.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the “shift left” principle, the single idea most Domain 8 questions hang on. ISC2 adds pressure from a sponsor so the late options feel reasonable, and rewards the candidate who places security at the start of the life cycle.</p>
+<p class="q-more">Topic: Security in the SDLC. <a href="#why-should-security-be-built-into-requirements-and-design-in">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>2.</strong> A code review finds that a login form builds its SQL statement by joining the username and password straight into the query text. What is the BEST way to fix this?</p>
-<ol type="A"><li>Deploy a web application firewall in front of the application</li><li>Strip single quotes and semicolons from all input</li><li>Rewrite the query to use parameterized statements</li><li>Encrypt the database at rest</li></ol>
-<details><summary>Show answer</summary><p>C. Parameterized queries keep user input as data so it can’t change the query’s logic. Option B is tempting, but character filtering is a block list that attackers routinely bypass with other encodings, and option A is only a compensating control.</p></details>
+<p><strong>2.</strong> <span class="q-level q-hard">Hard</span> A code review finds that a login form builds its SQL statement by joining the username and password straight into the query text. The application goes live in two weeks, and the team proposes several changes. Which change is the BEST fix?</p>
+<ol type="A"><li>Deploy a web application firewall with SQL injection signatures in front of the application</li><li>Escape or strip quote characters and SQL keywords from every input field</li><li>Rewrite the query as a parameterized statement with the user values bound as data</li><li>Connect the application to the database with a read-only account</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Parameterized queries separate code from data, so the user’s input can never change the logic of the query. That removes the root cause in the code. Input validation and a least-privilege database account are good extra layers behind it, not replacements for it.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A web application firewall is a compensating control that attackers can sometimes evade, and the flawed query stays in the code.</li><li><strong>B.</strong> Stripping characters is a block list, and attackers have a long history of encodings and edge cases that slip past filters.</li><li><strong>D.</strong> A read-only account limits damage, but an attacker can still bypass the login check and read data, so the flaw remains.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you pick the root cause fix over a compensating control, the most common Domain 8 trap. ISC2 makes every option a real security measure so only candidates who know the primary fix for each weakness get it right.</p>
+<p class="q-more">Topic: SQL injection fix. <a href="#why-are-parameterized-queries-better-than-filtering-input">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>3.</strong> An organization has documented, standard software development processes that every team follows, but it doesn’t yet collect quantitative metrics on them. Which CMM level fits best?</p>
+<p><strong>3.</strong> <span class="q-level q-hard">Hard</span> After a two-year improvement program, every development team at a software company follows the same documented standards, which a central process group maintains. Leadership now wants to set release goals using defect density and cycle time data, but nobody collects those measurements yet. Which CMM level describes the company TODAY?</p>
 <ol type="A"><li>Repeatable</li><li>Defined</li><li>Managed</li><li>Optimizing</li></ol>
-<details><summary>Show answer</summary><p>B. Level 3, Defined, is where processes are documented and standardized across the organization. Managed (level 4) is tempting, but it requires quantitative measurement, which this organization doesn’t have yet.</p></details>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Level 3, Defined, is where documented, standard processes are used across the whole organization. The company hasn’t reached level 4, Managed, because that level requires processes to be measured and controlled with quantitative data, which is still only a plan.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Repeatable is level 2, where basic project management lets similar projects repeat success, without organization-wide standards.</li><li><strong>C.</strong> Managed is the level leadership is aiming for, but it needs quantitative measurement that doesn’t exist yet.</li><li><strong>D.</strong> Optimizing is level 5, continuous improvement driven by measurement, which is two levels beyond where the company stands.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the exact order and meaning of the five CMM levels, one of the few Domain 8 lists worth memorizing. ISC2 describes the organization’s goal alongside its current state to see whether you place it where it is rather than where it wants to be.</p>
+<p class="q-more">Topic: CMM levels. <a href="#what-are-the-five-levels-of-the-capability-maturity-model">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>4.</strong> A testing tool places an agent inside the running application and reports vulnerable code paths while QA staff run their normal functional tests. What type of testing is this?</p>
-<ol type="A"><li>Static application security testing</li><li>Dynamic application security testing</li><li>Software composition analysis</li><li>Interactive application security testing</li></ol>
-<details><summary>Show answer</summary><p>D. IAST instruments the running application from the inside. DAST also tests a running application, but it works from the outside with no agent and no view of the code.</p></details>
+<p><strong>4.</strong> <span class="q-level q-hard">Hard</span> A development team wants security testing that points to the exact vulnerable line of code, but only for code paths that actually run, with fewer false positives than its current static scanner produces. QA already runs a thorough functional test suite against a staging environment. Which approach BEST fits?</p>
+<ol type="A"><li>Tune the static scanner’s rules to suppress low-confidence findings</li><li>Run a dynamic scanner against staging from outside the application</li><li>Add software composition analysis to the build</li><li>Instrument the staging application with an IAST agent during the functional tests</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> IAST places an agent inside the running application and watches code execute during normal functional testing. That gives it runtime context and code-level detail together, which usually means fewer false positives than SAST. The existing QA suite supplies the test coverage IAST depends on.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Tuning cuts noise, but static analysis still can’t tell which paths actually execute at runtime.</li><li><strong>B.</strong> DAST tests a running application, but from the outside with no agent, so it can’t point to the line of code at fault.</li><li><strong>C.</strong> SCA looks only at third-party components, not the team’s own code paths.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the difference between DAST and IAST, which both need a running application. ISC2 likes to describe a testing method by its requirements instead of its name, so you have to recognize what each method can see.</p>
+<p class="q-more">Topic: IAST. <a href="#what-is-the-difference-between-sast-dast-iast-and-sca">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>5.</strong> Your company plans to run a critical business process on a COTS application from a small startup vendor. Management worries the vendor may not survive. Which control BEST addresses this concern?</p>
-<ol type="A"><li>Request the vendor’s most recent penetration test report</li><li>Negotiate a source code escrow agreement</li><li>Require the vendor to carry cyber insurance</li><li>Perform DAST on the application before purchase</li></ol>
-<details><summary>Show answer</summary><p>B. Escrow places the source code with a neutral third party and releases it to you if the vendor fails, so you can keep maintaining the software. A penetration test report in option A tells you about current security, not about what happens if the vendor disappears.</p></details>
+<p><strong>5.</strong> <span class="q-level q-medium">Medium</span> Your company plans to run a critical business process on a commercial off-the-shelf application from a small startup vendor. The application passed security testing, but management worries the vendor may not survive the next two years. Which control BEST addresses this concern?</p>
+<ol type="A"><li>A source code escrow agreement with defined release conditions</li><li>The vendor’s latest independent penetration test report</li><li>A requirement for the vendor to carry cyber liability insurance</li><li>A DAST scan of a trial instance before the purchase</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Escrow places the source code with a neutral third party, and it’s released to you under the agreed conditions, such as the vendor going out of business or ending support. That lets you keep maintaining software the business depends on. It’s the classic answer when the concern is the vendor disappearing.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> A penetration test report describes the product’s current security, not what happens if the vendor fails.</li><li><strong>C.</strong> Insurance may pay out for some losses, but it doesn’t give you a way to keep the application running and patched.</li><li><strong>D.</strong> DAST finds runtime flaws today, and the stem says the security testing already passed, so it misses the concern.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests matching a control to the specific risk named in the stem. ISC2 mixes in options about product security when the risk is supplier continuity, checking whether you read what management is actually worried about.</p>
+<p class="q-more">Topic: Source code escrow. <a href="#how-do-you-assess-the-security-of-acquired-software">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>6.</strong> A user with a Secret clearance queries a database and sees a record about a routine training exercise. A Top Secret user querying the same primary key sees details of a real operation. Which technique is the database using?</p>
-<ol type="A"><li>Polyinstantiation</li><li>Aggregation</li><li>Cell suppression</li><li>Content-dependent access control</li></ol>
-<details><summary>Show answer</summary><p>A. Polyinstantiation stores multiple rows with the same key at different classification levels, giving the lower-cleared user a cover story so they can’t infer the secret record exists. Cell suppression in option C would hide the value, which itself can hint that something sensitive is there.</p></details>
+<p><strong>6.</strong> <span class="q-level q-medium">Medium</span> A user with a Secret clearance queries a database and sees a record describing a routine training exercise. A Top Secret user querying the same primary key sees details of a real operation. Which technique is the database using?</p>
+<ol type="A"><li>Polyinstantiation</li><li>Cell suppression</li><li>View-based access control</li><li>Content-dependent access control</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Polyinstantiation stores multiple rows with the same primary key at different classification levels. The lower-cleared user gets a cover story instead of an empty or blocked record, so they can’t infer that a more sensitive record exists.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> Cell suppression hides a value, and a visibly hidden value can itself hint that something sensitive is there.</li><li><strong>C.</strong> A view limits which rows and columns a user sees, but it doesn’t create a second version of the same record.</li><li><strong>D.</strong> Content-dependent control decides access based on the data itself, which would block the record rather than show a different one.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests recognition of polyinstantiation from a description, and why it beats simply hiding data. ISC2 lists several real inference defenses as options, so you need to know which one produces the cover story effect.</p>
+<p class="q-more">Topic: Polyinstantiation. <a href="#what-database-security-concepts-appear-in-domain-8">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>7.</strong> Besides known vulnerabilities in third-party components, what else does software composition analysis typically identify?</p>
-<ol type="A"><li>Business logic flaws in custom code</li><li>Memory leaks at runtime</li><li>Race conditions in multithreaded code</li><li>License obligations of open source components</li></ol>
-<details><summary>Show answer</summary><p>D. SCA inventories third-party components and reports both their known vulnerabilities and their licenses. Option A is tempting, but SCA doesn’t analyze your own code at all, and logic flaws usually need manual review.</p></details>
+<p><strong>7.</strong> <span class="q-level q-hard">Hard</span> The legal team wants to know whether a product the company sells and distributes includes open source components whose licenses carry obligations. The security team wants to know whether any of those components are known vulnerable versions. The development lead suggests running SAST across the entire repository. Which approach BEST answers both questions?</p>
+<ol type="A"><li>SAST across the whole repository, including the vendored library folders</li><li>DAST against the staging environment of the product</li><li>Manual peer review of each library before it’s approved</li><li>Software composition analysis integrated into the build</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> SCA inventories the third-party and open source components in an application and reports both their known vulnerabilities and their license obligations. It can also produce an SBOM for each build. Running it in the build keeps the answer current as dependencies change.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> SAST looks for coding flaws in source code, but it doesn’t match component versions to known vulnerabilities or report licenses.</li><li><strong>B.</strong> DAST tests the running application from the outside and can’t see which components or licenses are inside it.</li><li><strong>C.</strong> Manual review of every library is slow and doesn’t scale, and it gives no ongoing view as versions change.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests what SCA covers, including licenses, which candidates often forget. ISC2 puts a developer’s suggestion in the stem to see whether you know the limits of each testing method instead of picking the most familiar tool.</p>
+<p class="q-more">Topic: Software composition analysis. <a href="#what-is-the-difference-between-sast-dast-iast-and-sca">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>8.</strong> A user logged into an online banking site visits a malicious page in another tab. The page silently submits a funds transfer form to the bank, and the browser includes the user’s session cookie. What is the BEST fix for the bank’s application?</p>
-<ol type="A"><li>Encode all output displayed on bank pages</li><li>Require stronger passwords for online banking</li><li>Add unpredictable anti-CSRF tokens to state-changing requests</li><li>Move the site to a newer version of TLS</li></ol>
-<details><summary>Show answer</summary><p>C. This is cross-site request forgery, and a session-bound token the attacker can’t guess stops forged requests. Output encoding in option A is the fix for cross-site scripting, a different attack that abuses the user’s trust in the site rather than the site’s trust in the browser.</p></details>
+<p><strong>8.</strong> <span class="q-level q-hard">Hard</span> A customer logged into an online banking site visits a malicious page in another browser tab. The page silently submits a funds transfer form to the bank, and the browser automatically includes the customer’s session cookie. What is the BEST fix for the bank’s application?</p>
+<ol type="A"><li>Apply context-aware output encoding on every page</li><li>Set the Secure and HttpOnly flags on every session cookie the bank issues</li><li>Add unpredictable anti-CSRF tokens tied to the session</li><li>Enforce TLS 1.3 with HTTP Strict Transport Security</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> This is cross-site request forgery, which abuses the site’s trust in the user’s browser. A session-bound token the attacker can’t predict means a forged request from another site fails validation. SameSite cookies and re-authentication for sensitive actions add further layers.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Output encoding is the primary fix for cross-site scripting, a different attack that abuses the user’s trust in the site.</li><li><strong>B.</strong> HttpOnly stops scripts from reading the cookie, but the browser still sends it with the forged request, so the attack works.</li><li><strong>D.</strong> Stronger transport security protects traffic in transit, and the forged request travels over the same secure channel.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests telling CSRF apart from XSS and matching each to its primary fix. ISC2 includes cookie and transport controls that sound related to sessions, rewarding candidates who understand why the attack works.</p>
+<p class="q-more">Topic: CSRF. <a href="#which-source-code-weaknesses-show-up-most-on-the-cissp">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>9.</strong> A privileged program checks that a user may write to a file, and then opens it a moment later. An attacker replaces the file with a link to a system file between the check and the open. What is the primary fix?</p>
-<ol type="A"><li>Make the check and the use a single atomic operation</li><li>Add bounds checking to the file name input</li><li>Log every file access</li><li>Run the program on a faster server</li></ol>
-<details><summary>Show answer</summary><p>A. This is a time of check to time of use race condition, and atomic operations or proper locking close the gap. Logging in option C helps you detect the attack afterward but doesn’t prevent it.</p></details>
+<p><strong>9.</strong> <span class="q-level q-hard">Hard</span> A privileged program checks that a user may write to a file, and then opens it a moment later. An attacker swaps the file for a link to a system file in the gap between the check and the open. What is the PRIMARY fix?</p>
+<ol type="A"><li>Validate the file name against an allow list before the permission check</li><li>Make the check and the open a single atomic operation, or lock the file between them</li><li>Log every file access by the program for later review</li><li>Repeat the permission check a second time just before opening the file</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> This is a time of check to time of use race condition. The flaw is the gap between checking and using, so the fix is to remove the gap with an atomic operation or proper locking. Then the state that was checked is the state that gets used.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The file name may be perfectly valid, because the attack changes what the name points to after it was checked.</li><li><strong>C.</strong> Logging helps detect the attack afterward but does nothing to prevent it.</li><li><strong>D.</strong> A second check still leaves a gap before the open, so it narrows the window without closing it.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests recognizing a TOCTOU flaw from a description and knowing why only atomicity fixes it. ISC2 includes a fix that shrinks the window to see whether you understand that a smaller race is still a race.</p>
+<p class="q-more">Topic: TOCTOU race condition. <a href="#which-source-code-weaknesses-show-up-most-on-the-cissp">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>10.</strong> A new application has completed technical security testing and the assessor has documented the remaining risks. Who should make the decision to put it into production?</p>
-<ol type="A"><li>The lead developer</li><li>A senior management official who accepts the residual risk</li><li>The independent assessor who performed the certification</li><li>The change advisory board chair</li></ol>
-<details><summary>Show answer</summary><p>B. Accreditation, or authorization, is management’s formal acceptance of risk. The assessor in option C performs certification, which provides the evidence but not the decision.</p></details>
+<p><strong>10.</strong> <span class="q-level q-hard">Hard</span> A new claims processing system has completed certification. The independent assessor’s report lists two medium residual risks. The lead developer says both are minor, the change advisory board chair is ready to schedule the release, and the project manager is under deadline pressure. Who should decide whether the system goes into production?</p>
+<ol type="A"><li>The lead developer, who understands the flaws best</li><li>The independent assessor who performed the certification</li><li>The change advisory board chair, because deployment is a change</li><li>The senior official who owns the business risk of the system</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Accreditation, called authorization under the NIST Risk Management Framework, is a senior management official’s formal decision to accept residual risk and let a system operate. Certification provides the evidence, and management makes the decision. Each other person in the stem has a role, but none of them owns the risk.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Developers know the code, but accepting risk on behalf of the business is outside their authority.</li><li><strong>B.</strong> The assessor produces the certification evidence and should stay independent of the decision it informs.</li><li><strong>C.</strong> The CAB approves and schedules changes, but the risk acceptance for putting a new system into operation sits with senior management.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the difference between certification and accreditation and who owns risk acceptance. ISC2 surrounds the decision with people who each have some authority, checking whether you pick the one who can accept business risk.</p>
+<p class="q-more">Topic: Accreditation. <a href="#what-is-the-difference-between-certification-and-accreditati">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>11.</strong> A DevSecOps team wants to catch insecure code patterns on every commit, before any build is deployed to a test environment. Which control should they add FIRST?</p>
-<ol type="A"><li>DAST scans against the staging environment</li><li>An annual third-party penetration test</li><li>Runtime application self-protection in production</li><li>SAST in the CI pipeline</li></ol>
-<details><summary>Show answer</summary><p>D. SAST analyzes source code without running it, so it fits on every commit before deployment. DAST in option A is useful, but it needs a running application, so it can’t act before deployment.</p></details>
+<p><strong>11.</strong> <span class="q-level q-medium">Medium</span> A DevSecOps team wants to catch insecure code patterns on every commit, before any build is deployed to a test environment. Which control should they add FIRST?</p>
+<ol type="A"><li>DAST scans against staging after each deployment</li><li>Runtime application self-protection in production</li><li>SAST in the CI pipeline on every commit</li><li>A quarterly third-party penetration test</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> SAST analyzes source code without running it, so it can run on every commit before anything is deployed. It also points to the exact line at fault, which makes fixes fast. That matches both the timing and the goal in the stem.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> DAST needs a running application, so it can only act after deployment to a test environment.</li><li><strong>B.</strong> RASP is a protective control in production, not a test, and it acts after release.</li><li><strong>D.</strong> A quarterly penetration test is valuable, but it runs far too rarely and far too late to check every commit.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests matching a testing method to a point in the pipeline. ISC2 offers several valid controls that run at the wrong time, so the timing words in the stem decide the answer.</p>
+<p class="q-more">Topic: SAST in the pipeline. <a href="#what-is-the-difference-between-sast-dast-iast-and-sca">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>12.</strong> Your organization moves its customer relationship management system to a SaaS provider. Which responsibility stays with your organization?</p>
-<ol type="A"><li>Patching the application servers</li><li>Securing the provider’s data center</li><li>Managing user accounts and access to the data</li><li>Maintaining the application’s source code</li></ol>
-<details><summary>Show answer</summary><p>C. In SaaS the provider runs the whole stack, but the customer still controls who gets access and stays accountable for its data. Patching in option A is tempting because it’s a customer task in IaaS, but in SaaS the provider handles it.</p></details>
+<p><strong>12.</strong> <span class="q-level q-hard">Hard</span> Your organization moved its customer relationship management system to a SaaS provider. Months later, a salesperson who left the company still has a working login and exports the customer list. The provider’s latest SOC 2 Type II report has no exceptions. Which statement BEST describes where responsibility lies?</p>
+<ol type="A"><li>With your organization, because managing user accounts and access stays with the customer in SaaS</li><li>With the provider, because it secures the full application stack in SaaS</li><li>With the provider’s auditor, because the SOC 2 Type II report should have caught it</li><li>Shared equally, because the shared responsibility model splits every control in half between both parties</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> In SaaS the provider runs the whole application stack, but the customer still controls its user accounts, access and the security settings the application exposes. Removing a departed employee’s access is the customer’s job. The customer also stays accountable for its data in every cloud model.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> The provider does secure the stack, but it has no way to know which of your users has left the company.</li><li><strong>C.</strong> A SOC 2 report covers the provider’s controls, not how a customer manages its own users.</li><li><strong>D.</strong> The model assigns each duty to one side based on the service model, it doesn’t split every control evenly.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the shared responsibility model for SaaS, where customers often assume the provider handles everything. ISC2 adds a clean audit report as a distraction to see whether you know which side of the line a control falls on.</p>
+<p class="q-more">Topic: SaaS responsibility. <a href="#how-do-you-assess-the-security-of-acquired-software">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>13.</strong> During an outage, a developer pushes a fix directly to production at 2 a.m. without a change request. The fix works. What should happen NEXT?</p>
-<ol type="A"><li>Roll the fix back immediately because it was unauthorized</li><li>Document the change through the emergency change process and have it reviewed after the fact</li><li>Take no action because the outage is resolved</li><li>Revoke the developer’s production access permanently</li></ol>
-<details><summary>Show answer</summary><p>B. Emergency changes still go through change management, just after the fact, so the change is recorded, reviewed and tied to a person. Rolling back in option A would restart the outage without any assessment of whether the fix is safe.</p></details>
+<p><strong>13.</strong> <span class="q-level q-medium">Medium</span> During a production outage, a developer pushes a fix directly to production at 2 a.m. without a change request. The fix works and service is restored. What should happen NEXT?</p>
+<ol type="A"><li>Roll the fix back because it bypassed change control</li><li>Record it through the emergency change process for review after the fact</li><li>Close the incident, since the outage is resolved and the fix works</li><li>Remove the developer’s production access while HR investigates the unauthorized change</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Emergency changes can skip the wait, but they still go through change management afterward. Recording and reviewing the change ties it to a person, checks it for security impact and keeps the configuration record accurate. If the review finds a problem, it can be reversed through the normal process.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Rolling back would restart the outage without any assessment of whether the fix is safe.</li><li><strong>C.</strong> Closing without review leaves an undocumented change in production, which breaks configuration and audit records.</li><li><strong>D.</strong> Jumping to discipline ignores that emergency changes are allowed, and it skips the documentation the process needs.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests how emergency changes fit into change management. ISC2 offers extreme reactions on both sides, rewarding the answer that follows the documented process rather than punishing or ignoring.</p>
+<p class="q-more">Topic: Emergency change. <a href="#how-do-change-management-and-configuration-management-protec">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>14.</strong> An analyst with no access to classified plans notices that a military base has ordered unusually large food deliveries and extra fuel, and correctly concludes a deployment is imminent. Which concept does this describe?</p>
-<ol type="A"><li>Inference</li><li>Aggregation</li><li>Polyinstantiation</li><li>Data mining</li></ol>
-<details><summary>Show answer</summary><p>A. Inference is deducing information you aren’t authorized to see from data you can see. Aggregation in option B is close, but it describes the combined data becoming more sensitive, while this question focuses on the person deducing a secret.</p></details>
+<p><strong>14.</strong> <span class="q-level q-medium">Medium</span> An analyst with no access to classified plans notices that a military base has ordered unusually large food deliveries and extra fuel this week. From those unclassified facts, the analyst correctly concludes that a deployment is about to happen. Which concept does this BEST describe?</p>
+<ol type="A"><li>Aggregation</li><li>Covert channel</li><li>Inference</li><li>Polyinstantiation</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Inference is a person deducing information they aren’t authorized to see from data they are allowed to see. The focus of the stem is the analyst reaching a secret conclusion, which is what separates inference from aggregation.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Aggregation is the combined data becoming more sensitive than any single item, while this stem is about a person deducing a secret.</li><li><strong>B.</strong> A covert channel is an unintended path used to signal information between processes, not reasoning from public facts.</li><li><strong>D.</strong> Polyinstantiation is a defense against inference, not the act of inferring.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the distinction between aggregation and inference, two look-alike terms that ISC2 uses as each other’s distractor. Reading whether the stem centers on the data or on the person deducing decides the answer.</p>
+<p class="q-more">Topic: Inference vs aggregation. <a href="#what-database-security-concepts-appear-in-domain-8">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>15.</strong> A public login API is receiving thousands of automated credential stuffing attempts each minute from many sources. Which control BEST reduces the attack’s effectiveness?</p>
-<ol type="A"><li>Upgrading the API to TLS 1.3</li><li>Making API keys longer</li><li>Returning detailed error messages for failed logins</li><li>Rate limiting and throttling requests per client and per account</li></ol>
-<details><summary>Show answer</summary><p>D. Rate limiting slows automated guessing enough to make it impractical and gives monitoring time to react. TLS 1.3 in option A protects traffic in transit, but it does nothing to stop someone from submitting stolen credentials.</p></details>
+<p><strong>15.</strong> <span class="q-level q-hard">Hard</span> A public login API is receiving thousands of automated credential stuffing attempts each minute. The requests come from many thousands of source addresses, and each address sends only a few attempts. Which control BEST reduces the attack’s effectiveness?</p>
+<ol type="A"><li>Block each source IP address after five failed attempts</li><li>Return specific error messages so users know which field was wrong</li><li>Enforce TLS 1.3 on the login endpoint</li><li>Rate limit and throttle requests per client and per targeted account</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Rate limiting and throttling, applied per client and per account, slows automated guessing enough to make it impractical and gives monitoring time to react. Limiting per account still works when the attack is spread across many addresses.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A per address block is easy to evade when each address sends only a few attempts.</li><li><strong>B.</strong> Specific error messages help attackers by confirming which usernames exist.</li><li><strong>C.</strong> TLS protects traffic in transit, but it does nothing to stop stolen credentials being submitted.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests API protection against automated abuse, and reading the detail in the stem that defeats the obvious control. ISC2 often includes a control that works in general but fails under the stated conditions.</p>
+<p class="q-more">Topic: API rate limiting. <a href="#how-do-you-secure-an-api">Read the lesson section</a>.</p>
+</details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">
 <h2>Domain 8 cheat sheet</h2>

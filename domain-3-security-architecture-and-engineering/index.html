@@ -312,99 +312,188 @@
 <li>Power terms: fault, blackout, sag, brownout, spike, surge</li>
 <li>The three CPTED strategies</li>
 </ul></section>
-<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel">
-<h2>Domain 3 practice questions</h2>
-<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=3">interactive Domain 3 practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>
-<p>Try each one before opening the answer. These are written for this course in the style of the exam.</p>
-
+<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel"><h2>Domain 3 practice questions</h2>
+<p class="callout">Want a running score? Practice all 33 Domain 3 questions in the <a href="/cissp-practice-test/?domain=3">interactive practice test</a>, or mix all eight domains in the <a href="/cissp-practice-test/">full CISSP practice test</a>.</p>
+<p>These 15 questions are written for this course at exam difficulty. Answer each one before you open the explanation. Every explanation covers why the best answer wins, why each other option loses and why ISC2 asks this kind of question.</p>
 <div class="question">
-<p><strong>1.</strong> A project team of 30 people needs every member to communicate privately with every other member using symmetric encryption. How many unique keys are required?</p>
-<ol type="A"><li>60</li><li>870</li><li>435</li><li>900</li></ol>
-<details><summary>Show answer</summary><p>C. The formula is n(n − 1)/2, so 30 × 29 ÷ 2 = 435. Option B is 30 × 29 without dividing by 2, which counts every pair twice. Option A is the 2n count you’d use for asymmetric key pairs.</p></details>
+<p><strong>1.</strong> <span class="q-level q-hard">Hard</span> A project team of 30 people uses symmetric encryption so that every member can talk privately with every other member. The program grows to 40 people, and every pair still needs its own key. How many ADDITIONAL keys must the key management team generate and distribute?</p>
+<ol type="A"><li>20</li><li>345</li><li>690</li><li>780</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Symmetric pairwise keys follow n(n − 1)/2. At 30 people that’s 30 × 29 ÷ 2 = 435 keys, and at 40 people it’s 40 × 39 ÷ 2 = 780 keys, so 345 new keys are needed. The jump shows why symmetric key distribution scales poorly and why real systems use asymmetric methods to agree on session keys.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> 20 is the growth in asymmetric keys, with 2n going from 60 to 80, which is the wrong formula for shared secret keys.</li><li><strong>C.</strong> 690 is what you get if you forget to divide by 2, which counts every pair twice.</li><li><strong>D.</strong> 780 is the total for 40 people, not the number of new keys the question asks for.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the symmetric key count formula applied in two steps rather than recalled once. ISC2 uses this formula because it shows whether you understand why symmetric encryption struggles with key distribution, and the distractors are the exact slips candidates make under time pressure.</p>
+<p class="q-more">Topic: Symmetric key count. <a href="#what-is-the-difference-between-symmetric-and-asymmetric-encr">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>2.</strong> A user cleared for Secret tries to save a summary of a Secret report into a Confidential file. Under Bell-LaPadula, which rule should block this?</p>
-<ol type="A"><li>Star (*) property</li><li>Simple security property</li><li>Simple integrity property</li><li>Discretionary security property</li></ol>
-<details><summary>Show answer</summary><p>A. Writing to a lower classification is a write down, which the star property forbids to stop secrets from leaking. The simple security property is tempting, but it covers reading up, not writing down. Simple integrity belongs to Biba.</p></details>
+<p><strong>2.</strong> <span class="q-level q-hard">Hard</span> A system enforces Bell-LaPadula. An analyst cleared for Secret, working in a Secret session, tries to paste a paragraph from a Secret report into a Confidential briefing file. The system blocks the save. Which rule blocked it, and what is it protecting against?</p>
+<ol type="A"><li>The star (*) property, which stops Secret content from leaking into a lower-level object</li><li>The simple security property, which stops the analyst from reading above their clearance</li><li>The star (*) integrity property, which stops lower-integrity content from flowing into the file</li><li>The discretionary security property, which checks the analyst’s entry in the access matrix</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Saving into a Confidential file from a Secret session is a write down, and the Bell-LaPadula star property forbids writing down so classified content can’t leak to a lower level. The model’s goal is confidentiality, so the rule that fires is the one about where information can flow, not who can read what.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> The simple security property is real Bell-LaPadula, but it blocks reading up, and the analyst is reading at their own level.</li><li><strong>C.</strong> The star integrity property belongs to Biba and blocks writing up, which is the opposite direction and a different goal.</li><li><strong>D.</strong> An access matrix check can also deny access, but nothing in the scenario points to a discretionary rule, and the classification levels alone explain the block.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you can name the Bell-LaPadula rule from a described action and tie it to the model’s goal. ISC2 mixes Bell-LaPadula and Biba property names in the options because swapping the two models is the most common Domain 3 mistake.</p>
+<p class="q-more">Topic: Bell-LaPadula rules. <a href="#how-do-bell-lapadula-biba-and-the-other-security-models-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>3.</strong> A company is building a staffed data center and wants water-based fire protection that reduces the chance of accidental discharge on equipment. Which system is the BEST choice?</p>
-<ol type="A"><li>Deluge</li><li>Wet pipe</li><li>Halon 1301</li><li>Preaction</li></ol>
-<details><summary>Show answer</summary><p>D. Preaction keeps the pipes dry until a detector fires, then a sprinkler head must also open, so a single failure won’t soak the equipment. Wet pipe is common and cheap, but a damaged head releases water immediately. Halon is no longer produced and isn’t water-based.</p></details>
+<p><strong>3.</strong> <span class="q-level q-medium">Medium</span> A company is building a staffed data center in a heated building. The facilities committee wants water-based fire protection but is worried that a single damaged sprinkler head or pipe could soak the servers. Which sprinkler system BEST meets this requirement?</p>
+<ol type="A"><li>Deluge</li><li>Wet pipe</li><li>Dry pipe</li><li>Preaction</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Preaction keeps the pipes dry until a separate detector triggers and fills them, and then a head still has to open before water flows. Two events have to happen, so one broken head or a false alarm won’t release water on equipment, which is why it’s the usual best answer for data centers.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Deluge opens every head at once and is meant for high-hazard areas, which is the worst choice for protecting equipment from water damage.</li><li><strong>B.</strong> Wet pipe is the cheapest and most common, but a damaged head releases water immediately.</li><li><strong>C.</strong> Dry pipe is designed for freezing areas, and a single opened head still lets water flow without any detector confirming a fire.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the four sprinkler types and the reason preaction suits data centers. ISC2 adds a detail like a heated building to rule out dry pipe, so you have to match the system to the specific risk instead of picking the first one that sounds dry.</p>
+<p class="q-more">Topic: Sprinkler systems. <a href="#which-fire-suppression-agent-matches-each-fire-class">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>4.</strong> Alice digitally signs a contract and sends it to Bob. Which key does Bob use to verify the signature?</p>
-<ol type="A"><li>Alice’s private key</li><li>Alice’s public key</li><li>Bob’s private key</li><li>Bob’s public key</li></ol>
-<details><summary>Show answer</summary><p>B. Alice signs with her private key, and anyone can verify with her public key. Alice’s private key is the tempting choice because it created the signature, but only Alice holds it, which is exactly what gives nonrepudiation.</p></details>
+<p><strong>4.</strong> <span class="q-level q-hard">Hard</span> Alice signs a contract with her digital signature and then encrypts the signed contract so that only Bob can read it. When Bob receives it, which keys does he use, in order, to read the contract and then verify that Alice sent it?</p>
+<ol type="A"><li>Bob’s private key, then Alice’s public key</li><li>Alice’s public key, then Bob’s private key</li><li>Bob’s public key, then Alice’s private key</li><li>Alice’s private key, then Bob’s public key</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Alice encrypted with Bob’s public key, so only Bob’s private key can decrypt it. She signed with her own private key, so anyone, including Bob, verifies the signature with Alice’s public key. Confidentiality uses the recipient’s key pair and the signature uses the sender’s.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> This reverses the order and swaps the roles, since Alice’s public key verifies a signature and can’t decrypt a message sent to Bob.</li><li><strong>C.</strong> Bob’s public key can’t decrypt anything encrypted to him, and Alice’s private key is never available to Bob.</li><li><strong>D.</strong> Only Alice holds her private key, which is exactly what makes her signature provide nonrepudiation.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests all four key combinations at once: encrypt, decrypt, sign and verify. ISC2 asks this because a candidate who has memorized only “verify with the public key” still has to work out whose key and in what order when confidentiality and signing are combined.</p>
+<p class="q-more">Topic: Signing and encryption keys. <a href="#how-do-hashing-digital-signatures-and-certificates-provide-i">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>5.</strong> An analyst can see a department’s total payroll. After a new manager joins, she compares the before and after totals and works out the manager’s salary. What is this called?</p>
-<ol type="A"><li>Aggregation</li><li>Polyinstantiation</li><li>Inference</li><li>Covert channel</li></ol>
-<details><summary>Show answer</summary><p>C. Inference is deducing sensitive information from data you’re allowed to access. Aggregation means combining many low-sensitivity items into a more sensitive whole, and nothing was combined here. Polyinstantiation is a countermeasure, not an attack.</p></details>
+<p><strong>5.</strong> <span class="q-level q-hard">Hard</span> An analyst is allowed to see each department’s total payroll but not individual salaries. After a new manager joins her department, she compares the before and after totals and works out the manager’s salary. Which option BEST names the problem and a matching countermeasure?</p>
+<ol type="A"><li>Aggregation, so the payroll totals should be reclassified at a higher sensitivity level</li><li>Inference, so small-change totals should be suppressed or perturbed</li><li>A covert timing channel, so report response times should be padded</li><li>Polyinstantiation, so each payroll record should keep only one version</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> The analyst deduced a salary she isn’t allowed to see from totals she is allowed to see, which is inference. Cell suppression and adding noise or perturbation to results are countermeasures that stop a small change in a total from revealing one person.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Aggregation means combining many low-sensitivity items into a more sensitive whole, and here she compared two values rather than combining many.</li><li><strong>C.</strong> A covert channel uses a hidden path to signal information, and the analyst used ordinary, permitted reports.</li><li><strong>D.</strong> Polyinstantiation is a countermeasure that keeps different versions of a record at different levels, not the name of the problem, and keeping one version would remove that defense.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the aggregation versus inference distinction, which the lesson flags as a common mix-up, and pairs it with a matching countermeasure. ISC2 likes look-alike terms because a half-remembered definition picks the wrong one.</p>
+<p class="q-more">Topic: Inference. <a href="#what-vulnerabilities-come-with-clients-servers-and-databases">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>6.</strong> A vendor releases a critical patch for the programmable logic controllers on a manufacturing line. What should the security architect do FIRST?</p>
-<ol type="A"><li>Test the patch in a lab or staging environment that mirrors the control system</li><li>Apply the patch to all controllers immediately because it is critical</li><li>Disconnect the plant network from the internet permanently</li><li>Replace the controllers with newer models</li></ol>
-<details><summary>Show answer</summary><p>A. In operational technology, availability and safety come first, and an untested patch can halt production or create a hazard. Patching immediately is tempting for a critical fix and is often right in IT, but on a control system it skips the testing that protects safe operation.</p></details>
+<p><strong>6.</strong> <span class="q-level q-hard">Hard</span> A vendor releases a critical security patch for the programmable logic controllers that run a chemical plant’s mixing line. The plant manager wants it applied before the weekend. What should the security architect do FIRST?</p>
+<ol type="A"><li>Apply the patch to one controller on the live line as a pilot</li><li>Apply the patch to all controllers tonight because it is rated critical</li><li>Test the patch in a lab that mirrors the control system</li><li>Defer the patch indefinitely and rely on network segmentation instead</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> In operational technology, safety and availability come first, and an untested patch on a controller can halt production or create a physical hazard. Testing in an environment that mirrors the control system has to happen before any deployment, and the schedule follows from the results.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A live pilot still puts an untested change on a production controller that handles hazardous chemicals.</li><li><strong>B.</strong> Immediate patching is often right in IT, but on a control system it skips the testing that protects safe operation.</li><li><strong>D.</strong> Segmentation is a key OT defense, but deferring forever leaves a known critical flaw in place without a decision based on testing.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you apply the OT priority order, safety and availability over confidentiality, and pick the FIRST step in a process. ISC2 includes these questions because IT instincts such as patching fast are dangerous in industrial settings.</p>
+<p class="q-more">Topic: ICS patching. <a href="#how-do-you-secure-industrial-control-systems-iot-and-embedde">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>7.</strong> An attacker dumps NTLM password hashes from a workstation and uses them to log on to a file server without cracking any password. Which attack is this?</p>
-<ol type="A"><li>Kerberoasting</li><li>Golden ticket</li><li>Rainbow table</li><li>Pass the hash</li></ol>
-<details><summary>Show answer</summary><p>D. Pass the hash reuses the hash itself as the credential. A rainbow table attack also involves hashes, but it cracks them back to passwords, and here nothing was cracked.</p></details>
+<p><strong>7.</strong> <span class="q-level q-medium">Medium</span> Responders find that an attacker dumped NTLM password hashes from a help desk workstation and then logged on to a file server as a domain user. No cracking tools or wordlists were found, and the logons succeeded within minutes of the dump. Which attack MOST LIKELY took place?</p>
+<ol type="A"><li>Kerberoasting</li><li>Silver ticket</li><li>Rainbow table</li><li>Pass the hash</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Pass the hash reuses a stolen hash directly as the credential, so the attacker never needs the plaintext password. The NTLM hashes, the lack of cracking tools and the speed of the logons all point to the hash itself being presented to the server.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Kerberoasting requests Kerberos service tickets and cracks the service account password offline, which involves cracking.</li><li><strong>B.</strong> A silver ticket forges a Kerberos service ticket with a service account’s hash, and nothing here involves forged tickets.</li><li><strong>C.</strong> A rainbow table cracks hashes back to passwords with precomputed tables, and nothing was cracked.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests telling apart attacks that all involve stolen credential material. ISC2 lists pass the hash and Kerberos attacks in the outline, and questions hide the answer in a detail such as whether anything was cracked.</p>
+<p class="q-more">Topic: Pass the hash. <a href="#which-cryptanalytic-attacks-are-on-the-cissp-exam">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>8.</strong> Under Common Criteria, which document does a vendor write to describe the security claims of its specific product?</p>
-<ol type="A"><li>Protection Profile</li><li>Security Target</li><li>Target of Evaluation</li><li>Evaluation Assurance Level</li></ol>
-<details><summary>Show answer</summary><p>B. The Security Target states what the vendor’s product claims to do. The Protection Profile is tempting, but it’s written by a customer or community to describe needs for a class of products. The Target of Evaluation is the product itself.</p></details>
+<p><strong>8.</strong> <span class="q-level q-hard">Hard</span> A government agency publishes a document stating the security requirements for any firewall it will buy. A vendor submits its firewall for Common Criteria evaluation with a document listing the security functions its product claims. To judge whether the product fits the agency’s needs, which two items should be compared?</p>
+<ol type="A"><li>The Target of Evaluation and the Evaluation Assurance Level</li><li>The Security Target and the Protection Profile</li><li>The Protection Profile and the Evaluation Assurance Level</li><li>The Security Target and the Target of Evaluation</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> The agency’s requirements document for a class of products is the Protection Profile, and the vendor’s claims for its specific product are the Security Target. Comparing the two shows whether the product claims what the buyer needs, before anyone looks at how much assurance the evaluation gave.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The Target of Evaluation is the product itself and the EAL measures assurance, so neither states the buyer’s requirements.</li><li><strong>C.</strong> The EAL says how thoroughly the claims were evaluated, not which security functions the product has.</li><li><strong>D.</strong> The evaluation checks the TOE against its ST, but that confirms the vendor’s claims and says nothing about the agency’s needs.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the Common Criteria vocabulary and who writes which document. ISC2 asks this as a scenario so you have to map buyer and vendor roles to PP and ST rather than recall a single definition.</p>
+<p class="q-more">Topic: Common Criteria documents. <a href="#what-is-common-criteria-and-what-do-the-eal-levels-mean">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>9.</strong> A payment processor needs to generate and store signing keys for millions of transactions a day in a tamper-resistant, FIPS 140-3 validated device. Which solution BEST fits?</p>
-<ol type="A"><li>Hardware security module</li><li>Trusted Platform Module</li><li>Software key vault on an application server</li><li>Self-encrypting drives</li></ol>
-<details><summary>Show answer</summary><p>A. An HSM is built for high-volume key generation, storage and use across an enterprise. A TPM also protects keys in hardware, but it’s tied to a single device and isn’t designed for this throughput.</p></details>
+<p><strong>9.</strong> <span class="q-level q-medium">Medium</span> A payment processor needs to generate and use signing keys for millions of transactions a day. The keys must never leave tamper-resistant hardware, and the device must carry a current FIPS validation. Which solution BEST fits?</p>
+<ol type="A"><li>A Trusted Platform Module in each application server</li><li>An encrypted software key vault on a hardened server</li><li>Self-encrypting drives on the transaction database servers</li><li>A hardware security module with FIPS 140-3 validation</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> An HSM is a dedicated, tamper-resistant device built to generate, store and use keys at high volume for an enterprise or a service, which is why banks and payment processors use them. Older FIPS 140-2 certificates moved to the historical list in September 2026, so a current purchase should carry FIPS 140-3 validation.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A TPM protects keys in hardware, but it’s tied to one device and isn’t designed for enterprise-scale signing throughput.</li><li><strong>B.</strong> A software vault keeps keys in server memory and storage, which fails the requirement that keys never leave tamper-resistant hardware.</li><li><strong>C.</strong> Self-encrypting drives protect data at rest on the disk and don’t perform transaction signing.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the TPM versus HSM distinction, one device versus enterprise scale, and the current FIPS 140-3 standard. ISC2 places two hardware options side by side so you have to use the scale requirement to decide.</p>
+<p class="q-more">Topic: HSM vs TPM. <a href="#how-do-memory-protection-tpms-and-hsms-protect-a-system">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>10.</strong> A company moves its customer database to a SaaS platform. Auditors ask who is responsible for user access reviews. What should the security manager do FIRST?</p>
-<ol type="A"><li>Tell auditors the provider handles all security in SaaS</li><li>Install host intrusion detection on the provider’s servers</li><li>Review the contract and shared responsibility documentation to confirm which controls the customer owns</li><li>Encrypt the data with keys held by the provider</li></ol>
-<details><summary>Show answer</summary><p>C. The customer keeps responsibility for its data and user access even in SaaS, and the contract defines the split. Option A is the tempting shortcut, but it’s wrong because no cloud model moves data ownership or access management fully to the provider. Option B isn’t possible in SaaS.</p></details>
+<p><strong>10.</strong> <span class="q-level q-hard">Hard</span> A company moved its customer database to a software as a service (SaaS) platform last year. External auditors now ask who performs user access reviews for the application, and the IT director says the provider handles all security in SaaS. What should the security manager do FIRST?</p>
+<ol type="A"><li>Forward the provider’s independent audit report to the auditors as evidence</li><li>Confirm with the auditors that access reviews are the provider’s duty in SaaS</li><li>Check the contract and shared responsibility terms for customer duties</li><li>Start quarterly access reviews using an internal tool and close the finding</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Even in SaaS the customer keeps responsibility for its data and for who can access it, and the contract and shared responsibility documentation define exactly which controls are the customer’s. Confirming that first corrects the IT director’s assumption and gives the auditors an accurate answer before any new process is built.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The provider’s audit report covers the provider’s controls, and reviews of the customer’s own user accounts usually fall outside it.</li><li><strong>B.</strong> No cloud model moves data ownership or user access management fully to the provider, so this repeats the IT director’s mistake.</li><li><strong>D.</strong> Running reviews is probably where this ends, but starting a process before confirming responsibilities skips the step that tells you what the process must cover.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the shared responsibility model and choosing the FIRST step. ISC2 likes cloud questions where a senior person states a common misconception, to see whether you accept it or check the governing documents.</p>
+<p class="q-more">Topic: SaaS shared responsibility. <a href="#how-do-cloud-virtualization-containers-and-serverless-change">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>11.</strong> Which statement about the Advanced Encryption Standard (AES) is correct?</p>
-<ol type="A"><li>It uses a 256-bit block and a 128-bit key</li><li>It uses a 128-bit block with 128, 192 or 256-bit keys</li><li>It uses a 64-bit block and a 56-bit key</li><li>It is an asymmetric algorithm based on factoring</li></ol>
-<details><summary>Show answer</summary><p>B. AES always uses a 128-bit block, with key sizes of 128, 192 or 256 bits. Option C describes DES and catches people who blur the two. Option D describes RSA.</p></details>
+<p><strong>11.</strong> <span class="q-level q-hard">Hard</span> A design document says a new archive service will encrypt data with AES-256. A reviewer is checking the document’s technical appendix for errors. Which description of AES-256 should the appendix contain?</p>
+<ol type="A"><li>256-bit block, 14 rounds</li><li>128-bit block, 10 rounds</li><li>256-bit block, 16 rounds</li><li>128-bit block, 14 rounds</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> AES always uses a 128-bit block whatever the key size. The key size sets the number of rounds, with 10 rounds for 128-bit keys, 12 for 192-bit keys and 14 for 256-bit keys.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> AES-256 refers to the key length, not the block, so a 256-bit block is wrong even though 14 rounds is right.</li><li><strong>B.</strong> A 128-bit block is correct, but 10 rounds belongs to AES-128.</li><li><strong>C.</strong> 16 rounds belongs to DES, and the block size is wrong as well.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It’s a precise recall question on AES block size, key sizes and rounds, which the lesson lists as facts to memorize. ISC2 tests this because candidates often assume the number in the name describes the block, and each distractor mixes one correct detail with one wrong one.</p>
+<p class="q-more">Topic: AES specifics. <a href="#what-is-the-difference-between-symmetric-and-asymmetric-encr">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>12.</strong> A facility team wants to discourage loitering in a parking lot without hiring guards. Which CPTED approach BEST matches adding lighting and placing office windows to overlook the lot?</p>
-<ol type="A"><li>Territorial reinforcement</li><li>Natural access control</li><li>Target hardening</li><li>Natural surveillance</li></ol>
-<details><summary>Show answer</summary><p>D. Lighting and sight lines make people feel watched, which is natural surveillance. Territorial reinforcement uses signs, fences and design to show ownership of a space, which is a different goal from visibility. Target hardening is the opposite approach, adding locks and barriers.</p></details>
+<p><strong>12.</strong> <span class="q-level q-medium">Medium</span> A facility team wants to discourage loitering and car break-ins in a parking lot without hiring guards. The plan adds bright, even lighting, replaces tall hedges with low shrubs and puts office windows where employees can see the lot. Which CPTED strategy does this plan MOST directly apply?</p>
+<ol type="A"><li>Natural surveillance</li><li>Territorial reinforcement</li><li>Natural access control</li><li>Target hardening</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Lighting, clear sight lines and windows overlooking the lot all make people feel watched, which is natural surveillance. Removing tall hedges is the giveaway, since it takes away hiding places rather than steering or blocking anyone.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> Territorial reinforcement uses signs, fences and design to show who owns a space, which is a different goal from visibility.</li><li><strong>C.</strong> Natural access control guides people toward controlled entrances with walkways and barriers, and nothing here channels movement.</li><li><strong>D.</strong> Target hardening adds locks and barriers, the mechanical approach that CPTED tries to rely on less.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the three CPTED strategies, which the lesson lists for exact memorization. ISC2 describes features in plain words and asks for the strategy, so you need to know the purpose behind each one, not only the names.</p>
+<p class="q-more">Topic: CPTED strategies. <a href="#what-is-cpted-and-how-does-it-shape-facility-design">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>13.</strong> A legacy server that held customer records is scheduled for retirement. What should be done FIRST?</p>
-<ol type="A"><li>Confirm data retention requirements and migrate or archive the data accordingly</li><li>Physically destroy the hard drives</li><li>Remove the server from the asset inventory</li><li>Notify customers that the system is being retired</li></ol>
-<details><summary>Show answer</summary><p>A. Before anything is destroyed, you need to know what must be kept, for how long and where it goes. Destroying the drives is tempting because sanitization is part of disposal, but doing it first could break legal retention duties or lose data the business still needs.</p></details>
+<p><strong>13.</strong> <span class="q-level q-medium">Medium</span> A legacy server that held ten years of customer records is scheduled for retirement next month. The infrastructure team has already booked a vendor to shred the drives. What should the security manager do FIRST?</p>
+<ol type="A"><li>Have the drives purged before the shredding vendor arrives</li><li>Confirm retention rules and migrate or archive the data</li><li>Remove the server from the asset inventory and monitoring</li><li>Require a certificate of destruction in the vendor’s contract</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Before anything is destroyed, the organization needs to know which records must be kept, for how long and where they will live. Retention duties can be legal obligations, so migrating or archiving the data according to them has to come before sanitization or destruction.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Purging is a valid sanitization step, but it destroys data that may still have to be kept.</li><li><strong>C.</strong> Removing the system from inventory is the last step of retirement, after the data is handled and the media is sanitized.</li><li><strong>D.</strong> A certificate of destruction is good practice for the disposal step, but it doesn’t protect records the organization still has to retain.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the order of the retirement stage of the lifecycle and the FIRST qualifier. ISC2 likes a scenario where destruction is already scheduled, because the tempting move is to make destruction safer instead of asking whether the data can be destroyed yet.</p>
+<p class="q-more">Topic: System retirement. <a href="#what-are-the-stages-of-the-information-system-lifecycle">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>14.</strong> A consulting firm wants to stop an analyst who has worked on one airline’s files from then opening a competing airline’s files. Which model BEST enforces this?</p>
-<ol type="A"><li>Biba</li><li>Clark-Wilson</li><li>Brewer-Nash</li><li>Take-Grant</li></ol>
-<details><summary>Show answer</summary><p>C. Brewer-Nash, the Chinese Wall model, changes access based on what a user has already seen to prevent conflicts of interest. Clark-Wilson is tempting because it handles separation of duties, but its rules are fixed and don’t change with access history.</p></details>
+<p><strong>14.</strong> <span class="q-level q-medium">Medium</span> A consulting firm advises several airlines. Policy says that once an analyst opens any file for one airline, the analyst must be blocked from files of every competing airline, while files for hotel and rail clients stay open. Which model BEST enforces this policy?</p>
+<ol type="A"><li>Clark-Wilson</li><li>Bell-LaPadula with compartments</li><li>Graham-Denning</li><li>Brewer-Nash</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Brewer-Nash, the Chinese Wall model, changes a user’s access based on what the user has already accessed. Opening one airline’s data blocks the others in the same conflict class, while clients in other classes stay available.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Clark-Wilson enforces well-formed transactions and separation of duties, but its rules don’t change with a user’s access history.</li><li><strong>B.</strong> Compartments limit access by need to know, but they are assigned in advance and don’t close automatically after a user opens a competitor’s file.</li><li><strong>C.</strong> Graham-Denning defines rules for securely creating and deleting subjects, objects and rights, not conflict of interest controls.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests matching a model to its goal, and the clue is that access depends on history. ISC2 describes model behavior in business terms and expects you to name the model, so knowing what each one protects matters more than its formal rules.</p>
+<p class="q-more">Topic: Brewer-Nash model. <a href="#how-do-bell-lapadula-biba-and-the-other-security-models-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>15.</strong> A data center’s monitoring shows the incoming voltage stayed well below normal for several minutes. Which term describes this?</p>
-<ol type="A"><li>Sag</li><li>Brownout</li><li>Fault</li><li>Blackout</li></ol>
-<details><summary>Show answer</summary><p>B. A brownout is prolonged low voltage. A sag is the same kind of drop but only momentary, and this one lasted minutes. Fault and blackout are losses of power, not low voltage.</p></details>
+<p><strong>15.</strong> <span class="q-level q-hard">Hard</span> A data center’s power log shows two events. In the morning, incoming voltage stayed well below normal for several minutes. In the afternoon, power was lost completely for less than a second. Which terms describe the two events, in order?</p>
+<ol type="A"><li>Sag, then blackout</li><li>Brownout, then fault</li><li>Brownout, then blackout</li><li>Sag, then fault</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Prolonged low voltage is a brownout, and a momentary loss of power is a fault. Duration decides the name in both cases, which is exactly what the question checks.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A sag is low voltage that is only momentary and a blackout is a prolonged loss, so both durations are reversed.</li><li><strong>C.</strong> Brownout is right for the morning, but a loss lasting under a second is a fault, not a blackout.</li><li><strong>D.</strong> Fault is right for the afternoon, but several minutes of low voltage is a brownout, not a sag.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the power terms, which differ only by duration and by low voltage versus no power. ISC2 uses paired events like these so that knowing one term can’t carry the whole answer.</p>
+<p class="q-more">Topic: Power problems. <a href="#how-do-you-protect-server-rooms-wiring-closets-and-storage-a">Read the lesson section</a>.</p>
+</details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">
 <h2>Domain 3 cheat sheet</h2>

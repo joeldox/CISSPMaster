@@ -41,7 +41,7 @@ export const VENDORS = [
 // Supporting guides (src/articles/<slug>.mjs). Shown on the home page and in the footer.
 export const GUIDES = [
   { slug: 'cissp-study-plan', title: 'CISSP study plan', blurb: 'A 12 week plan, plus an 8 week version for experienced people.' },
-  { slug: 'cissp-practice-questions', title: 'CISSP practice questions', blurb: '120 free questions with explanations, plus a sample from every domain.' },
+  { slug: 'cissp-practice-questions', title: 'CISSP practice questions', blurb: '250 exam level questions with full explanations, plus a sample from every domain.' },
   { slug: 'how-to-think-like-a-manager-cissp', title: 'Think like a manager', blurb: 'How to read CISSP questions the way ISC2 writes them.' },
   { slug: 'how-hard-is-the-cissp-exam', title: 'How hard is the CISSP?', blurb: 'What makes it hard, how the adaptive exam works and how to know you’re ready.' },
   { slug: 'cissp-exam-cost-and-requirements', title: 'CISSP exam cost and requirements', blurb: 'The exam fee, experience rules, endorsement and what it costs to keep.' },

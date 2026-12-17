@@ -243,99 +243,188 @@
 <li>The PDP decides, the PEP enforces</li>
 <li>Bell-LaPadula under MAC is “no read up, no write down”</li>
 </ul></section>
-<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel">
-<h2>Domain 5 practice questions</h2>
-<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=5">interactive Domain 5 practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>
-<p>Try each one before opening the answer. These are written for this course in the style of the exam.</p>
-
+<section role="tabpanel" id="practice" aria-labelledby="tab-practice" class="panel"><h2>Domain 5 practice questions</h2>
+<p class="callout">Want a running score? Practice all 33 Domain 5 questions in the <a href="/cissp-practice-test/?domain=5">interactive practice test</a>, or mix all eight domains in the <a href="/cissp-practice-test/">full CISSP practice test</a>.</p>
+<p>These 15 questions are written for this course at exam difficulty. Answer each one before you open the explanation. Every explanation covers why the best answer wins, why each other option loses and why ISC2 asks this kind of question.</p>
 <div class="question">
-<p><strong>1.</strong> A security team raises the sensitivity of the fingerprint readers on the data center doors so impostors are less likely to get in. What side effect should they expect?</p>
-<ol type="A"><li>The crossover error rate drops to zero</li><li>More authorized employees will be rejected</li><li>The false acceptance rate will rise</li><li>Enrollment will take less time</li></ol>
-<details><summary>Show answer</summary><p>B. Higher sensitivity lowers the false acceptance rate (Type II) but raises the false rejection rate (Type I), so more valid employees get turned away. Option C has it backward, since the change was made to reduce false acceptances.</p></details>
+<p><strong>1.</strong> <span class="q-level q-medium">Medium</span> After a tailgating incident, the security team raises the sensitivity of the fingerprint readers on the data center doors. Within a week, the help desk is fielding complaints from operations staff. Which outcome is the team MOST likely seeing?</p>
+<ol type="A"><li>The crossover error rate has fallen, so both error types are now lower</li><li>Type II errors have risen because the readers now match on fewer data points</li><li>Type I errors have risen as more authorized staff are rejected at the door</li><li>Enrollment has slowed because every employee must now register a second finger</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Raising sensitivity pushes the false acceptance rate (Type II) down and the false rejection rate (Type I) up, because the two rates move in opposite directions. Staff complaints are the visible symptom of more legitimate users being turned away, which is a Type I error.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The CER is a property of the device at the point where the curves meet, and changing the setting moves you along the curves rather than lowering both.</li><li><strong>B.</strong> This reverses the effect, since higher sensitivity was chosen precisely to cut false acceptances.</li><li><strong>D.</strong> Sensitivity is a matching threshold and has nothing to do with how many fingers are enrolled.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you can link a sensitivity change to the right error type and name it correctly. ISC2 asks this because candidates often memorize “Type I and Type II” without knowing which way each moves when an administrator turns the dial.</p>
+<p class="q-more">Topic: Biometric error types. <a href="#how-do-biometric-error-rates-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>2.</strong> You’re comparing four iris scanners. Scanner W has a CER of 4%, X has 2.5%, Y has 0.8% and Z has 3%. Which scanner is the most accurate?</p>
-<ol type="A"><li>Scanner W</li><li>Scanner X</li><li>Scanner Y</li><li>Scanner Z</li></ol>
-<details><summary>Show answer</summary><p>C. The lower the crossover error rate, the more accurate the system, so 0.8% wins. Picking W because the number is highest is the classic mistake, since CER measures errors, not quality.</p></details>
+<p><strong>2.</strong> <span class="q-level q-medium">Medium</span> You’re comparing four iris scanners for a research lab. The vendors supplied these figures.</p><table><thead><tr><th>Scanner</th><th>FAR at vendor default</th><th>CER</th></tr></thead><tbody><tr><td>W</td><td>0.1%</td><td>3%</td></tr><tr><td>X</td><td>1.2%</td><td>0.8%</td></tr><tr><td>Y</td><td>0.6%</td><td>2.5%</td></tr><tr><td>Z</td><td>2%</td><td>4%</td></tr></tbody></table><p>Which scanner is the MOST accurate overall?</p>
+<ol type="A"><li>Scanner W, because it admits the fewest impostors</li><li>Scanner X</li><li>Scanner Y, because it balances both columns best</li><li>Scanner Z</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> The crossover error rate is the standard way to compare biometric systems, and lower is better. Scanner X has the lowest CER at 0.8%, so it is the most accurate device even though its default false acceptance figure looks worse.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> A FAR at a vendor’s default setting reflects a chosen threshold, not the device’s accuracy, so it can’t be compared fairly across vendors.</li><li><strong>C.</strong> Averaging the columns has no meaning here, and Y’s CER of 2.5% is worse than X’s.</li><li><strong>D.</strong> Z has the highest CER, which means the most errors, and a higher number is not a better score.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you know CER is the comparison metric and that lower wins, even when another column is tempting. ISC2 includes this kind of question because it rewards choosing the right measure over the most impressive looking number.</p>
+<p class="q-more">Topic: Crossover error rate. <a href="#how-do-biometric-error-rates-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>3.</strong> A bank’s login page asks for a password and then for a six digit PIN the customer chose at enrollment. How should this be described?</p>
-<ol type="A"><li>Two-factor authentication</li><li>Multi-factor authentication using Type 1 and Type 2 factors</li><li>Passwordless authentication</li><li>Single-factor authentication</li></ol>
-<details><summary>Show answer</summary><p>D. Both the password and the PIN are something you know, so this is one factor type used twice. Option A is tempting because there are two steps, but MFA requires factors from different types.</p></details>
+<p><strong>3.</strong> <span class="q-level q-hard">Hard</span> A bank updates its online login. After the password, customers now answer a security question and then enter a six digit PIN they chose when they opened the account. Marketing wants to advertise it as three-factor authentication. How should the security architect describe the design?</p>
+<ol type="A"><li>Three-factor authentication, because there are three separate checks</li><li>Two-factor authentication, because the PIN is tied to the customer’s account</li><li>Multi-factor authentication, because the security question is a different category of evidence</li><li>Single-factor authentication, because every check is something the customer knows</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> The password, the security question and the PIN are all Type 1 factors, something you know. MFA needs factors from at least two different types, so adding more knowledge checks only adds steps, not factors. An attacker who phishes one can phish the others the same way.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Counting steps instead of factor types is the exact mistake MFA definitions are meant to prevent.</li><li><strong>B.</strong> A PIN the customer chose is still knowledge, and being linked to an account doesn’t make it something you have.</li><li><strong>C.</strong> Knowledge-based questions are still something you know, so they don’t add a new factor type.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the rule that MFA is about different factor types, not the number of prompts. ISC2 likes this because real products are often marketed as multi-factor when they aren’t, and a security professional has to call that out.</p>
+<p class="q-more">Topic: MFA factor types. <a href="#what-are-the-authentication-factor-types">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>4.</strong> An audit finds that many long-tenured employees have access to systems from jobs they held years ago. What is the BEST long-term control?</p>
-<ol type="A"><li>Regular access reviews by managers, with old access removed as part of every transfer</li><li>Deleting the accounts the auditor flagged</li><li>Requiring MFA on all accounts</li><li>Moving every application to single sign-on</li></ol>
-<details><summary>Show answer</summary><p>A. Privilege creep comes from a broken transfer process, and recurring reviews plus deprovisioning on transfer fix the cause. Option B cleans up this finding but does nothing to stop the problem from coming back.</p></details>
+<p><strong>4.</strong> <span class="q-level q-hard">Hard</span> An internal audit finds that many long-tenured employees still have access to systems from jobs they held years ago. The CIO asks the security manager for the BEST long-term control. What should the security manager recommend?</p>
+<ol type="A"><li>Recurring access reviews by managers or data owners, with old access removed during every transfer</li><li>Remove every permission the auditor flagged, then have the auditor retest those same accounts again next year</li><li>Have the security team remove any permission it believes is unused each quarter</li><li>Require MFA on every account so leftover permissions are harder to misuse</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Privilege creep comes from transfers that add new access without removing the old. Deprovisioning as part of each transfer fixes the cause, and recurring reviews by the people who know what access is needed catch anything the process misses.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> This fixes today’s list but leaves the broken transfer process in place, so the problem returns.</li><li><strong>C.</strong> The security team doesn’t know what each job needs, so access decisions belong with managers and data owners.</li><li><strong>D.</strong> MFA makes logins stronger but does nothing about users holding access they shouldn’t have.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the difference between fixing a finding and fixing the process that produced it. ISC2 asks this because managers are expected to address root causes and assign ownership, not run one-time cleanups.</p>
+<p class="q-more">Topic: Privilege creep. <a href="#how-does-the-identity-and-access-provisioning-lifecycle-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>5.</strong> HR tells you a system administrator will be terminated for cause at 2 p.m. today. What should happen FIRST?</p>
-<ol type="A"><li>Schedule an exit interview for tomorrow</li><li>Disable the administrator’s accounts and credentials at or just before the time of notification</li><li>Review the administrator’s last 90 days of logs</li><li>Change the shared root password next week</li></ol>
-<details><summary>Show answer</summary><p>B. Access must be removed no later than the moment the person learns of the termination, especially for a privileged and possibly hostile user. Option C is a sensible follow-up, but it doesn’t stop damage from happening this afternoon.</p></details>
+<p><strong>5.</strong> <span class="q-level q-hard">Hard</span> HR tells the security manager that a senior system administrator will be terminated for cause at 2 p.m. today. The administrator has domain admin rights and remote access. What should happen FIRST?</p>
+<ol type="A"><li>Review the administrator’s last 90 days of activity for signs of sabotage</li><li>Disable the administrator’s accounts and remote access at or just before the time of notification</li><li>Wait until after the meeting so the administrator isn’t alerted, then disable the accounts</li><li>Ask the administrator to hand over every password they know during the exit meeting</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Access must end no later than the moment the person learns of the termination, and a privileged user leaving for cause is the highest risk case. Disabling at or just before notification closes the window for damage before anything else happens.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Reviewing logs is a sound follow-up, but it doesn’t stop anything from happening this afternoon.</li><li><strong>C.</strong> Waiting until after the meeting leaves the account live at the exact moment the person has reason to act.</li><li><strong>D.</strong> Collecting passwords is useful for handover, but the accounts themselves must already be disabled, and shared secrets must then be changed.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests timing in the offboarding process, where the right action at the wrong time is the trap. ISC2 uses FIRST questions like this to check that you know which step must happen before the others, not just which steps exist.</p>
+<p class="q-more">Topic: Termination. <a href="#how-does-the-identity-and-access-provisioning-lifecycle-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>6.</strong> After a domain controller is restored from an old virtual machine snapshot, users across the office can’t authenticate to file servers, though their passwords are correct. What is the MOST likely cause?</p>
-<ol type="A"><li>The restored server’s clock is out of sync beyond the allowed Kerberos skew</li><li>Port 49 is blocked on the firewall</li><li>The SAML signing certificate expired</li><li>The users’ accounts were locked by a brute-force attack</li></ol>
-<details><summary>Show answer</summary><p>A. Kerberos relies on timestamps, and Active Directory allows only 5 minutes of clock skew by default, so a server with the wrong time breaks ticket validation. Option B is wrong because port 49 is TACACS+, while Kerberos uses port 88.</p></details>
+<p><strong>6.</strong> <span class="q-level q-medium">Medium</span> After a domain controller is restored from an old virtual machine snapshot, users across the office can’t reach file servers, even though their passwords are correct and their accounts aren’t locked. The network team confirms no firewall changes were made. What is the MOST likely cause?</p>
+<ol type="A"><li>The restored server’s clock is outside the allowed Kerberos skew</li><li>An attacker has forged golden tickets using the restored server’s keys</li><li>Port 88 is blocked between the clients and the restored server</li><li>The ticket-granting service has stopped issuing service tickets</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> Kerberos relies on timestamps in its authenticators to stop replay attacks, and Active Directory allows only 5 minutes of clock skew by default. A server restored from an old snapshot can come back with the wrong time, which breaks ticket validation for everyone who depends on it.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> Forged tickets would let an attacker in, not lock legitimate users out, and nothing in the scenario points to an attack.</li><li><strong>C.</strong> The network team confirmed no firewall changes, and a restore doesn’t change port rules on its own.</li><li><strong>D.</strong> This describes a symptom rather than a cause, and the snapshot restore points to time as the reason.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests your knowledge of Kerberos’s dependency on synchronized clocks. ISC2 favors troubleshooting scenarios like this because they check whether you understand why the protocol works, not just its steps.</p>
+<p class="q-more">Topic: Kerberos time sync. <a href="#how-does-kerberos-work">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>7.</strong> A photo printing website wants permission to read a customer’s pictures stored with a cloud photo service, without ever learning the customer’s password. Which technology fits BEST?</p>
-<ol type="A"><li>SAML 2.0</li><li>Kerberos</li><li>OAuth 2.0</li><li>RADIUS</li></ol>
-<details><summary>Show answer</summary><p>C. OAuth 2.0 issues a scoped access token so a client app can reach a user’s data on their behalf. SAML is the tempting choice, but it’s built to authenticate a user to a service provider, not to delegate access between apps.</p></details>
+<p><strong>7.</strong> <span class="q-level q-hard">Hard</span> A photo printing website wants to read a customer’s pictures stored with a cloud photo service, without ever learning the customer’s password. The photo service already supports OpenID Connect for its own “sign in with” button. What should the printing site obtain?</p>
+<ol type="A"><li>An OpenID Connect ID token proving who the customer is</li><li>A SAML assertion signed by the photo service’s identity provider</li><li>An OAuth 2.0 access token scoped to read the customer’s photos</li><li>A Kerberos service ticket issued for the photo service</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> The need is delegated access to data, which is what OAuth 2.0 does. The customer approves the request, and the authorization server issues an access token with a limited scope such as read only access to photos, so the password never leaves the photo service.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> An ID token tells the client who the user is, but it doesn’t grant access to the user’s photos.</li><li><strong>B.</strong> SAML is built to authenticate a user to a service provider, not to let one app reach another app’s data on the user’s behalf.</li><li><strong>D.</strong> Kerberos works inside an organization’s own domain with a KDC and isn’t used for consumer apps sharing data over the web.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the split between authentication (who you are) and authorization (what a client may do). ISC2 adds OIDC to the scenario on purpose, because candidates who see a familiar protocol name often pick it without asking what the scenario actually needs.</p>
+<p class="q-more">Topic: OAuth delegation. <a href="#what-is-the-difference-between-saml-oauth-and-openid-connect">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>8.</strong> A company wants employees to sign into a cloud HR application with their corporate directory credentials. The vendor supports signed XML assertions passed through the browser. Which standard is being described?</p>
-<ol type="A"><li>OAuth 2.0</li><li>TACACS+</li><li>Kerberos</li><li>SAML 2.0</li></ol>
-<details><summary>Show answer</summary><p>D. SAML uses XML assertions signed by an identity provider and carried by the browser to the service provider. OAuth 2.0 is wrong because it handles authorization with tokens and doesn’t use XML assertions.</p></details>
+<p><strong>8.</strong> <span class="q-level q-hard">Hard</span> Employees sign into a cloud HR application with their corporate directory credentials. The corporate identity provider signs XML assertions that the browser carries to the application. The HR app also needs each employee’s department so it can assign the right permissions. Where should the department be carried?</p>
+<ol type="A"><li>In the scope of an OAuth 2.0 access token</li><li>In a SAML authentication statement</li><li>In an OpenID Connect ID token</li><li>In a SAML attribute statement</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Signed XML assertions carried by the browser describe SAML 2.0. SAML attribute statements carry details about the user, such as department or role, which the service provider can use to make access decisions.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> OAuth scopes describe what a client may do with a resource, not facts about the user, and this flow isn’t OAuth.</li><li><strong>B.</strong> An authentication statement records that the user authenticated and how, not their department.</li><li><strong>C.</strong> OIDC uses JSON Web Tokens rather than XML assertions, so it doesn’t match the flow described.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests whether you can identify SAML from its clues and know the three kinds of assertion statement. ISC2 asks at this level of detail because Domain 5 punishes candidates who know a protocol’s name but not its parts.</p>
+<p class="q-more">Topic: SAML assertions. <a href="#what-is-the-difference-between-saml-oauth-and-openid-connect">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>9.</strong> A network team needs to control which commands each engineer may run on core routers, log every command, and encrypt the full exchange with the AAA server. Which protocol should they choose?</p>
-<ol type="A"><li>TACACS+</li><li>RADIUS</li><li>LDAP</li><li>Diameter</li></ol>
-<details><summary>Show answer</summary><p>A. TACACS+ separates authentication, authorization and accounting, supports per-command authorization and encrypts the whole payload over TCP 49. RADIUS is the tempting wrong answer, but it combines authentication and authorization and encrypts only the password.</p></details>
+<p><strong>9.</strong> <span class="q-level q-hard">Hard</span> A company already runs a RADIUS server for 802.1X Wi-Fi logins. The network team now needs to control which commands each engineer may run on core routers, log every command, and encrypt the full exchange with the AAA server. What is the BEST approach?</p>
+<ol type="A"><li>Add TACACS+ for device administration and keep RADIUS for Wi-Fi</li><li>Extend the existing RADIUS server to the routers, since it already provides AAA</li><li>Replace RADIUS with Diameter, since it is the successor protocol</li><li>Point the routers at the directory over LDAP for each command</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> TACACS+ separates authentication, authorization and accounting, supports per-command authorization and encrypts the whole payload over TCP 49, which matches every requirement. RADIUS remains the right fit for authenticating large numbers of users onto the network, so the two run side by side.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> RADIUS combines authentication and authorization and encrypts only the password, so it can’t meet the per-command and full encryption needs.</li><li><strong>C.</strong> Diameter succeeds RADIUS mainly in mobile carrier networks and isn’t the usual answer for router command authorization.</li><li><strong>D.</strong> LDAP is a directory protocol, not an AAA protocol with per-command authorization and command accounting.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests matching an AAA protocol to its use case when a familiar option is already deployed. ISC2 likes this setup because “use what we already have” sounds efficient and is wrong when the existing tool can’t meet the requirement.</p>
+<p class="q-more">Topic: TACACS+ vs RADIUS. <a href="#what-is-the-difference-between-radius-and-tacacs">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>10.</strong> In a government system, every document carries a classification label and every user has a clearance. Users can’t change labels or share files at their own discretion. Which model is in use?</p>
-<ol type="A"><li>Discretionary access control</li><li>Mandatory access control</li><li>Role-based access control</li><li>Rule-based access control</li></ol>
-<details><summary>Show answer</summary><p>B. Labels, clearances and system enforcement are the signature of MAC. DAC is wrong because in DAC the owner decides who gets access, which is exactly what this system forbids.</p></details>
+<p><strong>10.</strong> <span class="q-level q-hard">Hard</span> In a government system, every document carries a classification label and every user has a clearance. An analyst cleared for Secret reads a Secret report, then tries to save a summary of it into a folder labeled Confidential. The system blocks the save, and the analyst has no way to change the labels. What is being enforced?</p>
+<ol type="A"><li>Mandatory access control enforcing “no read up”</li><li>Mandatory access control enforcing “no write down”</li><li>Discretionary access control, because the folder’s owner denied write access</li><li>Rule-based access control applying one global rule to every user</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: B.</strong> Labels, clearances and system enforcement that users can’t override are the signature of MAC. Writing Secret content into a Confidential folder would leak it to a lower level, which the Bell-LaPadula “no write down” rule forbids.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The analyst read at their own level, which is allowed, and the block happened on the write.</li><li><strong>C.</strong> In DAC an owner decides access, but here the system enforces labels and nobody can change them.</li><li><strong>D.</strong> The decision depends on comparing a label with a clearance, which is the defining feature of MAC rather than a single global rule.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests recognizing MAC from its clues and applying the right Bell-LaPadula rule to a specific action. ISC2 asks this to separate candidates who memorized “no read up, no write down” from those who can tell which one an action triggers.</p>
+<p class="q-more">Topic: MAC and Bell-LaPadula. <a href="#what-is-the-difference-between-dac-mac-rbac-rule-based-and-a">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>11.</strong> A policy allows contractors to read engineering drawings only from company-managed laptops, only during business hours, and only from inside the country. Which model supports this BEST?</p>
-<ol type="A"><li>Discretionary access control</li><li>Mandatory access control</li><li>Attribute-based access control</li><li>Role-based access control</li></ol>
-<details><summary>Show answer</summary><p>C. ABAC evaluates attributes of the subject, the object, the action and the environment, such as device, time and location. RBAC is tempting because “contractor” sounds like a role, but RBAC alone can’t express the device, time and location conditions.</p></details>
+<p><strong>11.</strong> <span class="q-level q-hard">Hard</span> A manufacturer already uses role-based access control. A new policy says contractors may read engineering drawings only from company-managed laptops, only during business hours and only from inside the country. Which approach supports this policy BEST?</p>
+<ol type="A"><li>Create a separate RBAC role for each combination of device, time and location</li><li>Rule-based access control that blocks everyone outside business hours</li><li>Attribute-based access control evaluating subject, object and environment attributes</li><li>Mandatory access control with a new label for engineering drawings</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> ABAC evaluates attributes of the subject, the object, the action and the environment together, so it can express “contractor, managed device, business hours, in country” as one policy. It is the most granular of the models and fits conditions that roles alone can’t capture.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Multiplying roles for every condition causes role explosion and still can’t react to where a user is right now.</li><li><strong>B.</strong> A global time rule would also block employees and doesn’t handle the device or location conditions for contractors.</li><li><strong>D.</strong> Labels and clearances control sensitivity levels, not device, time or location conditions.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests telling ABAC apart from RBAC and rule-based control when the scenario mixes their clue words. ISC2 often includes “role” in the stem to see whether you notice the environmental conditions that make roles insufficient.</p>
+<p class="q-more">Topic: ABAC. <a href="#what-is-the-difference-between-dac-mac-rbac-rule-based-and-a">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>12.</strong> In a zero trust design, which component evaluates the access request against policy and returns permit or deny?</p>
-<ol type="A"><li>Policy enforcement point</li><li>Policy information point</li><li>Policy administration point</li><li>Policy decision point</li></ol>
-<details><summary>Show answer</summary><p>D. The PDP makes the decision. The PEP is the tempting wrong answer because it’s the part users run into, but it only enforces what the PDP decides.</p></details>
+<p><strong>12.</strong> <span class="q-level q-medium">Medium</span> In a zero trust deployment, a gateway in front of an internal app intercepts each request and forwards the user’s identity and device posture to a policy engine. An HR feed supplies each user’s department. The engine returns permit or deny, and the gateway acts on the reply. Which component is the policy engine?</p>
+<ol type="A"><li>The policy enforcement point</li><li>The policy information point</li><li>The policy administration point</li><li>The policy decision point</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> The component that evaluates a request against policy and returns permit or deny is the policy decision point. The gateway that intercepts traffic and carries out the answer is the policy enforcement point.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> The gateway is the PEP, and it enforces the decision rather than making it.</li><li><strong>B.</strong> The HR feed that supplies department attributes is the PIP.</li><li><strong>C.</strong> The PAP is where policies are written and managed, not where each request is evaluated.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests mapping a described architecture onto the PDP, PEP, PIP and PAP roles. ISC2 asks this because zero trust designs are described in prose on the exam, and you have to recognize each component from what it does.</p>
+<p class="q-more">Topic: PDP and PEP. <a href="#how-do-policy-decision-points-and-policy-enforcement-points-">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>13.</strong> A review finds a service account with domain admin rights, interactive logon allowed and a password unchanged for five years. Nobody knows who owns it. What should you do FIRST?</p>
-<ol type="A"><li>Identify an owner and document what the account needs before reducing its rights</li><li>Delete the account immediately</li><li>Reset the password and email it to the application team</li><li>Add MFA to the account</li></ol>
-<details><summary>Show answer</summary><p>A. You need to know what depends on the account and who is accountable before you change it, or you risk breaking a production service. Option B feels decisive, but deleting an unknown service account can take down a critical system, and the follow-up steps (least privilege, no interactive logon, vaulted and rotated credentials) all need an owner anyway.</p></details>
+<p><strong>13.</strong> <span class="q-level q-hard">Hard</span> A review finds a service account with domain admin rights, interactive logon allowed and a password unchanged for five years. Nobody knows who owns it, and it authenticates several times an hour from two application servers. What should the security manager do FIRST?</p>
+<ol type="A"><li>Identify an owner and document what the account needs</li><li>Disable the account and see which application reports an error</li><li>Reset the password and store the new one in the vault</li><li>Remove domain admin rights from the account right away</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: A.</strong> The account is in active use, so any change without knowing what depends on it risks taking down a production service. An accountable owner and a documented need come first, and the follow-up fixes of least privilege, no interactive logon and vaulted, rotated credentials all depend on them.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>B.</strong> Breaking production on purpose to find the owner creates an outage the business never approved.</li><li><strong>C.</strong> Resetting the password without knowing where it is configured will break the applications using it.</li><li><strong>D.</strong> Least privilege is the right goal, but cutting rights before knowing what the service needs can stop it working.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests choosing the FIRST step when several good fixes exist. ISC2 likes this pattern because an engineer’s instinct is to lock things down immediately, while a manager establishes ownership and impact before changing a production dependency.</p>
+<p class="q-more">Topic: Service accounts. <a href="#how-should-privileged-and-service-accounts-be-managed">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>14.</strong> Several Linux administrators currently share the root password. What is the BEST improvement?</p>
-<ol type="A"><li>Change the root password every 30 days</li><li>Write the root password in a sealed envelope in a safe</li><li>Give each admin an individual account and grant needed commands through sudo, with logs reviewed</li><li>Disable logging to reduce noise</li></ol>
-<details><summary>Show answer</summary><p>C. Individual accounts plus sudo restore accountability, because each privileged command is tied to a person and logged. Option A changes the secret more often but it’s still shared, so you still can’t tell who did what.</p></details>
+<p><strong>14.</strong> <span class="q-level q-hard">Hard</span> Six Linux administrators share the root password, and the logs can’t show which of them made a change that caused last week’s outage. What is the BEST improvement?</p>
+<ol type="A"><li>Rotate the shared root password every month and restrict knowledge of it to the three most senior administrators</li><li>Give every administrator unrestricted sudo rights so nobody needs the root password</li><li>Give each administrator an individual account, grant only needed commands through sudo and review the logs</li><li>Turn on detailed shell history for the root account and archive it weekly</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: C.</strong> Individual accounts plus sudo tie each privileged command to a person, and limiting sudo to needed commands applies least privilege. Reviewing the logs, ideally through a SIEM, makes that accountability useful in practice.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Fewer people sharing a rotated secret is still a shared secret, so the logs still can’t tell who did what.</li><li><strong>B.</strong> This restores accountability but gives everyone full root power, which ignores least privilege.</li><li><strong>D.</strong> Root’s history still records one shared identity, so it can’t name the person who ran a command.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests accountability and least privilege together, with distractors that fix only one of them. ISC2 builds questions this way so the answer that solves half the problem looks good until you check it against both principles.</p>
+<p class="q-more">Topic: Privilege escalation. <a href="#how-should-privileged-and-service-accounts-be-managed">Read the lesson section</a>.</p>
+</details>
 </div>
-
 <div class="question">
-<p><strong>15.</strong> Two companies form a joint venture. Staff at each company need to use a handful of the other’s web apps without being issued new usernames and passwords. What is the BEST approach?</p>
-<ol type="A"><li>Create local accounts for every partner user in each app</li><li>Share a single partner login for each application</li><li>Deploy a password vault for partner users</li><li>Establish federated identity so each company’s identity provider vouches for its own users</li></ol>
-<details><summary>Show answer</summary><p>D. Federation lets each organization keep authenticating its own users while the partner’s apps trust the assertions. Option A works technically, but it creates a second set of credentials to manage and deprovision, which is the exact problem federation solves.</p></details>
+<p><strong>15.</strong> <span class="q-level q-medium">Medium</span> Two companies form a joint venture. Staff at each company need a handful of the other’s web apps, and each company wants to keep control of its own users’ accounts, including when someone leaves. What is the BEST approach?</p>
+<ol type="A"><li>Synchronize each company’s directory into the other’s so all users exist in both</li><li>Deploy single sign-on inside each company and share a login for partner apps</li><li>Give partner users a password vault to hold their extra credentials</li><li>Establish federation so each company’s identity provider vouches for its own users</li></ol>
+<details><summary>Show answer and explanation</summary>
+<p><strong>Answer: D.</strong> Federation lets each organization keep authenticating its own users while the partner’s apps trust signed assertions from that identity provider. When someone leaves, disabling them at their home IdP ends access everywhere, so each company keeps control.</p>
+<p class="q-sub">Why the other options are wrong</p>
+<ul class="q-wrong"><li><strong>A.</strong> Copying directories creates a second set of identities that the other company must keep in sync and deprovision.</li><li><strong>B.</strong> SSO works inside one organization, and a shared login destroys accountability.</li><li><strong>C.</strong> A vault makes extra passwords easier to manage but still leaves a second set of credentials that someone must remove.</li></ul>
+<p class="q-sub">Why this is on the exam</p>
+<p>It tests the difference between SSO and federation and why federation suits cross-organization access. ISC2 asks this because the wrong answers all work technically, and only one respects both ownership of identities and clean deprovisioning.</p>
+<p class="q-more">Topic: Federated identity. <a href="#what-is-the-difference-between-single-sign-on-and-federated-">Read the lesson section</a>.</p>
+</details>
 </div></section>
 <section role="tabpanel" id="cheat-sheet" aria-labelledby="tab-cheat-sheet" class="panel">
 <h2>Domain 5 cheat sheet</h2>

@@ -15,17 +15,17 @@ export function extractQuestions(content, DOMAINS) {
       const det = q.match(/<details><summary>[^<]*<\/summary>([\s\S]*?)<\/details>/)[1].trim();
       const m = det.match(/^<p>([A-D])\.\s*/);
       if (!m || opts.length !== 4) throw new Error(`Practice test: could not parse Domain ${d.n} question ${i + 1}`);
-      qs.push({ id: `${d.n}-${i + 1}`, d: d.n, stem, opts, a: 'ABCD'.indexOf(m[1]), ex: det.replace(/^<p>[A-D]\.\s*/, '<p>') });
+      qs.push({ id: `d${d.n}-${String(i + 1).padStart(3, '0')}`, d: d.n, topic: '', level: 'medium', stem, options: opts, answer: 'ABCD'.indexOf(m[1]), why: det.replace(/^<p>[A-D]\.\s*/, '').replace(/<\/?p>/g, ''), wrong: [null, null, null, null], tests: '', lesson: 'practice' });
     });
   }
   return qs;
 }
 
 export const testFaq = [
-  { q: 'Is this CISSP practice test free?', a: 'Yes. Every question, explanation and score is free, with no signup. Your results are saved only in your own browser.' },
-  { q: 'How many questions are on the CISSP practice test?', a: 'You choose. The quick test has 25 questions weighted like the real exam, a domain test has 15, and the full test uses all 120 questions in the course.' },
-  { q: 'Does a high practice score mean I’ll pass the CISSP?', a: 'Not on its own. Practice scores help you find weak domains, but the real exam is adaptive, uses questions you haven’t seen and is scored from 100 to 1000 with 700 to pass.' },
-  { q: 'What is exam mode?', a: 'Exam mode works like the real CISSP. You can’t go back to change an answer, you don’t see whether you were right until the end, and a clock shows your pace against the three hour limit.' },
+  { q: 'Is this CISSP practice test free?', a: 'Yes. Every question and explanation is free, with no signup. The test only remembers which questions you’ve seen, and only in your own browser.' },
+  { q: 'How many questions are in the CISSP practice test?', a: 'The pool has questions across all eight domains, weighted like the exam, so Domain 1 has the most. You answer as many as you like and stop whenever you want to see your score.' },
+  { q: 'How hard are the practice questions?', a: 'They’re written at exam difficulty. Most are scenarios where several options sound right and only one is the BEST answer for the situation, which is how the real CISSP is written.' },
+  { q: 'Does a high practice score mean I’ll pass the CISSP?', a: 'Not on its own. Practice scores show your weak domains, but the real exam is adaptive, uses questions you haven’t seen and is scored from 100 to 1000 with 700 to pass.' },
   { q: 'Are these real CISSP exam questions?', a: 'No. They’re written for this course in the style of the exam. Real CISSP questions are confidential under the ISC2 candidate agreement.' },
 ];
 
@@ -33,43 +33,41 @@ export function practiceTestBody(questions, DOMAINS) {
   const total = questions.length;
   const domains = DOMAINS.map((d) => ({ n: d.n, name: d.name, weight: d.weight, slug: d.slug }));
   const data = JSON.stringify({ questions, domains }).replace(/</g, '\\u003c');
+  const per = DOMAINS.map((d) => `<li>Domain ${d.n}, ${esc(d.name)}: ${questions.filter((q) => q.d === d.n).length} questions</li>`).join('');
   return `
 <article class="article practice-test-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">CISSP Master Class</a> / Practice test</nav>
   <span class="pill">Free practice test</span>
   <h1>Free CISSP practice test</h1>
-  <p class="lead">Take a free CISSP practice test right in your browser. Pick a 25 question mixed test weighted like the real exam, a single domain, or all ${total} questions, then get a score for every domain with an explanation for each answer. There’s no signup, and your results never leave your device.</p>
+  <p class="lead">This free CISSP practice test draws from a pool of ${total} exam level questions across all eight domains. You see a running score as you go, you can stop at any point for a score by domain, and every answer explains why the best option wins, why the others lose and why ISC2 asks that kind of question. No signup needed.</p>
 
   <section class="pt" id="practice-test" aria-live="polite">
-    <noscript><p class="pt-note">The interactive test needs JavaScript. You can still work through every question with answers on the <a href="/cissp-practice-questions/">practice questions page</a>.</p></noscript>
+    <noscript><p class="pt-note">The interactive test needs JavaScript. You can still work through sample questions with full explanations on each domain’s Practice Questions tab, starting with <a href="/${DOMAINS[0].slug}/#practice">Domain 1</a>.</p></noscript>
     <div class="pt-loading">Loading the practice test.</div>
   </section>
   <script type="application/json" id="pt-data">${data}</script>
 
   <h2>How does this CISSP practice test work?</h2>
-  <p>Choose a length and a mode, answer each question, and the test scores you by domain at the end. There are two modes.</p>
-  <ul>
-    <li>Study mode shows whether you were right after every question, with the full explanation, so you learn as you go.</li>
-    <li>Exam mode behaves like the real CISSP. You can’t go back, you see no feedback until the end, and a clock tracks your pace against three hours for up to 150 questions, about 72 seconds each.</li>
-  </ul>
-  <p>The 25 question quick test draws questions from each domain in proportion to its exam weight, so Domain 1 gets the most. Questions come from the same fact checked set used in the <a href="/cissp-practice-questions/">CISSP practice questions</a> hub, and each one links back to the lesson that teaches it.</p>
+  <p>Press start and questions arrive one at a time in random order, mixed across the domains. Pick an answer, check it, and read the explanation before you move on. Your score so far stays at the top of the screen. When you’ve had enough, end the test to see your result for each domain and review every question you missed. Questions you haven’t seen before come first the next time you visit.</p>
+  <p>The pool is weighted like the real exam, so the heavier domains have more questions.</p>
+  <ul class="pt-pool">${per}</ul>
 
-  <h2>How is the CISSP practice test scored?</h2>
-  <p>You get a percentage for the whole test and a separate score for each domain you answered. Domains under 70% are flagged with links to the lesson and the matching <a href="/cissp-mind-maps/">mind maps</a>. Your last ten results are saved in your browser so you can track progress, and you can retake only the questions you missed.</p>
+  <h2>Why are the questions written this way?</h2>
+  <p>The CISSP doesn’t test whether you can recite a definition. It tests whether you can apply a concept to a situation and pick the BEST response when several options are reasonable. That’s why most questions here are short scenarios with a role, a constraint and a qualifier such as FIRST, MOST or PRIMARY, and why the wrong options are things a capable engineer might really do.</p>
+  <p>Each explanation has three parts. The first says why the best answer wins. The second says why each other option loses, because understanding the near misses is how you stop falling for them. The third, “Why this is on the exam,” names the skill the question is testing, such as recognizing who owns a risk decision, telling apart two look-alike terms or choosing the first step in a process. Those skills repeat across hundreds of real exam questions, even when the facts change.</p>
 
-  <h2>What practice test score means you’re ready for the CISSP?</h2>
-  <p>There’s no official cut-off for practice tests, and any number someone quotes is a rule of thumb, not an ISC2 figure. Better signs are steady results across all eight domains, no domain far behind the others, and being able to explain why each wrong option is wrong. Someone who scores well on questions they’ve seen before may simply remember them, so mix in new questions from other sources before you book.</p>
-  <p>The real exam is computerized adaptive testing with 100 to 150 items in three hours, and you need 700 out of 1000. Our guide on <a href="/how-hard-is-the-cissp-exam/">how hard the CISSP exam is</a> explains how the adaptive format works.</p>
+  <h2>How hard is this CISSP practice test?</h2>
+  <p>It’s meant to feel like the exam, not like a quiz. Questions are marked medium or hard, and most are hard. Expect to miss some even on topics you know well, because the trap is usually in the reading, not the fact. If you find yourself getting a domain wrong because two answers both look right, read <a href="/how-to-think-like-a-manager-cissp/">how to think like a manager on the CISSP</a>, which explains the priority order ISC2 uses.</p>
 
-  <h2>How is this different from the real CISSP exam?</h2>
-  <p>The real exam adapts its difficulty to your answers, includes advanced item types as well as multiple choice, and uses questions you’ve never seen. This test uses a fixed set of ${total} questions with four options each. Use it to find gaps and to practice reading questions the way ISC2 writes them, especially words like FIRST, BEST and MOST. For that skill, read <a href="/how-to-think-like-a-manager-cissp/">how to think like a manager on the CISSP</a>.</p>
+  <h2>What practice score means you’re ready for the CISSP?</h2>
+  <p>There’s no official cut-off for practice tests, and any number someone quotes is a rule of thumb, not an ISC2 figure. Better signs are steady results across all eight domains, no domain far behind the others, and being able to explain why each wrong option is wrong before you open the explanation. The real exam is computerized adaptive testing with 100 to 150 items in three hours, and you need 700 out of 1000. Our guide on <a href="/how-hard-is-the-cissp-exam/">how hard the CISSP exam is</a> explains how the adaptive format works.</p>
 
   <h2>How should you use your practice test results?</h2>
   <ol>
-    <li>Take a quick 25 question test in study mode to get a baseline across all eight domains.</li>
-    <li>For each weak domain, read the lesson, then review its mind maps.</li>
-    <li>A few days later, retake only the questions you missed.</li>
-    <li>Closer to exam day, switch to exam mode and take the full test in one sitting to practice pacing.</li>
+    <li>Answer at least 25 questions to get a first read on every domain.</li>
+    <li>For each domain under 70%, read the lesson, then review its <a href="/cissp-mind-maps/">mind maps</a>.</li>
+    <li>Come back a few days later. Fresh questions are served first, so you’re testing understanding, not memory.</li>
+    <li>Keep a note of the “Why this is on the exam” skills you miss most. Those patterns matter more than any single fact.</li>
   </ol>
   <p>For a week by week schedule that builds these steps in, follow the <a href="/cissp-study-plan/">CISSP study plan</a>.</p>
 </article>

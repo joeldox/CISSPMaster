@@ -32,7 +32,7 @@ export function homeBody() {
     <p class="hero-note">Not sure where you stand? Take the <a href="/cissp-practice-test/">free CISSP practice test</a> and get a score for every domain.</p>
     <div class="stats" role="list">
       <div role="listitem"><strong>8</strong><span>Exam domains</span></div>
-      <div role="listitem"><strong>120</strong><span>Practice questions</span></div>
+      <div role="listitem"><strong>250</strong><span>Practice questions</span></div>
       <div role="listitem"><strong>$0</strong><span>No signup, no paywall</span></div>
     </div>
   </div>

@@ -7,6 +7,7 @@ import { SITE, DOMAINS, GUIDES, SOURCES, OUTLINE } from './site.mjs';
 import { layout, esc } from './layout.mjs';
 import { mindmapBody, mindmapHubBody, hubFaq } from './mindmap.mjs';
 import { extractQuestions, practiceTestBody, testFaq } from './practice-test.mjs';
+import { loadBanks, questionHtml } from './questions/render.mjs';
 import { readFileSync } from 'node:fs';
 import { homeBody, homeFaq, faqHtml, faqSchema, requestBody, aboutBody, notFoundBody, privacyBody, contactBody } from './pages.mjs';
 
@@ -35,6 +36,8 @@ for (const d of DOMAINS) {
 }
 const pngManifest = existsSync(join(SRC, '..', 'assets', 'mindmaps', 'manifest.json'))
   ? JSON.parse(readFileSync(join(SRC, '..', 'assets', 'mindmaps', 'manifest.json'), 'utf8')) : {};
+// Practice question bank (src/questions/domain-N.mjs). When a domain has one, its Practice tab is built from it.
+const BANKS = await loadBanks(DOMAINS);
 // Load supporting articles listed in GUIDES.
 const articles = [];
 for (const g of GUIDES) {
@@ -50,7 +53,7 @@ const pages = [];
 pages.push('/');
 out('index.html', layout({
   title: 'Free CISSP Masterclass: Online CISSP Master Class 2026',
-  description: 'A free CISSP masterclass covering all 8 ISC2 exam domains with plain language lessons, 120 practice questions and cheat sheets. No signup or videos.',
+  description: 'A free CISSP masterclass covering all 8 ISC2 exam domains with plain language lessons, 250 practice questions and cheat sheets. No signup or videos.',
   path: '/',
   sidebar: false,
   body: homeBody(),
@@ -97,7 +100,14 @@ for (const d of DOMAINS.filter((x) => x.ready)) {
   }
 
   for (const t of c.tabs.filter((x) => x.id === 'practice')) {
-    t.html = t.html.replace(/(<h2>[^<]*<\/h2>)/, `$1\n<p class="callout">Want a score? Take these questions as an <a href="/cissp-practice-test/?domain=${d.n}">interactive Domain ${d.n} practice test</a>, or try the <a href="/cissp-practice-test/">mixed CISSP practice test</a> across all eight domains.</p>`);
+    const bank = BANKS[d.n];
+    if (bank) {
+      t.html = `<h2>Domain ${d.n} practice questions</h2>
+<p>These 15 questions are written for this course at exam difficulty. Answer each one before you open the explanation. Every explanation covers why the best answer wins, why each other option loses and why ISC2 asks this kind of question.</p>
+${bank.slice(0, 15).map((q, i) => questionHtml(q, i + 1, `#${q.lesson}`)).join('\n')}`;
+    }
+    const n = bank ? bank.length : (t.html.match(/class="question"/g) || []).length;
+    t.html = t.html.replace(/(<h2>[^<]*<\/h2>)/, `$1\n<p class="callout">Want a running score? Practice all ${n} Domain ${d.n} questions in the <a href="/cissp-practice-test/?domain=${d.n}">interactive practice test</a>, or mix all eight domains in the <a href="/cissp-practice-test/">full CISSP practice test</a>.</p>`);
   }
   const tabList = c.tabs.map((t, k) =>
     `<button role="tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${k === 0}">${esc(t.label)}</button>`).join('');
@@ -295,7 +305,9 @@ if (MAPS.length) {
 
 // Practice test (interactive, questions pulled from the domain practice tabs)
 {
-  const qs = extractQuestions(content, DOMAINS);
+  const qs = DOMAINS.some((d) => BANKS[d.n])
+    ? DOMAINS.flatMap((d) => (BANKS[d.n] || []).map((q) => ({ ...q, d: d.n })))
+    : extractQuestions(content, DOMAINS);
   pages.push('/cissp-practice-test/');
   out('cissp-practice-test/index.html', layout({
     title: 'Free CISSP Practice Test: Score Yourself by Domain',

@@ -6,6 +6,9 @@
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+// Static pages are served by nginx, which skips .htaccess headers. HSTS sent here still covers the whole host,
+// because browsers remember it for the domain once they see it on any HTTPS response (the home page comes through here).
+header('Strict-Transport-Security: max-age=31536000');
 header_remove('X-Powered-By');
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';

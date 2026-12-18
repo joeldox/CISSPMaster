@@ -33,6 +33,46 @@ function field(string $name, int $max = 200): string {
 function oneLine(string $v): string { return trim(preg_replace('/[\r\n]+/', ' ', $v)); }
 function e(string $v): string { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 
+// Spreadsheet apps treat cells starting with = + - @ as formulas. Prefix those so a submission can't plant one in the CSV.
+function csvSafe(array $row): array {
+    return array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : $v, $row);
+}
+
+// The visitor's IP. Cloudways sits behind a proxy, so use the forwarded address when REMOTE_ADDR is a private one.
+function clientIp(): string {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $first = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])[0]);
+        if (filter_var($first, FILTER_VALIDATE_IP)) $ip = $first;
+    }
+    return $ip;
+}
+
+// Simple spam brake: at most $max submissions per hour from one address. Stores only a hash of the IP.
+function rateLimited(string $bucket, int $max = 5, int $window = 3600): bool {
+    $dir = dirname(__DIR__) . '/private_html';
+    if (!is_dir($dir) || !is_writable($dir)) $dir = sys_get_temp_dir();
+    $fh = @fopen($dir . '/cissp-ratelimit-' . $bucket . '.json', 'c+');
+    if (!$fh) return false;
+    flock($fh, LOCK_EX);
+    $now = time();
+    $key = hash('sha256', clientIp());
+    $data = json_decode(stream_get_contents($fh) ?: '{}', true) ?: [];
+    foreach ($data as $k => $times) {
+        $data[$k] = array_values(array_filter((array) $times, fn($t) => $t > $now - $window));
+        if (!$data[$k]) unset($data[$k]);
+    }
+    $limited = count($data[$key] ?? []) >= $max;
+    if (!$limited) $data[$key][] = $now;
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($data));
+    fflush($fh);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    return $limited;
+}
+
 function page(string $title, string $html, int $status = 200): void {
     http_response_code($status);
     header('Content-Type: text/html; charset=utf-8');
@@ -77,8 +117,12 @@ if ($errors) {
     page('Check your request', '<h1>A few things to fix</h1>' . $list . '<p><a class="btn" href="javascript:history.back()">Go back to the form</a></p>', 422);
 }
 
+if (rateLimited('request')) {
+    page('Please try again later', '<h1>Too many submissions</h1><p class="lead">We’ve received several messages from your connection in the last hour. Please try again a little later.</p><p><a class="btn" href="/">Back to the free course</a></p>', 429);
+}
+
 $when = gmdate('Y-m-d H:i:s') . ' UTC';
-$ip   = $_SERVER['REMOTE_ADDR'] ?? '';
+$ip   = clientIp();
 $providers = implode(', ', $picked);
 
 $body = "New CISSP training request from cisspmaster.com\n\n"
@@ -108,7 +152,7 @@ if (is_dir($dir) && is_writable($dir)) {
             if (ftell($fh) === 0 && filesize($dir . '/cissp-leads.csv') === 0) {
                 fputcsv($fh, ['submitted', 'first', 'last', 'email', 'phone', 'format', 'timeline', 'payer', 'providers', 'notes', 'emailed']);
             }
-            fputcsv($fh, [$when, $first, $last, $email, $phone, $answers['format'], $answers['timeline'], $answers['payer'], $providers, $notes, $sent ? 'yes' : 'no']);
+            fputcsv($fh, csvSafe([$when, $first, $last, $email, $phone, $answers['format'], $answers['timeline'], $answers['payer'], $providers, $notes, $sent ? 'yes' : 'no']));
             flock($fh, LOCK_UN);
             $saved = true;
         }
